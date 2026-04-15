@@ -32,11 +32,29 @@ export interface BachelorsEducation {
   bachelorsCourses: ArrayofStrings;
 }
 
-export interface Experience {
+export interface WorkExperience {
   companyName: string;
   companyLocation: string;
   companyStartDate: Date;
   companyEndDate: Date;
   designation: string;
   duties: ArrayofStrings;
+}
+
+export interface Intrests {
+  indoor: string[];
+  outdoor: string[];
+  music: string[];
+  games: string[];
+}
+
+export interface TechnicalSkills {
+  programmingLanguages: string[];
+  frontend: string[];
+  backend: string[];
+  networks: string[];
+  databases: string[];
+  testing: string[];
+  cloudServices: string[];
+  devOps: string[];
 }
