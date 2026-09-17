@@ -1,1 +1,15 @@
-@import "tailwindcss";
+/* MUI's CssBaseline handles resets and theme colors.
+   Only rules that cannot live in the theme belong here. */
+
+html,
+body {
+  height: 100%;
+}
+
+/* Defaults for the background wave highlight (see
+   src/utils/waveHighlight.ts). Zero intensity means every element
+   shows its normal color until the animation writes real values. */
+:root {
+  --wave-color: transparent;
+  --wave-intensity: 0;
+}

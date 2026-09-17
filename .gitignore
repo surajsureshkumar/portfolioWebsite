@@ -45,3 +45,6 @@ next-env.d.ts
 **/data/
 **/public/
 claude.md
+PLAN.md
+PROGRESS.md
+RASPBERRY_PI_SETUP.md
