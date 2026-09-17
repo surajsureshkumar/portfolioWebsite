@@ -1,12 +1,8 @@
 # CI pipeline.
 #
-# Job 1 (lint): runs on GitHub's servers on every push and pull
-# request. It only lints, because src/data/ and public/ are gitignored
-# and a full build needs them.
-#
-# Job 2 (deploy): runs only on pushes to main, on the self hosted
-# runner installed on the Raspberry Pi (see RASPBERRY_PI_SETUP.md).
-# The Pi has the private data folders, so it can build the real site.
+# Runs on GitHub's servers on every push and pull request. It only
+# lints, because src/data/ and public/ are gitignored and a full build
+# needs them.
 
 name: CI
 
@@ -35,37 +31,3 @@ jobs:
 
       - name: Run ESLint
         run: npm run lint
-
-  deploy:
-    name: Build and deploy to Raspberry Pi
-    needs: lint
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, raspberry-pi]
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
-
-      - name: Copy private data folders into the workspace
-        # These folders are gitignored, so the checkout does not have
-        # them. They live on the Pi at ~/portfolio-private (created in
-        # RASPBERRY_PI_SETUP.md).
-        run: |
-          cp -R "$HOME/portfolio-private/data" src/data
-          cp -R "$HOME/portfolio-private/public" public
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build the production bundle
-        run: npm run build
-
-      - name: Sync the build to the app directory
-        run: |
-          rsync -a --delete \
-            .next node_modules public package.json package-lock.json next.config.ts \
-            /srv/portfolio/
-
-      - name: Restart the site
-        # Allowed without a password by the sudoers rule from
-        # RASPBERRY_PI_SETUP.md.
-        run: sudo /usr/bin/systemctl restart portfolio
