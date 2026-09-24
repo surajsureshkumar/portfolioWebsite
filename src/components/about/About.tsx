@@ -4,6 +4,11 @@ import { personalInformation } from "@/data/personal";
 import { isUsableImageSrc } from "@/utils/links";
 import { blendWithWave } from "@/utils/waveHighlight";
 
+const PHOTO_FADE =
+  "radial-gradient(circle closest-side at 50% 50%, #000 45%, transparent 100%)";
+
+const PHOTO_SIZE = 260;
+
 // The centerpiece of the home page: the photo (or a placeholder
 // avatar while photoUrl is empty) with the name and bio below it.
 // Everything tagged data-wave-highlight catches the background wave's
@@ -34,24 +39,41 @@ export default function About() {
         maxWidth: 640,
       }}
     >
-      <Avatar
-        src={photoIsUsable ? person.photoUrl : undefined}
-        alt={fullName !== "" ? fullName : "Profile photo"}
-        data-wave-highlight="true"
-        sx={(theme) => ({
-          width: 160,
-          height: 160,
-          fontSize: 48,
-          bgcolor: "background.paper",
-          color: "primary.main",
-          // A soft ring close to the page background that wears the
-          // wave color while the wave front passes over it.
-          border: "3px solid",
-          borderColor: blendWithWave(theme.palette.divider),
-        })}
-      >
-        {initials !== "" ? initials : undefined}
-      </Avatar>
+      {photoIsUsable ? (
+        <Box
+          component="img"
+          src={person.photoUrl}
+          alt={fullName !== "" ? fullName : "Profile photo"}
+          sx={{
+            width: PHOTO_SIZE,
+            height: PHOTO_SIZE,
+            objectFit: "cover",
+            // No frame at all: the edges fade to nothing well before
+            // the box ends, so the photo melts into the page instead
+            // of sitting inside a circle.
+            maskImage: PHOTO_FADE,
+            WebkitMaskImage: PHOTO_FADE,
+          }}
+        />
+      ) : (
+        <Avatar
+          data-wave-highlight="true"
+          alt={fullName !== "" ? fullName : "Profile photo"}
+          sx={(theme) => ({
+            width: 160,
+            height: 160,
+            fontSize: 48,
+            bgcolor: "background.paper",
+            color: "primary.main",
+            // A soft ring close to the page background that wears the
+            // wave color while the wave front passes over it.
+            border: "3px solid",
+            borderColor: blendWithWave(theme.palette.divider),
+          })}
+        >
+          {initials !== "" ? initials : undefined}
+        </Avatar>
+      )}
       {fullName !== "" && (
         <Typography
           variant="h4"
