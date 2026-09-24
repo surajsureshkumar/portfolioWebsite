@@ -5,6 +5,7 @@ import Education from "@/components/education/Education";
 import WorkExperience from "@/components/workExperience/WorkExperience";
 import Certifications from "@/components/certifications/Certifications";
 import HexagonBackground from "@/components/background/HexagonBackground";
+import LoadingScreen from "@/components/loading/LoadingScreen";
 
 // Home page: everything centered in one column. The photo and bio
 // on top, the modal buttons underneath. The animated hexagon
@@ -13,6 +14,9 @@ import HexagonBackground from "@/components/background/HexagonBackground";
 export default function Home() {
   return (
     <>
+      {/* The splash belongs to this page, not the layout: error pages
+          should appear at once rather than after an intro. */}
+      <LoadingScreen />
       <HexagonBackground />
       <Box
         component="main"

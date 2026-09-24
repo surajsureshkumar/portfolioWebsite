@@ -14,7 +14,7 @@ const LOADING_TEXT = "POWERED BY RASPBERRY PI • ";
 // How long the loading screen stays fully visible after the page
 // mounts, and how long the fade out takes. Tune these two numbers
 // to taste.
-const MINIMUM_VISIBLE_MILLISECONDS = 5000;
+const MINIMUM_VISIBLE_MILLISECONDS = 3000;
 const FADE_OUT_MILLISECONDS = 500;
 
 // Full screen overlay shown while the site loads.
