@@ -1,16 +1,20 @@
 "use client";
 import React from "react";
-import { Box, CircularProgress, Typography } from "@mui/material";
+import { Box } from "@mui/material";
+import CircularText from "./CircularText";
 
-// Paste the Raspberry Pi logo link here later (a /public path or an
-// https URL). While it is empty, a dashed placeholder box marks where
-// the logo will appear.
-const RASPBERRY_PI_LOGO_URL = "";
+// The raspberry red of the Raspberry Pi logo. Only the color is
+// borrowed: the logo itself is not used anywhere on the site.
+const RASPBERRY_PI_RED = "#c51a4a";
+
+// The trailing separator keeps the phrase reading continuously as the
+// ring turns.
+const LOADING_TEXT = "POWERED BY RASPBERRY PI • ";
 
 // How long the loading screen stays fully visible after the page
 // mounts, and how long the fade out takes. Tune these two numbers
 // to taste.
-const MINIMUM_VISIBLE_MILLISECONDS = 1200;
+const MINIMUM_VISIBLE_MILLISECONDS = 5000;
 const FADE_OUT_MILLISECONDS = 500;
 
 // Full screen overlay shown while the site loads.
@@ -80,36 +84,7 @@ export default function LoadingScreen() {
           pointerEvents: stage === "fading" ? "none" : "auto",
         }}
       >
-        {RASPBERRY_PI_LOGO_URL !== "" ? (
-          <Box
-            component="img"
-            src={RASPBERRY_PI_LOGO_URL}
-            alt="Raspberry Pi logo"
-            sx={{ width: 72, height: 72, objectFit: "contain" }}
-          />
-        ) : (
-          <Box
-            aria-hidden="true"
-            sx={{
-              width: 72,
-              height: 72,
-              border: "2px dashed",
-              borderColor: "text.secondary",
-              borderRadius: 2,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Typography variant="caption" sx={{ color: "text.secondary" }}>
-              Logo
-            </Typography>
-          </Box>
-        )}
-        <Typography variant="h6" sx={{ fontWeight: 600, letterSpacing: 1 }}>
-          Powered by Raspberry Pi
-        </Typography>
-        <CircularProgress color="primary" size={36} />
+        <CircularText text={LOADING_TEXT} color={RASPBERRY_PI_RED} />
       </Box>
     </>
   );
