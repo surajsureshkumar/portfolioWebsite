@@ -35,6 +35,16 @@ export interface EducationEntry {
   degreeImageUrl: string;
 }
 
+export interface Certification {
+  name: string;
+  // The issuer's credential or badge number.
+  credentialId: string;
+  issueDate: string;
+  // The issuer's page for this certification. Leave empty to show the
+  // entry without a link out.
+  credentialUrl: string;
+}
+
 export interface Project {
   title: string;
   description: string;
