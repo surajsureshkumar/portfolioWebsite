@@ -6,6 +6,7 @@ import { isSafeHttpsUrl } from "@/utils/links";
 import { blendWithWave } from "@/utils/waveHighlight";
 import Modal from "@/utils/modal";
 import RedirectIcon from "@/utils/redirectIcon";
+import ShinyText from "@/utils/shinyText";
 
 export default function Certifications() {
   const [open, setOpen] = React.useState(false);
@@ -29,7 +30,7 @@ export default function Certifications() {
           borderColor: blendWithWave(theme.palette.primary.main),
         })}
       >
-        Certifications
+        <ShinyText text="Certifications" />
       </Button>
       <Modal open={open} onClose={handleClose} title="Certifications">
         {certifications.length === 0 ? (

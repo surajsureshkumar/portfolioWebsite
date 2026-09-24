@@ -14,6 +14,7 @@ import { isSafeHttpsUrl } from "@/utils/links";
 import { blendWithWave } from "@/utils/waveHighlight";
 import Modal from "@/utils/modal";
 import RedirectIcon from "@/utils/redirectIcon";
+import ShinyText from "@/utils/shinyText";
 
 export default function Projects() {
   const [open, setOpen] = React.useState(false);
@@ -37,7 +38,7 @@ export default function Projects() {
           borderColor: blendWithWave(theme.palette.primary.main),
         })}
       >
-        Projects
+        <ShinyText text="Projects" />
       </Button>
       <Modal open={open} onClose={handleClose} title="Projects">
         {projects.length === 0 ? (

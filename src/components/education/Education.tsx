@@ -4,7 +4,6 @@ import {
   Box,
   Button,
   Modal as MuiModal,
-  Stack,
   Tooltip,
   Typography,
 } from "@mui/material";
@@ -12,6 +11,8 @@ import { education } from "@/data/education";
 import { isUsableImageSrc } from "@/utils/links";
 import { blendWithWave } from "@/utils/waveHighlight";
 import Modal from "@/utils/modal";
+import TimelineItem from "@/utils/timelineItem";
+import ShinyText from "@/utils/shinyText";
 
 export default function Education() {
   const [open, setOpen] = React.useState(false);
@@ -43,7 +44,7 @@ export default function Education() {
           borderColor: blendWithWave(theme.palette.primary.main),
         })}
       >
-        Education
+        <ShinyText text="Education" />
       </Button>
       <Modal open={open} onClose={handleClose} title="Education">
         {education.length === 0 ? (
@@ -51,20 +52,23 @@ export default function Education() {
             Nothing here yet. Check back soon.
           </Typography>
         ) : (
-          <Stack spacing={3}>
+          <Box>
             {education.map((entry, index) => (
-              <Box
+              <TimelineItem
                 key={index}
-                // Text on the left, degree image beside it. On narrow
-                // screens the image wraps below the text instead of
-                // squeezing it.
-                sx={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: 2,
-                  alignItems: "flex-start",
-                }}
+                isLast={index === education.length - 1}
               >
+                <Box
+                  // Text on the left, degree image beside it. On narrow
+                  // screens the image wraps below the text instead of
+                  // squeezing it.
+                  sx={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: 2,
+                    alignItems: "flex-start",
+                  }}
+                >
                 <Box sx={{ flex: "1 1 240px", minWidth: 0 }}>
                   {entry.collegeName !== "" && (
                     <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
@@ -173,9 +177,10 @@ export default function Education() {
                     </Typography>
                   </Box>
                 )}
-              </Box>
+                </Box>
+              </TimelineItem>
             ))}
-          </Stack>
+          </Box>
         )}
       </Modal>
       {/* Full size view of a degree image. Click anywhere or press
