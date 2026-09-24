@@ -1,11 +1,10 @@
 "use client";
 import React from "react";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { experience } from "@/data/experience";
-import { blendWithWave } from "@/utils/waveHighlight";
 import Modal from "@/utils/modal";
 import TimelineItem from "@/utils/timelineItem";
-import ShinyText from "@/utils/shinyText";
+import TabButton from "@/utils/tabButton";
 
 export default function WorkExperience() {
   const [open, setOpen] = React.useState(false);
@@ -19,18 +18,7 @@ export default function WorkExperience() {
 
   return (
     <>
-      <Button
-        variant="outlined"
-        size="large"
-        onClick={handleOpen}
-        data-wave-highlight="true"
-        sx={(theme) => ({
-          color: blendWithWave(theme.palette.primary.main),
-          borderColor: blendWithWave(theme.palette.primary.main),
-        })}
-      >
-        <ShinyText text="Work Experience" />
-      </Button>
+      <TabButton label="Work Experience" onClick={handleOpen} />
       <Modal open={open} onClose={handleClose} title="Work Experience">
         {experience.length === 0 ? (
           <Typography variant="body2" sx={{ color: "text.secondary" }}>
