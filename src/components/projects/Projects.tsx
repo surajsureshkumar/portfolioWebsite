@@ -13,28 +13,7 @@ import { projects } from "@/data/projects";
 import { isSafeHttpsUrl } from "@/utils/links";
 import { blendWithWave } from "@/utils/waveHighlight";
 import Modal from "@/utils/modal";
-
-// A small "opens elsewhere" arrow, drawn inline so no icon package is
-// needed. It inherits its color from the surrounding text.
-function RedirectIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-      <polyline points="15 3 21 3 21 9" />
-      <line x1="10" y1="14" x2="21" y2="3" />
-    </svg>
-  );
-}
+import RedirectIcon from "@/utils/redirectIcon";
 
 export default function Projects() {
   const [open, setOpen] = React.useState(false);
