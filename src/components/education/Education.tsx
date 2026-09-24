@@ -3,7 +3,6 @@ import React from "react";
 import {
   Box,
   Button,
-  Chip,
   Modal as MuiModal,
   Stack,
   Tooltip,
@@ -106,37 +105,6 @@ export default function Education() {
                     >
                       Clubs: {entry.clubs}
                     </Typography>
-                  )}
-                  {entry.courses.length > 0 && (
-                    <>
-                      <Typography
-                        variant="body2"
-                        sx={{ fontWeight: 600, mt: 1.5 }}
-                      >
-                        Courses
-                      </Typography>
-                      {/* Plain flexbox with gap keeps every wrapped row
-                          left aligned and evenly spaced. Stack spacing
-                          uses margins, which misalign wrapped rows. */}
-                      <Box
-                        sx={{
-                          display: "flex",
-                          flexWrap: "wrap",
-                          gap: 1,
-                          mt: 1,
-                        }}
-                      >
-                        {entry.courses.map((course) => (
-                          <Chip
-                            key={course}
-                            label={course}
-                            size="small"
-                            color="secondary"
-                            variant="outlined"
-                          />
-                        ))}
-                      </Box>
-                    </>
                   )}
                 </Box>
                 {isUsableImageSrc(entry.degreeImageUrl) ? (
