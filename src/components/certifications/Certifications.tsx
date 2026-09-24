@@ -1,12 +1,11 @@
 "use client";
 import React from "react";
-import { Box, Button, Link, Stack, Tooltip, Typography } from "@mui/material";
+import { Box, Link, Stack, Tooltip, Typography } from "@mui/material";
 import { certifications } from "@/data/certifications";
 import { isSafeHttpsUrl } from "@/utils/links";
-import { blendWithWave } from "@/utils/waveHighlight";
 import Modal from "@/utils/modal";
 import RedirectIcon from "@/utils/redirectIcon";
-import ShinyText from "@/utils/shinyText";
+import TabButton from "@/utils/tabButton";
 
 export default function Certifications() {
   const [open, setOpen] = React.useState(false);
@@ -20,18 +19,7 @@ export default function Certifications() {
 
   return (
     <>
-      <Button
-        variant="outlined"
-        size="large"
-        onClick={handleOpen}
-        data-wave-highlight="true"
-        sx={(theme) => ({
-          color: blendWithWave(theme.palette.primary.main),
-          borderColor: blendWithWave(theme.palette.primary.main),
-        })}
-      >
-        <ShinyText text="Certifications" />
-      </Button>
+      <TabButton label="Certifications" onClick={handleOpen} />
       <Modal open={open} onClose={handleClose} title="Certifications">
         {certifications.length === 0 ? (
           <Typography variant="body2" sx={{ color: "text.secondary" }}>

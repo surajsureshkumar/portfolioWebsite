@@ -1,18 +1,11 @@
 "use client";
 import React from "react";
-import {
-  Box,
-  Button,
-  Modal as MuiModal,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+import { Box, Modal as MuiModal, Tooltip, Typography } from "@mui/material";
 import { education } from "@/data/education";
 import { isUsableImageSrc } from "@/utils/links";
-import { blendWithWave } from "@/utils/waveHighlight";
 import Modal from "@/utils/modal";
 import TimelineItem from "@/utils/timelineItem";
-import ShinyText from "@/utils/shinyText";
+import TabButton from "@/utils/tabButton";
 
 export default function Education() {
   const [open, setOpen] = React.useState(false);
@@ -34,18 +27,7 @@ export default function Education() {
 
   return (
     <>
-      <Button
-        variant="outlined"
-        size="large"
-        onClick={handleOpen}
-        data-wave-highlight="true"
-        sx={(theme) => ({
-          color: blendWithWave(theme.palette.primary.main),
-          borderColor: blendWithWave(theme.palette.primary.main),
-        })}
-      >
-        <ShinyText text="Education" />
-      </Button>
+      <TabButton label="Education" onClick={handleOpen} />
       <Modal open={open} onClose={handleClose} title="Education">
         {education.length === 0 ? (
           <Typography variant="body2" sx={{ color: "text.secondary" }}>

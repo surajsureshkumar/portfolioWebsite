@@ -1,20 +1,11 @@
 "use client";
 import React from "react";
-import {
-  Box,
-  Button,
-  Chip,
-  Link,
-  Stack,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+import { Box, Chip, Link, Stack, Tooltip, Typography } from "@mui/material";
 import { projects } from "@/data/projects";
 import { isSafeHttpsUrl } from "@/utils/links";
-import { blendWithWave } from "@/utils/waveHighlight";
 import Modal from "@/utils/modal";
 import RedirectIcon from "@/utils/redirectIcon";
-import ShinyText from "@/utils/shinyText";
+import TabButton from "@/utils/tabButton";
 
 export default function Projects() {
   const [open, setOpen] = React.useState(false);
@@ -28,18 +19,7 @@ export default function Projects() {
 
   return (
     <>
-      <Button
-        variant="outlined"
-        size="large"
-        onClick={handleOpen}
-        data-wave-highlight="true"
-        sx={(theme) => ({
-          color: blendWithWave(theme.palette.primary.main),
-          borderColor: blendWithWave(theme.palette.primary.main),
-        })}
-      >
-        <ShinyText text="Projects" />
-      </Button>
+      <TabButton label="Projects" onClick={handleOpen} />
       <Modal open={open} onClose={handleClose} title="Projects">
         {projects.length === 0 ? (
           <Typography variant="body2" sx={{ color: "text.secondary" }}>
