@@ -211,7 +211,11 @@ export default function HexagonBackground() {
     ).matches;
 
     const animate = (now: number) => {
-      const elapsedSeconds = (now - startTime) / 1000;
+      // The first frame's timestamp is the moment the browser began
+      // that frame, which can be slightly before this effect ran. Left
+      // negative, it would index the color pool at -1 and hand drawing
+      // an undefined color.
+      const elapsedSeconds = Math.max(0, (now - startTime) / 1000);
       const totalTravel = elapsedSeconds * WAVE_SPEED;
       // Which sweep we are on decides the color pair: the grid still
       // wears the previous sweep's color, and this sweep paints the
