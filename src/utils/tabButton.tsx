@@ -25,7 +25,11 @@ export default function TabButton({
       data-wave-highlight="true"
       onMouseEnter={() => setActive(true)}
       onMouseLeave={() => setActive(false)}
-      onFocus={() => setActive(true)}
+      onFocus={(event) => {
+        if (event.currentTarget.matches(":focus-visible")) {
+          setActive(true);
+        }
+      }}
       onBlur={() => setActive(false)}
       sx={(theme) => ({
         position: "relative",
