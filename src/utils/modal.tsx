@@ -1,26 +1,28 @@
 "use client";
 import { Box, IconButton, Modal as MuiModal, Typography } from "@mui/material";
-
-const modalStyle = {
+import { alpha, Theme } from "@mui/material/styles";
+const modalStyle = (theme: Theme) => ({
   position: "absolute",
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  // Near full width on phones, fixed width on larger screens.
   width: { xs: "92%", sm: 600 },
   maxHeight: "85vh",
   display: "flex",
   flexDirection: "column",
-  bgcolor: "background.paper",
-  borderRadius: 2,
-  boxShadow: 24,
+  bgcolor: alpha(theme.palette.background.paper, 0.55),
+  backgroundImage:
+    "linear-gradient(" +
+    alpha(theme.palette.common.white, 0.08) +
+    ", transparent 45%)",
+  backdropFilter: "blur(18px) saturate(160%)",
+  WebkitBackdropFilter: "blur(18px) saturate(160%)",
+  border: "1px solid",
+  borderColor: alpha(theme.palette.common.white, 0.14),
+  borderRadius: 3,
+  boxShadow: "0 24px 60px " + alpha(theme.palette.common.black, 0.5),
   outline: "none",
-};
-
-// Reusable modal shell: a title bar with a close button on top and a
-// scrollable content area below. MUI's Modal handles the rest of the
-// behavior for us: Escape closes it, clicking the backdrop closes it,
-// keyboard focus stays trapped inside, and page scrolling is locked.
+});
 export default function Modal({
   open,
   onClose,
@@ -32,23 +34,31 @@ export default function Modal({
   title: string;
   children: React.ReactNode;
 }) {
-  // A stable id derived from the title links the modal to its heading
-  // for screen readers.
   const titleId = "modal-title-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-
   return (
-    <MuiModal open={open} onClose={onClose} aria-labelledby={titleId}>
+    <MuiModal
+      open={open}
+      onClose={onClose}
+      aria-labelledby={titleId}
+      slotProps={{
+        backdrop: {
+          sx: (theme) => ({
+            backgroundColor: alpha(theme.palette.background.default, 0.4),
+          }),
+        },
+      }}
+    >
       <Box sx={modalStyle}>
         <Box
-          sx={{
+          sx={(theme) => ({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             px: 3,
             py: 2,
             borderBottom: "1px solid",
-            borderColor: "divider",
-          }}
+            borderColor: alpha(theme.palette.common.white, 0.1),
+          })}
         >
           <Typography
             id={titleId}
@@ -64,7 +74,6 @@ export default function Modal({
             size="small"
             sx={{ color: "text.secondary" }}
           >
-            {/* Plain multiplication sign, avoids pulling in an icon package. */}
             <Typography component="span" sx={{ fontSize: 20, lineHeight: 1 }}>
               &#215;
             </Typography>

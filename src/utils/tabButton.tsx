@@ -1,13 +1,10 @@
 "use client";
 import React from "react";
 import { Box, Button } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import { blendWithWave } from "@/utils/waveHighlight";
 import PixelCanvas from "@/utils/pixelCanvas";
 import ShinyText from "@/utils/shinyText";
-
-// The buttons on the home page that open each modal. They wear the
-// background wave's color, their label shines, and they fill with
-// pixels while hovered or focused by keyboard.
 export default function TabButton({
   label,
   onClick,
@@ -16,7 +13,6 @@ export default function TabButton({
   onClick: () => void;
 }) {
   const [active, setActive] = React.useState(false);
-
   return (
     <Button
       variant="outlined"
@@ -33,14 +29,21 @@ export default function TabButton({
       onBlur={() => setActive(false)}
       sx={(theme) => ({
         position: "relative",
-        // Keeps the square canvas inside the rounded corners.
         overflow: "hidden",
         color: blendWithWave(theme.palette.primary.main),
         borderColor: blendWithWave(theme.palette.primary.main),
+        bgcolor: alpha(theme.palette.background.paper, 0.4),
+        backdropFilter: "blur(12px) saturate(160%)",
+        WebkitBackdropFilter: "blur(12px) saturate(160%)",
+        borderRadius: 2,
+        boxShadow: "0 8px 24px " + alpha(theme.palette.common.black, 0.35),
+        "&:hover": {
+          bgcolor: alpha(theme.palette.background.paper, 0.6),
+          borderColor: blendWithWave(theme.palette.primary.main),
+        },
       })}
     >
       <PixelCanvas active={active} />
-      {/* Its own stacking position keeps the label above the pixels. */}
       <Box component="span" sx={{ position: "relative" }}>
         <ShinyText text={label} />
       </Box>
