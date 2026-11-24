@@ -1,121 +1,39 @@
 "use client";
 import React from "react";
-import { Box, Chip, Link, Stack, Tooltip, Typography } from "@mui/material";
-import { projects } from "@/data/projects";
-import { isSafeHttpsUrl } from "@/utils/links";
+import { Box, Link, Tooltip } from "@mui/material";
 import Modal from "@/utils/modal";
-import RedirectIcon from "@/utils/redirectIcon";
 import TabButton from "@/utils/tabButton";
-
+import { GitHubIcon } from "@/utils/brandIcons";
+const REPOSITORIES_URL = "https://github.com/surajsureshkumar?tab=repositories";
 export default function Projects() {
   const [open, setOpen] = React.useState(false);
-
   const handleOpen = () => {
     setOpen(true);
   };
   const handleClose = () => {
     setOpen(false);
   };
-
   return (
     <>
       <TabButton label="Projects" onClick={handleOpen} />
       <Modal open={open} onClose={handleClose} title="Projects">
-        {projects.length === 0 ? (
-          <Typography variant="body2" sx={{ color: "text.secondary" }}>
-            Nothing here yet. Check back soon.
-          </Typography>
-        ) : (
-          <Stack spacing={3}>
-            {projects.map((project, index) => (
-              <Box key={index}>
-                {/* The title itself links to the code when a valid
-                    GitHub URL exists; otherwise it is plain text. */}
-                {project.title !== "" &&
-                  (isSafeHttpsUrl(project.githubUrl) ? (
-                    <Tooltip
-                      title="View this project's code on GitHub (opens in a new tab)"
-                      arrow
-                    >
-                      <Link
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        underline="hover"
-                        sx={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 0.75,
-                          color: "text.primary",
-                          "&:hover": { color: "primary.main" },
-                        }}
-                      >
-                        <Typography
-                          variant="subtitle1"
-                          component="span"
-                          sx={{ fontWeight: 600 }}
-                        >
-                          {project.title}
-                        </Typography>
-                        <Box
-                          component="span"
-                          sx={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            color: "primary.main",
-                          }}
-                        >
-                          <RedirectIcon />
-                        </Box>
-                      </Link>
-                    </Tooltip>
-                  ) : (
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                      {project.title}
-                    </Typography>
-                  ))}
-                {project.description !== "" && (
-                  <Typography
-                    variant="body2"
-                    sx={{ color: "text.secondary", mt: 0.5 }}
-                  >
-                    {project.description}
-                  </Typography>
-                )}
-                {project.techStack.length > 0 && (
-                  // Plain flexbox with gap keeps every wrapped row
-                  // left aligned and evenly spaced. Stack spacing
-                  // uses margins, which misalign wrapped rows.
-                  <Box
-                    sx={{ display: "flex", flexWrap: "wrap", gap: 1, mt: 1.5 }}
-                  >
-                    {project.techStack.map((tech) => (
-                      <Chip
-                        key={tech}
-                        label={tech}
-                        size="small"
-                        color="secondary"
-                        variant="outlined"
-                      />
-                    ))}
-                  </Box>
-                )}
-                {isSafeHttpsUrl(project.liveUrl) && (
-                  <Stack direction="row" spacing={2} sx={{ mt: 1.5 }}>
-                    <Link
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      variant="body2"
-                    >
-                      Live Demo
-                    </Link>
-                  </Stack>
-                )}
-              </Box>
-            ))}
-          </Stack>
-        )}
+        <Box sx={{ display: "flex", justifyContent: "center", py: 2 }}>
+          <Tooltip title="Opens my repositories on GitHub in a new tab" arrow>
+            <Link
+              href={REPOSITORIES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="My repositories on GitHub"
+              sx={{
+                display: "inline-flex",
+                color: "text.secondary",
+                "&:hover": { color: "primary.main" },
+              }}
+            >
+              <GitHubIcon size={40} />
+            </Link>
+          </Tooltip>
+        </Box>
       </Modal>
     </>
   );
