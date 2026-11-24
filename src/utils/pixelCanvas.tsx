@@ -1,10 +1,6 @@
 "use client";
 import React from "react";
 import { Box } from "@mui/material";
-
-// One square in the grid. It grows in from nothing after a delay, then
-// shimmers between two sizes for as long as it is asked to stay, and
-// shrinks back out when it is not.
 class Pixel {
   private size = 0;
   private sizeStep = Math.random() * 0.4;
@@ -16,7 +12,6 @@ class Pixel {
   private isReverse = false;
   private isShimmer = false;
   isIdle = false;
-
   constructor(
     private ctx: CanvasRenderingContext2D,
     private x: number,
@@ -30,7 +25,6 @@ class Pixel {
     this.maxSize = randomBetween(this.minSize, this.maxSizeInteger);
     this.counterStep = Math.random() * 4 + (width + height) * 0.01;
   }
-
   private draw() {
     const centerOffset = this.maxSizeInteger * 0.5 - this.size * 0.5;
     this.ctx.fillStyle = this.color;
@@ -41,7 +35,6 @@ class Pixel {
       this.size
     );
   }
-
   private shimmer() {
     if (this.size >= this.maxSize) {
       this.isReverse = true;
@@ -50,11 +43,8 @@ class Pixel {
     }
     this.size += this.isReverse ? -this.speed : this.speed;
   }
-
   appear() {
     this.isIdle = false;
-    // The delay is the pixel's distance from the center, so the grid
-    // fills outwards from the middle rather than all at once.
     if (this.counter <= this.delay) {
       this.counter += this.counterStep;
       return;
@@ -69,7 +59,6 @@ class Pixel {
     }
     this.draw();
   }
-
   disappear() {
     this.isShimmer = false;
     this.counter = 0;
@@ -81,17 +70,9 @@ class Pixel {
     this.draw();
   }
 }
-
 function randomBetween(min: number, max: number) {
   return Math.random() * (max - min) + min;
 }
-
-// A grid of pixels that fades in while active is true and fades back
-// out when it is false. Sizes itself to whatever it is placed inside.
-//
-// Ported from the React Bits PixelCard component, reduced to the
-// canvas layer so it can sit behind the content of an existing
-// element instead of bringing its own card.
 export default function PixelCanvas({
   active,
   colors = "#e0f2fe,#7dd3fc,#0ea5e9",
@@ -107,7 +88,6 @@ export default function PixelCanvas({
   const pixelsRef = React.useRef<Pixel[]>([]);
   const frameRef = React.useRef(0);
   const lastFrameRef = React.useRef(0);
-
   React.useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) {
@@ -117,14 +97,10 @@ export default function PixelCanvas({
     if (!ctx) {
       return;
     }
-
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    // Pixels that never shimmer for visitors who asked for less
-    // motion: they simply appear and leave.
     const effectiveSpeed = reducedMotion ? 0 : Math.min(speed, 100) * 0.001;
-
     const build = () => {
       const rect = canvas.getBoundingClientRect();
       const width = Math.floor(rect.width);
@@ -134,7 +110,6 @@ export default function PixelCanvas({
       }
       canvas.width = width;
       canvas.height = height;
-
       const palette = colors.split(",");
       const pixels: Pixel[] = [];
       for (let x = 0; x < width; x += gap) {
@@ -150,24 +125,20 @@ export default function PixelCanvas({
       }
       pixelsRef.current = pixels;
     };
-
     build();
     const observer = new ResizeObserver(build);
     observer.observe(canvas);
-
     return () => {
       observer.disconnect();
       window.cancelAnimationFrame(frameRef.current);
     };
   }, [colors, gap, speed]);
-
   React.useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) {
       return;
     }
-
     const frameGap = 1000 / 60;
     const step = (now: number) => {
       frameRef.current = window.requestAnimationFrame(step);
@@ -175,7 +146,6 @@ export default function PixelCanvas({
         return;
       }
       lastFrameRef.current = now;
-
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       let allIdle = true;
       for (const pixel of pixelsRef.current) {
@@ -188,20 +158,16 @@ export default function PixelCanvas({
           allIdle = false;
         }
       }
-      // Once everything has shrunk away there is nothing left to draw.
       if (allIdle) {
         window.cancelAnimationFrame(frameRef.current);
       }
     };
-
     window.cancelAnimationFrame(frameRef.current);
     frameRef.current = window.requestAnimationFrame(step);
-
     return () => {
       window.cancelAnimationFrame(frameRef.current);
     };
   }, [active]);
-
   return (
     <Box
       component="canvas"
@@ -212,7 +178,6 @@ export default function PixelCanvas({
         inset: 0,
         width: "100%",
         height: "100%",
-        // Purely decorative, so it must never swallow a click.
         pointerEvents: "none",
       }}
     />

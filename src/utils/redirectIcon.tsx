@@ -1,5 +1,3 @@
-// A small "opens elsewhere" arrow, drawn inline so no icon package is
-// needed. It inherits its color from the surrounding text.
 export default function RedirectIcon() {
   return (
     <svg

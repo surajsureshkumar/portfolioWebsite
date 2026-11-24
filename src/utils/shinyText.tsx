@@ -1,19 +1,10 @@
 "use client";
 import { Box } from "@mui/material";
 import { keyframes } from "@mui/material/styles";
-
 const shine = keyframes`
   from { background-position: 150% center; }
   to { background-position: -50% center; }
 `;
-
-// Text painted with a gradient that slides across it, so a band of
-// light appears to sweep over the letters.
-//
-// The base color defaults to currentColor, which means the text keeps
-// whatever color it inherits: on the home page buttons that is the
-// wave blended color, so the shine rides on top of the wave instead of
-// replacing it.
 export default function ShinyText({
   text,
   color = "currentColor",
@@ -32,8 +23,6 @@ export default function ShinyText({
       component="span"
       sx={{
         display: "inline-block",
-        // backgroundClip keeps the gradient inside the letter shapes,
-        // and a transparent fill lets it show through.
         backgroundImage:
           "linear-gradient(" +
           spreadDegrees +
@@ -53,8 +42,6 @@ export default function ShinyText({
         WebkitBackgroundClip: "text",
         WebkitTextFillColor: "transparent",
         animation: shine + " " + speedSeconds + "s linear infinite",
-        // Visitors who ask their system for less motion get the plain
-        // text with no sweep.
         "@media (prefers-reduced-motion: reduce)": {
           animation: "none",
           backgroundImage: "none",

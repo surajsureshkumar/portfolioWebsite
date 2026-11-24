@@ -1,10 +1,6 @@
 "use client";
 import { Box } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-
-// One row of a vertical timeline: a marker on the left rail with the
-// line running down to the next entry, and the entry's own content
-// beside it. Pass isLast on the final entry so the line stops there.
 export default function TimelineItem({
   isLast,
   children,
@@ -14,8 +10,6 @@ export default function TimelineItem({
 }) {
   return (
     <Box sx={{ display: "flex", gap: 2 }}>
-      {/* The line grows to fill whatever height the content beside
-          it takes. */}
       <Box
         sx={{
           display: "flex",
@@ -31,11 +25,7 @@ export default function TimelineItem({
             height: 8,
             borderRadius: "50%",
             bgcolor: "primary.main",
-            // Centers the dot on the first line of text.
             mt: "10px",
-            // Two shadows make the ring: the first is a gap in the
-            // modal's own color, the second is the circle drawn
-            // around it.
             boxShadow:
               "0 0 0 3px " +
               theme.palette.background.paper +

@@ -6,17 +6,14 @@ import { isSafeHttpsUrl } from "@/utils/links";
 import Modal from "@/utils/modal";
 import RedirectIcon from "@/utils/redirectIcon";
 import TabButton from "@/utils/tabButton";
-
 export default function Certifications() {
   const [open, setOpen] = React.useState(false);
-
   const handleOpen = () => {
     setOpen(true);
   };
   const handleClose = () => {
     setOpen(false);
   };
-
   return (
     <>
       <TabButton label="Certifications" onClick={handleOpen} />
@@ -29,8 +26,6 @@ export default function Certifications() {
           <Stack spacing={3}>
             {certifications.map((certification, index) => (
               <Box key={index}>
-                {/* The name itself links to the issuer's page when a
-                    valid URL exists; otherwise it is plain text. */}
                 {certification.name !== "" &&
                   (isSafeHttpsUrl(certification.credentialUrl) ? (
                     <Tooltip
