@@ -1,20 +1,23 @@
 "use client";
 import React from "react";
-import { Box, Modal as MuiModal, Tooltip, Typography } from "@mui/material";
+import {
+  Box,
+  Chip,
+  Modal as MuiModal,
+  Tooltip,
+  Typography,
+} from "@mui/material";
 import { education } from "@/data/education";
 import { isUsableImageSrc } from "@/utils/links";
 import Modal from "@/utils/modal";
 import TimelineItem from "@/utils/timelineItem";
 import TabButton from "@/utils/tabButton";
-
 export default function Education() {
   const [open, setOpen] = React.useState(false);
-  // The degree image currently shown enlarged, or null for none.
   const [enlarged, setEnlarged] = React.useState<{
     src: string;
     alt: string;
   } | null>(null);
-
   const handleOpen = () => {
     setOpen(true);
   };
@@ -24,7 +27,6 @@ export default function Education() {
   const handleCloseEnlarged = () => {
     setEnlarged(null);
   };
-
   return (
     <>
       <TabButton label="Education" onClick={handleOpen} />
@@ -41,9 +43,6 @@ export default function Education() {
                 isLast={index === education.length - 1}
               >
                 <Box
-                  // Text on the left, degree image beside it. On narrow
-                  // screens the image wraps below the text instead of
-                  // squeezing it.
                   sx={{
                     display: "flex",
                     flexWrap: "wrap",
@@ -63,13 +62,26 @@ export default function Education() {
                       {entry.major !== "" && ", " + entry.major}
                     </Typography>
                   )}
-                  {entry.minor && (
-                    <Typography
-                      variant="body2"
-                      sx={{ color: "text.secondary" }}
+                  {entry.courses.length > 0 && (
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: 0.75,
+                        mt: 1,
+                        mb: 1,
+                      }}
                     >
-                      Minor: {entry.minor}
-                    </Typography>
+                      {entry.courses.map((course) => (
+                        <Chip
+                          key={course}
+                          label={course}
+                          size="small"
+                          color="secondary"
+                          variant="outlined"
+                        />
+                      ))}
+                    </Box>
                   )}
                   <Typography
                     variant="caption"
@@ -93,8 +105,7 @@ export default function Education() {
                     </Typography>
                   )}
                 </Box>
-                {isUsableImageSrc(entry.degreeImageUrl) ? (
-                  // The real degree image: click to enlarge.
+                {isUsableImageSrc(entry.degreeImageUrl) && (
                   <Tooltip title="Clicking enlarges the image" arrow>
                     <Box
                       component="button"
@@ -135,29 +146,6 @@ export default function Education() {
                       />
                     </Box>
                   </Tooltip>
-                ) : (
-                  // No image yet: a quiet placeholder marking the spot.
-                  <Box
-                    sx={{
-                      width: 140,
-                      height: 100,
-                      flexShrink: 0,
-                      border: "2px dashed",
-                      borderColor: "divider",
-                      borderRadius: 1,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      px: 1,
-                    }}
-                  >
-                    <Typography
-                      variant="caption"
-                      sx={{ color: "text.secondary", textAlign: "center" }}
-                    >
-                      Degree image
-                    </Typography>
-                  </Box>
                 )}
                 </Box>
               </TimelineItem>
@@ -165,8 +153,6 @@ export default function Education() {
           </Box>
         )}
       </Modal>
-      {/* Full size view of a degree image. Click anywhere or press
-          Escape to close. */}
       <MuiModal
         open={enlarged !== null}
         onClose={handleCloseEnlarged}
