@@ -5,17 +5,15 @@ import { experience } from "@/data/experience";
 import Modal from "@/utils/modal";
 import TimelineItem from "@/utils/timelineItem";
 import TabButton from "@/utils/tabButton";
-
+const CURRENT_STATUS = "Looking for new opportunities";
 export default function WorkExperience() {
   const [open, setOpen] = React.useState(false);
-
   const handleOpen = () => {
     setOpen(true);
   };
   const handleClose = () => {
     setOpen(false);
   };
-
   return (
     <>
       <TabButton label="Work Experience" onClick={handleOpen} />
@@ -26,6 +24,14 @@ export default function WorkExperience() {
           </Typography>
         ) : (
           <Box>
+            <TimelineItem isLast={false}>
+              <Typography
+                variant="subtitle1"
+                sx={{ fontWeight: 600, color: "primary.main" }}
+              >
+                {CURRENT_STATUS}
+              </Typography>
+            </TimelineItem>
             {experience.map((job, index) => {
               const isLast = index === experience.length - 1;
               return (
