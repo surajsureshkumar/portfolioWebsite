@@ -41,6 +41,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# local-only playwright smoke tests
+/tests-private/
+/test-results/
+/playwright-report/
+
 # folders
 **/data/
 **/public/
