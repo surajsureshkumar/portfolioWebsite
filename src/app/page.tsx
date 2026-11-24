@@ -1,6 +1,7 @@
 import { Box, Stack } from "@mui/material";
 import About from "@/components/about/About";
 import AboutMe from "@/components/aboutMe/AboutMe";
+import Contact from "@/components/contact/Contact";
 import Projects from "@/components/projects/Projects";
 import Education from "@/components/education/Education";
 import WorkExperience from "@/components/workExperience/WorkExperience";
@@ -47,6 +48,7 @@ export default function Home() {
           <Education />
           <WorkExperience />
           <Certifications />
+          <Contact />
         </Stack>
       </Box>
     </>
