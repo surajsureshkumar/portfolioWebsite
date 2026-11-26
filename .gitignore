@@ -44,8 +44,8 @@ next-env.d.ts
 # local notes
 issues.md
 
-# local-only playwright smoke tests
-/tests-private/
+# playwright artefacts
+/tests/test-results/
 /test-results/
 /playwright-report/
 
