@@ -9,6 +9,7 @@ import {
   YahooIcon,
 } from "@/utils/brandIcons";
 import Modal from "@/utils/modal";
+import RedirectIcon from "@/utils/redirectIcon";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 import SmallModal from "@/utils/smallModal";
 import TabButton from "@/utils/tabButton";
@@ -130,8 +131,15 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   underline="hover"
                   data-testid="linkedin-link"
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 0.5,
+                    verticalAlign: "middle",
+                  }}
                 >
                   {entry.linkedin}
+                  <RedirectIcon />
                 </Link>
               </Typography>
             </React.Fragment>
