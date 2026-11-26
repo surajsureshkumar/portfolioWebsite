@@ -6,6 +6,8 @@ const RASPBERRY_PI_RED = "#c51a4a";
 const LOADING_TEXT = "POWERED BY RASPBERRY PI • ";
 const MINIMUM_VISIBLE_MILLISECONDS = 3000;
 const FADE_OUT_MILLISECONDS = 500;
+export const SPLASH_TOTAL_MILLISECONDS =
+  MINIMUM_VISIBLE_MILLISECONDS + FADE_OUT_MILLISECONDS;
 export default function LoadingScreen() {
   const [stage, setStage] = React.useState<"visible" | "fading" | "done">(
     "visible"
