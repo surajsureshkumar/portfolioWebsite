@@ -4,6 +4,7 @@ import { Box, Link, Tooltip } from "@mui/material";
 import Modal from "@/utils/modal";
 import TabButton from "@/utils/tabButton";
 import { GitHubIcon } from "@/utils/brandIcons";
+import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 const REPOSITORIES_URL = "https://github.com/surajsureshkumar?tab=repositories";
 export default function Projects() {
   const [open, setOpen] = React.useState(false);
@@ -18,7 +19,11 @@ export default function Projects() {
       <TabButton label="Projects" onClick={handleOpen} />
       <Modal open={open} onClose={handleClose} title="Projects">
         <Box sx={{ display: "flex", justifyContent: "center", py: 2 }}>
-          <Tooltip title="Opens my repositories on GitHub in a new tab" arrow>
+          <Tooltip
+            title="Opens my repositories on GitHub in a new tab"
+            arrow
+            slotProps={yellowTooltipSlotProps}
+          >
             <Link
               href={REPOSITORIES_URL}
               target="_blank"
