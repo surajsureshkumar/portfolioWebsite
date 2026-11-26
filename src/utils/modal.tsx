@@ -6,7 +6,8 @@ const modalStyle = (theme: Theme) => ({
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: { xs: "92%", sm: 600 },
+  width: { xs: "92%", sm: "37.5rem" },
+  maxWidth: "calc(100vw - 32px)",
   maxHeight: "85vh",
   display: "flex",
   flexDirection: "column",
@@ -74,12 +75,25 @@ export default function Modal({
             size="small"
             sx={{ color: "text.secondary" }}
           >
-            <Typography component="span" sx={{ fontSize: 20, lineHeight: 1 }}>
+            <Typography
+              component="span"
+              sx={{ fontSize: "1.25rem", lineHeight: 1 }}
+            >
               &#215;
             </Typography>
           </IconButton>
         </Box>
-        <Box sx={{ overflowY: "auto", px: 3, py: 2.5 }}>{children}</Box>
+        <Box
+          sx={{
+            overflowY: "auto",
+            overflowX: "hidden",
+            overflowWrap: "anywhere",
+            px: 3,
+            py: 2.5,
+          }}
+        >
+          {children}
+        </Box>
       </Box>
     </MuiModal>
   );

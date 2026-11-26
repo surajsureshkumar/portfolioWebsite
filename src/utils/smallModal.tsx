@@ -6,7 +6,8 @@ const smallModalStyle = (theme: Theme) => ({
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: { xs: "86%", sm: 340 },
+  width: { xs: "86%", sm: "21.25rem" },
+  maxWidth: "calc(100vw - 32px)",
   maxHeight: "70vh",
   display: "flex",
   flexDirection: "column",
@@ -75,12 +76,25 @@ export default function SmallModal({
             size="small"
             sx={{ color: "text.secondary" }}
           >
-            <Typography component="span" sx={{ fontSize: 18, lineHeight: 1 }}>
+            <Typography
+              component="span"
+              sx={{ fontSize: "1.125rem", lineHeight: 1 }}
+            >
               &#215;
             </Typography>
           </IconButton>
         </Box>
-        <Box sx={{ overflowY: "auto", px: 2.5, py: 2 }}>{children}</Box>
+        <Box
+          sx={{
+            overflowY: "auto",
+            overflowX: "hidden",
+            overflowWrap: "anywhere",
+            px: 2.5,
+            py: 2,
+          }}
+        >
+          {children}
+        </Box>
       </Box>
     </MuiModal>
   );
