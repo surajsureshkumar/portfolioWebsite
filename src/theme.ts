@@ -46,13 +46,29 @@ const palettes = {
   },
 };
 
-export function createAppTheme(mode: ThemeMode) {
+const DEFAULT_FONT_STACK =
+  '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+
+const DYSLEXIC_FONT_STACK =
+  'OpenDyslexic, Verdana, Tahoma, "Trebuchet MS", Arial, sans-serif';
+
+export const TEXT_SCALES = [100, 125, 150, 175, 200];
+
+export function createAppTheme(mode: ThemeMode, dyslexicFont = false) {
   return createTheme({
     palette: palettes[mode],
     typography: {
-      fontFamily:
-        '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+      fontFamily: dyslexicFont ? DYSLEXIC_FONT_STACK : DEFAULT_FONT_STACK,
     },
+    components: dyslexicFont
+      ? {
+          MuiCssBaseline: {
+            styleOverrides: {
+              body: { letterSpacing: "0.02em", wordSpacing: "0.08em" },
+            },
+          },
+        }
+      : {},
   });
 }
 
