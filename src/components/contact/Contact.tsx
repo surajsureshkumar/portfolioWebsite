@@ -9,6 +9,7 @@ import {
   YahooIcon,
 } from "@/utils/brandIcons";
 import Modal from "@/utils/modal";
+import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 import SmallModal from "@/utils/smallModal";
 import TabButton from "@/utils/tabButton";
 
@@ -100,8 +101,10 @@ export default function Contact() {
                   {entry.email}
                 </Link>{" "}
                 <Tooltip
-                  title="Clickable: opens a list of email providers to write from"
+                  title="Clicking on the email opens a list of email providers to send an email"
                   arrow
+                  placement="right"
+                  slotProps={yellowTooltipSlotProps}
                 >
                   <Box
                     component="span"
@@ -111,7 +114,7 @@ export default function Contact() {
                     sx={{
                       display: "inline-flex",
                       verticalAlign: "middle",
-                      color: "primary.main",
+                      color: "secondary.main",
                       cursor: "help",
                     }}
                   >
