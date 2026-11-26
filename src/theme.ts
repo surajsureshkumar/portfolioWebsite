@@ -1,33 +1,61 @@
 "use client";
 import { createTheme } from "@mui/material/styles";
-export const waveColorPool: string[] = [
-  "#a78bfa",
-  "#f472b6",
-  "#fbbf24",
-  "#34d399",
-  "#fb7185",
-  "#38bdf8",
-];
-export const theme = createTheme({
-  palette: {
-    mode: "dark",
-    primary: {
-      main: "#38bdf8",
-    },
-    secondary: {
-      main: "#fbbf24",
-    },
-    background: {
-      default: "#0f172a",
-      paper: "#1e293b",
-    },
-    text: {
-      primary: "#e2e8f0",
-      secondary: "#94a3b8",
-    },
+
+export type ThemeMode = "light" | "dark" | "colorblind";
+
+export const THEME_MODES: ThemeMode[] = ["light", "dark", "colorblind"];
+
+const wavePools: Record<ThemeMode, string[]> = {
+  light: ["#7c3aed", "#db2777", "#b45309", "#047857", "#be123c", "#0284c7"],
+  dark: ["#a78bfa", "#f472b6", "#fbbf24", "#34d399", "#fb7185", "#38bdf8"],
+  colorblind: [
+    "#56b4e9",
+    "#e69f00",
+    "#009e73",
+    "#f0e442",
+    "#cc79a7",
+    "#0072b2",
+  ],
+};
+
+export function waveColorPoolFor(mode: ThemeMode): string[] {
+  return wavePools[mode];
+}
+
+const palettes = {
+  light: {
+    mode: "light" as const,
+    primary: { main: "#0284c7" },
+    secondary: { main: "#b45309" },
+    background: { default: "#f1f5f9", paper: "#ffffff" },
+    text: { primary: "#0f172a", secondary: "#475569" },
   },
-  typography: {
-    fontFamily:
-      '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  dark: {
+    mode: "dark" as const,
+    primary: { main: "#38bdf8" },
+    secondary: { main: "#fbbf24" },
+    background: { default: "#0f172a", paper: "#1e293b" },
+    text: { primary: "#e2e8f0", secondary: "#94a3b8" },
   },
-});
+  colorblind: {
+    mode: "dark" as const,
+    primary: { main: "#56b4e9" },
+    secondary: { main: "#e69f00" },
+    background: { default: "#11161c", paper: "#1c232b" },
+    text: { primary: "#f0f0f0", secondary: "#a7b0b8" },
+  },
+};
+
+export function createAppTheme(mode: ThemeMode) {
+  return createTheme({
+    palette: palettes[mode],
+    typography: {
+      fontFamily:
+        '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    },
+  });
+}
+
+export const waveColorPool = wavePools.dark;
+
+export const theme = createAppTheme("dark");

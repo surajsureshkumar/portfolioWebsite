@@ -7,11 +7,13 @@ import Education from "@/components/education/Education";
 import WorkExperience from "@/components/workExperience/WorkExperience";
 import HexagonBackground from "@/components/background/HexagonBackground";
 import LoadingScreen from "@/components/loading/LoadingScreen";
+import ThemeModeSlider from "@/components/themeMode/ThemeModeSlider";
 export default function Home() {
   return (
     <>
       <LoadingScreen />
       <HexagonBackground />
+      <ThemeModeSlider />
       <Box
         component="main"
         sx={{

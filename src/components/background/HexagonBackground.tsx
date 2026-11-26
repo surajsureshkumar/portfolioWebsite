@@ -1,7 +1,8 @@
 "use client";
 import React from "react";
 import { useTheme } from "@mui/material/styles";
-import { waveColorPool } from "@/theme";
+import { waveColorPoolFor } from "@/theme";
+import { useThemeMode } from "@/app/providers";
 const HEXAGON_RADIUS = 36;
 const WAVE_SPEED = 320;
 const WAVE_WIDTH = 90;
@@ -44,6 +45,7 @@ export default function HexagonBackground() {
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
   const theme = useTheme();
   const baseColor = theme.palette.primary.main;
+  const { mode } = useThemeMode();
   React.useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) {
@@ -53,7 +55,8 @@ export default function HexagonBackground() {
     if (!ctx) {
       return;
     }
-    const pool = (waveColorPool.length > 0 ? waveColorPool : [baseColor]).map(
+    const modePool = waveColorPoolFor(mode);
+    const pool = (modePool.length > 0 ? modePool : [baseColor]).map(
       hexToRgb
     );
     let highlightTargets = Array.from(
@@ -190,7 +193,7 @@ export default function HexagonBackground() {
         element.style.setProperty("--wave-intensity", "0");
       }
     };
-  }, [baseColor]);
+  }, [baseColor, mode]);
   return (
     <canvas
       ref={canvasRef}
