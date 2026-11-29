@@ -6,6 +6,7 @@ import Education from "@/components/education/Education";
 import WorkExperience from "@/components/workExperience/WorkExperience";
 import HexagonBackground from "@/components/background/HexagonBackground";
 import LoadingScreen from "@/components/loading/LoadingScreen";
+import ResumeCard from "@/components/resume/ResumeCard";
 import SocialDock from "@/components/socials/SocialDock";
 import AccessibilityBar from "@/components/themeMode/AccessibilityBar";
 export default function Home() {
@@ -32,11 +33,14 @@ export default function Home() {
         }}
       >
         <About />
+        <Box sx={{ mt: 5 }}>
+          <ResumeCard />
+        </Box>
         <Stack
           direction={{ xs: "column", sm: "row" }}
           spacing={2}
           useFlexGap
-          sx={{ mt: 5, flexWrap: "wrap", justifyContent: "center" }}
+          sx={{ mt: 9, flexWrap: "wrap", justifyContent: "center" }}
         >
           <WorkExperience />
           <Projects />

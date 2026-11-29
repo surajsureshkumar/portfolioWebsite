@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
           // Stops browsers from guessing content types.
           { key: "X-Content-Type-Options", value: "nosniff" },
           // Blocks the site from being embedded in iframes (clickjacking).
-          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
           // Sends only the origin when following links to other sites.
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           // This site never needs these browser features.

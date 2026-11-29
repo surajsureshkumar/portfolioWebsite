@@ -1,14 +1,16 @@
 "use client";
 import { Box, IconButton, Modal as MuiModal, Typography } from "@mui/material";
 import { alpha, Theme } from "@mui/material/styles";
-const modalStyle = (theme: Theme) => ({
+const modalStyle = (theme: Theme, wide: boolean) => ({
   position: "absolute",
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: { xs: "92%", sm: "37.5rem" },
-  maxWidth: "calc(100vw - 32px)",
-  maxHeight: "85vh",
+  width: wide
+    ? "min(calc((96vh - 116px) * 0.7727 + 2rem), 96vw)"
+    : { xs: "92%", sm: "37.5rem" },
+  maxWidth: wide ? "96vw" : "calc(100vw - 32px)",
+  maxHeight: wide ? "98vh" : "85vh",
   display: "flex",
   flexDirection: "column",
   bgcolor: alpha(theme.palette.background.paper, 0.55),
@@ -29,11 +31,13 @@ export default function Modal({
   onClose,
   title,
   children,
+  wide = false,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   children: React.ReactNode;
+  wide?: boolean;
 }) {
   const titleId = "modal-title-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   return (
@@ -49,7 +53,7 @@ export default function Modal({
         },
       }}
     >
-      <Box sx={modalStyle}>
+      <Box sx={(theme) => modalStyle(theme, wide)}>
         <Box
           sx={(theme) => ({
             display: "flex",
@@ -88,8 +92,8 @@ export default function Modal({
             overflowY: "auto",
             overflowX: "hidden",
             overflowWrap: "anywhere",
-            px: 3,
-            py: 2.5,
+            px: wide ? 1.5 : 3,
+            py: wide ? 1 : 2.5,
           }}
         >
           {children}
