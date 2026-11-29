@@ -2,6 +2,8 @@ export interface Personal {
   firstName: string;
   lastName: string;
   bio: string;
+  whoAmI: string;
+  whatIDo: string;
   emailAddress: string;
   phone: string;
   physicalLocation: string;

@@ -1,10 +1,17 @@
 "use client";
-import { Box, Typography } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
 import { personalInformation } from "@/data/personal";
 import { blendWithWave } from "@/utils/waveHighlight";
+import TechStack from "./TechStack";
+
 export default function About() {
   const person = personalInformation;
   const fullName = (person.firstName + " " + person.lastName).trim();
+  const points = [
+    { label: "Who am I", value: person.whoAmI },
+    { label: "What do I do", value: person.whatIDo },
+    { label: "Tech stack", value: "" },
+  ];
   return (
     <Box
       sx={{
@@ -30,7 +37,7 @@ export default function About() {
           {fullName}
         </Typography>
       )}
-      <Box sx={{ maxWidth: 640 }}>
+      <Box sx={{ maxWidth: 640, width: "100%" }}>
         {person.physicalLocation !== "" && (
           <Typography
             variant="body2"
@@ -43,19 +50,35 @@ export default function About() {
             {person.physicalLocation}
           </Typography>
         )}
-        {person.bio !== "" && (
-          <Typography
-            variant="body1"
-            data-wave-highlight="true"
-            sx={(theme) => ({
-              mt: 2,
-              color: blendWithWave(theme.palette.text.secondary),
-            })}
-          >
-            {person.bio}
-          </Typography>
-        )}
+        <Stack spacing={3} sx={{ mt: 4, textAlign: "left" }}>
+          {points.map((point) => (
+            <Box key={point.label}>
+              <Box sx={{ minWidth: 0 }}>
+                <Typography
+                  variant="h6"
+                  component="p"
+                  sx={{ fontWeight: 700 }}
+                >
+                  {point.label}:
+                </Typography>
+                {point.value !== "" && (
+                  <Typography
+                    variant="body1"
+                    data-wave-highlight="true"
+                    sx={(theme) => ({
+                      mt: 0.5,
+                      color: blendWithWave(theme.palette.text.secondary),
+                    })}
+                  >
+                    {point.value}
+                  </Typography>
+                )}
+              </Box>
+            </Box>
+          ))}
+        </Stack>
       </Box>
+      <TechStack />
     </Box>
   );
 }
