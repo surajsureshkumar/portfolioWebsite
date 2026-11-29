@@ -24,7 +24,8 @@ export default function Home() {
           alignItems: "center",
           justifyContent: "center",
           px: 2,
-          py: 6,
+          pt: 6,
+          pb: 46,
           position: "relative",
           zIndex: 1,
         }}

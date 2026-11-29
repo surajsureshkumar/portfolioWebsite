@@ -12,7 +12,7 @@ export default function About() {
         flexDirection: "column",
         alignItems: "center",
         textAlign: "center",
-        maxWidth: 640,
+        width: "100%",
       }}
     >
       {fullName !== "" && (
@@ -20,39 +20,42 @@ export default function About() {
           component="h1"
           sx={{
             fontWeight: 800,
-            lineHeight: 1.1,
-            letterSpacing: "-0.02em",
-            fontSize: "clamp(2.5rem, 9vw, 5rem)",
+            lineHeight: 1.05,
+            letterSpacing: "-0.03em",
+            fontSize: "min(9.5vw, 8rem)",
+            whiteSpace: "nowrap",
             color: "text.primary",
           }}
         >
           {fullName}
         </Typography>
       )}
-      {person.physicalLocation !== "" && (
-        <Typography
-          variant="body2"
-          data-wave-highlight="true"
-          sx={(theme) => ({
-            mt: 0.5,
-            color: blendWithWave(theme.palette.text.secondary),
-          })}
-        >
-          {person.physicalLocation}
-        </Typography>
-      )}
-      {person.bio !== "" && (
-        <Typography
-          variant="body1"
-          data-wave-highlight="true"
-          sx={(theme) => ({
-            mt: 2,
-            color: blendWithWave(theme.palette.text.secondary),
-          })}
-        >
-          {person.bio}
-        </Typography>
-      )}
+      <Box sx={{ maxWidth: 640 }}>
+        {person.physicalLocation !== "" && (
+          <Typography
+            variant="body2"
+            data-wave-highlight="true"
+            sx={(theme) => ({
+              mt: 1,
+              color: blendWithWave(theme.palette.text.secondary),
+            })}
+          >
+            {person.physicalLocation}
+          </Typography>
+        )}
+        {person.bio !== "" && (
+          <Typography
+            variant="body1"
+            data-wave-highlight="true"
+            sx={(theme) => ({
+              mt: 2,
+              color: blendWithWave(theme.palette.text.secondary),
+            })}
+          >
+            {person.bio}
+          </Typography>
+        )}
+      </Box>
     </Box>
   );
 }
