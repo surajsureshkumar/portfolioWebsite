@@ -1,6 +1,6 @@
 import { expect, Page, test } from "@playwright/test";
 
-const TABS = ["About Me", "Work Experience", "Projects", "Education", "Contact"];
+const TABS = ["Work Experience", "Projects", "Education", "Contact"];
 const REPOSITORIES_URL = "https://github.com/surajsureshkumar?tab=repositories";
 
 const MODE_BACKGROUNDS = {
@@ -41,10 +41,11 @@ test("every tab opens and closes", async ({ page }) => {
   }
 });
 
-test("about me links out to every social account", async ({ page }) => {
-  await openTab(page, "About Me");
-  for (const label of ["GitHub", "X", "Steam"]) {
-    const link = page.getByRole("link", { name: label, exact: true });
+test("the social dock links out to every account", async ({ page }) => {
+  const dock = page.getByRole("contentinfo", { name: "Social links" });
+  await expect(dock).toBeVisible();
+  for (const label of ["GitHub", "LinkedIn", "X", "Steam"]) {
+    const link = dock.getByRole("link", { name: label, exact: true });
     await expect(link).toHaveAttribute("href", /^https:\/\/\S+$/);
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", /noopener/);
@@ -88,13 +89,6 @@ test("the email link offers a mail provider for each service", async ({
     expect(href).toContain(encodeURIComponent(email));
     await expect(link).toHaveAttribute("target", "_blank");
   }
-});
-
-test("the linkedin link opens in a new tab", async ({ page }) => {
-  await openTab(page, "Contact");
-  const link = page.getByTestId("linkedin-link");
-  await expect(link).toHaveAttribute("href", /^https:\/\/\S+$/);
-  await expect(link).toHaveAttribute("target", "_blank");
 });
 
 test("projects links to the repository list", async ({ page }) => {

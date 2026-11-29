@@ -1,12 +1,12 @@
 import { Box, Stack } from "@mui/material";
 import About from "@/components/about/About";
-import AboutMe from "@/components/aboutMe/AboutMe";
 import Contact from "@/components/contact/Contact";
 import Projects from "@/components/projects/Projects";
 import Education from "@/components/education/Education";
 import WorkExperience from "@/components/workExperience/WorkExperience";
 import HexagonBackground from "@/components/background/HexagonBackground";
 import LoadingScreen from "@/components/loading/LoadingScreen";
+import SocialDock from "@/components/socials/SocialDock";
 import AccessibilityBar from "@/components/themeMode/AccessibilityBar";
 export default function Home() {
   return (
@@ -14,6 +14,7 @@ export default function Home() {
       <LoadingScreen />
       <HexagonBackground />
       <AccessibilityBar />
+      <SocialDock />
       <Box
         component="main"
         sx={{
@@ -35,7 +36,6 @@ export default function Home() {
           useFlexGap
           sx={{ mt: 5, flexWrap: "wrap", justifyContent: "center" }}
         >
-          <AboutMe />
           <WorkExperience />
           <Projects />
           <Education />
