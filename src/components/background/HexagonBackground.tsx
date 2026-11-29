@@ -7,7 +7,8 @@ const HEXAGON_RADIUS = 36;
 const WAVE_SPEED = 320;
 const WAVE_WIDTH = 90;
 const WAVE_GAP = 150;
-const BASE_ALPHA = 0.07;
+const BASE_ALPHA = 0.15;
+const RESTING_COLOR = "#b45309";
 const PEAK_STROKE_ALPHA = 0.55;
 const PEAK_FILL_ALPHA = 0.12;
 function hexToRgb(hex: string): { r: number; g: number; b: number } {
@@ -55,6 +56,7 @@ export default function HexagonBackground() {
     if (!ctx) {
       return;
     }
+    const resting = hexToRgb(RESTING_COLOR);
     const modePool = waveColorPoolFor(mode);
     const pool = (modePool.length > 0 ? modePool : [baseColor]).map(
       hexToRgb
@@ -98,37 +100,36 @@ export default function HexagonBackground() {
     };
     const drawFrame = (
       waveFront: number,
-      previous: { r: number; g: number; b: number },
-      current: { r: number; g: number; b: number }
+      current: { r: number; g: number; b: number },
     ) => {
       ctx.clearRect(0, 0, width, height);
       ctx.lineWidth = 1;
       for (const hexagon of hexagons) {
         const distance = hexagon.alongWave - waveFront;
         const intensity = Math.exp(
-          -(distance * distance) / (2 * WAVE_WIDTH * WAVE_WIDTH)
+          -(distance * distance) / (2 * WAVE_WIDTH * WAVE_WIDTH),
         );
-        let r: number;
-        let g: number;
-        let b: number;
-        if (distance <= 0) {
-          r = current.r;
-          g = current.g;
-          b = current.b;
-        } else {
-          r = Math.round(previous.r + (current.r - previous.r) * intensity);
-          g = Math.round(previous.g + (current.g - previous.g) * intensity);
-          b = Math.round(previous.b + (current.b - previous.b) * intensity);
-        }
+        const r = Math.round(resting.r + (current.r - resting.r) * intensity);
+        const g = Math.round(resting.g + (current.g - resting.g) * intensity);
+        const b = Math.round(resting.b + (current.b - resting.b) * intensity);
         traceHexagon(ctx, hexagon.x, hexagon.y, HEXAGON_RADIUS - 2);
         if (intensity > 0.01) {
           ctx.fillStyle =
-            "rgba(" + r + "," + g + "," + b + "," + intensity * PEAK_FILL_ALPHA + ")";
+            "rgba(" +
+            r +
+            "," +
+            g +
+            "," +
+            b +
+            "," +
+            intensity * PEAK_FILL_ALPHA +
+            ")";
           ctx.fill();
         }
         const strokeAlpha =
           BASE_ALPHA + intensity * (PEAK_STROKE_ALPHA - BASE_ALPHA);
-        ctx.strokeStyle = "rgba(" + r + "," + g + "," + b + "," + strokeAlpha + ")";
+        ctx.strokeStyle =
+          "rgba(" + r + "," + g + "," + b + "," + strokeAlpha + ")";
         ctx.stroke();
       }
     };
@@ -163,14 +164,13 @@ export default function HexagonBackground() {
       const totalTravel = elapsedSeconds * WAVE_SPEED;
       const sweepNumber = Math.floor(totalTravel / travelDistance);
       const current = pool[sweepNumber % pool.length];
-      const previous = pool[(sweepNumber + pool.length - 1) % pool.length];
       const waveFront = (totalTravel % travelDistance) - 3 * WAVE_WIDTH;
-      drawFrame(waveFront, previous, current);
+      drawFrame(waveFront, current);
       paintHighlights(waveFront, current);
       animationFrame = window.requestAnimationFrame(animate);
     };
     const drawStill = () => {
-      drawFrame(-100000, pool[0], pool[0]);
+      drawFrame(-100000, pool[0]);
     };
     const handleResize = () => {
       buildGrid();
