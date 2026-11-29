@@ -1,8 +1,19 @@
 "use client";
+import React from "react";
 import { Box, Stack, Typography } from "@mui/material";
 import { personalInformation } from "@/data/personal";
 import { blendWithWave } from "@/utils/waveHighlight";
 import TechStack from "./TechStack";
+
+const TIME_ZONE = "Asia/Kolkata";
+
+const formatLocalTime = () =>
+  new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: TIME_ZONE,
+  }).format(new Date());
 
 function LocationPin() {
   return (
@@ -33,6 +44,16 @@ export default function About() {
     { label: "What do I do", value: person.whatIDo },
     { label: "Tech stack", value: "" },
   ];
+  const [localTime, setLocalTime] = React.useState("");
+
+  React.useEffect(() => {
+    setLocalTime(formatLocalTime());
+    const timer = window.setInterval(
+      () => setLocalTime(formatLocalTime()),
+      20_000
+    );
+    return () => window.clearInterval(timer);
+  }, []);
   return (
     <Box
       sx={{
@@ -74,6 +95,7 @@ export default function About() {
           >
             <LocationPin />
             {person.physicalLocation}
+            {localTime !== "" && " · " + localTime}
           </Typography>
         )}
         <Stack spacing={3} sx={{ mt: 4, textAlign: "left" }}>

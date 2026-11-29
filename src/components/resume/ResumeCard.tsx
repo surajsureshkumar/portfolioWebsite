@@ -10,7 +10,6 @@ const PAGE_RATIO = "0.7727";
 const PAGE_HEIGHT = "62vh";
 const PAGE_HEIGHT_WIDE = "calc(96vh - 116px)";
 const RESUME_NAME = "Suraj Sureshkumar Resume.pdf";
-const RESUME_UPDATED = "Updated Nov 2026";
 
 function DownloadIcon() {
   return (
@@ -95,9 +94,6 @@ export default function ResumeCard() {
               sx={{ fontWeight: 700, color: "#0f172a" }}
             >
               {RESUME_NAME}
-            </Typography>
-            <Typography variant="caption" sx={{ color: "#475569" }}>
-              {RESUME_UPDATED}
             </Typography>
           </Box>
           <Box
