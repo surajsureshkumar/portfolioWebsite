@@ -48,11 +48,12 @@ export default function About() {
           component="h1"
           sx={{
             fontWeight: 800,
-            lineHeight: 1.05,
+            lineHeight: 1.35,
             letterSpacing: "-0.03em",
             fontSize: "min(9.5vw, 8rem)",
             whiteSpace: "nowrap",
             color: "text.primary",
+            mt: 8,
           }}
         >
           {fullName}
@@ -79,11 +80,7 @@ export default function About() {
           {points.map((point) => (
             <Box key={point.label}>
               <Box sx={{ minWidth: 0 }}>
-                <Typography
-                  variant="h6"
-                  component="p"
-                  sx={{ fontWeight: 700 }}
-                >
+                <Typography variant="h6" component="p" sx={{ fontWeight: 700 }}>
                   {point.label}:
                 </Typography>
                 {point.value !== "" && (

@@ -1,6 +1,6 @@
 import { Box, Stack } from "@mui/material";
 import About from "@/components/about/About";
-import Contact from "@/components/contact/Contact";
+import ContactDock from "@/components/contact/ContactDock";
 import Projects from "@/components/projects/Projects";
 import Education from "@/components/education/Education";
 import WorkExperience from "@/components/workExperience/WorkExperience";
@@ -15,6 +15,7 @@ export default function Home() {
       <HexagonBackground />
       <AccessibilityBar />
       <SocialDock />
+      <ContactDock />
       <Box
         component="main"
         sx={{
@@ -40,7 +41,6 @@ export default function Home() {
           <WorkExperience />
           <Projects />
           <Education />
-          <Contact />
         </Stack>
       </Box>
     </>

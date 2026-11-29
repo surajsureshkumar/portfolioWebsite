@@ -1,6 +1,6 @@
 import { expect, Page, test } from "@playwright/test";
 
-const TABS = ["Work Experience", "Projects", "Education", "Contact"];
+const TABS = ["Work Experience", "Projects", "Education"];
 const REPOSITORIES_URL = "https://github.com/surajsureshkumar?tab=repositories";
 
 const MODE_BACKGROUNDS = {
@@ -52,20 +52,26 @@ test("the social dock links out to every account", async ({ page }) => {
   }
 });
 
-test("the email hint explains that the address is clickable", async ({
+test("the contact dock copies the phone number and email", async ({
   page,
+  context,
 }) => {
-  await openTab(page, "Contact");
-  await page.getByTestId("email-hint").hover();
-  await expect(page.getByRole("tooltip")).toContainText(
-    "opens a list of email providers"
-  );
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const dock = page.getByLabel("Contact details");
+  await expect(dock).toBeVisible();
+
+  await page.getByTestId("copy-email").click();
+  const copiedEmail = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copiedEmail).toContain("@");
+
+  await page.getByTestId("copy-phone").click();
+  const copiedPhone = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copiedPhone).not.toEqual("");
 });
 
 test("the email link offers a mail provider for each service", async ({
   page,
 }) => {
-  await openTab(page, "Contact");
   const email = (
     (await page.getByTestId("email-link").textContent()) ?? ""
   ).trim();
