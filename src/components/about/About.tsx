@@ -3,6 +3,7 @@ import React from "react";
 import { Box, Typography } from "@mui/material";
 import { personalInformation } from "@/data/personal";
 import { blendWithWave } from "@/utils/waveHighlight";
+import Reveal from "@/utils/reveal";
 
 const TIME_ZONE = "Asia/Kolkata";
 
@@ -68,6 +69,7 @@ export default function About() {
       }}
     >
       {fullName !== "" && (
+        <Reveal>
         <Typography
           component="h1"
           sx={{
@@ -82,9 +84,11 @@ export default function About() {
         >
           {fullName}
         </Typography>
+        </Reveal>
       )}
       <Box sx={{ maxWidth: 640, width: "100%" }}>
         {person.physicalLocation !== "" && (
+          <Reveal>
           <Typography
             variant="body2"
             data-wave-highlight="true"
@@ -100,14 +104,18 @@ export default function About() {
             {person.physicalLocation}
             {localTime !== "" && " · " + localTime}
           </Typography>
+          </Reveal>
         )}
-        <Typography
-          variant="h6"
-          component="p"
-          sx={{ fontWeight: 700, mt: 4, textAlign: "left" }}
-        >
-          About me:
-        </Typography>
+        <Reveal>
+          <Typography
+            variant="h6"
+            component="p"
+            sx={{ fontWeight: 700, mt: 4, textAlign: "left" }}
+          >
+            About me:
+          </Typography>
+        </Reveal>
+        <Reveal>
         <Typography
           variant="body1"
           data-wave-highlight="true"
@@ -122,6 +130,7 @@ export default function About() {
         >
           {LOREM}
         </Typography>
+        </Reveal>
       </Box>
     </Box>
   );

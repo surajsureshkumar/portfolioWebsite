@@ -1,12 +1,13 @@
-import { Box, Stack } from "@mui/material";
+import { Box } from "@mui/material";
 import About from "@/components/about/About";
 import ContactDock from "@/components/contact/ContactDock";
 import Projects from "@/components/projects/Projects";
-import Education from "@/components/education/Education";
+import EducationSection from "@/components/education/EducationSection";
 import WorkExperienceSection from "@/components/workExperience/WorkExperienceSection";
 import HexagonBackground from "@/components/background/HexagonBackground";
 import LoadingScreen from "@/components/loading/LoadingScreen";
 import ResumeCard from "@/components/resume/ResumeCard";
+import Reveal from "@/utils/reveal";
 import TechStackSection from "@/components/about/TechStackSection";
 import SocialDock from "@/components/socials/SocialDock";
 import AccessibilityBar from "@/components/themeMode/AccessibilityBar";
@@ -34,24 +35,43 @@ export default function Home() {
         }}
       >
         <About />
-        <Box sx={{ mt: 6, width: "100%", display: "flex", justifyContent: "center" }}>
+        <Reveal
+          sx={{
+            mt: 6,
+            width: "100%",
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
           <WorkExperienceSection />
-        </Box>
-        <Box sx={{ mt: 6, width: "100%" }}>
+        </Reveal>
+        <Reveal sx={{ mt: 6, width: "100%" }}>
           <TechStackSection />
-        </Box>
-        <Box sx={{ mt: 6 }}>
+        </Reveal>
+        <Reveal sx={{ mt: 6 }}>
           <ResumeCard />
-        </Box>
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
-          spacing={2}
-          useFlexGap
-          sx={{ mt: 9, flexWrap: "wrap", justifyContent: "center" }}
+        </Reveal>
+        <Reveal
+          sx={{
+            mt: 6,
+            width: "100%",
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
+          <EducationSection />
+        </Reveal>
+        <Reveal
+          sx={{
+            mt: 9,
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 2,
+            justifyContent: "center",
+          }}
         >
           <Projects />
-          <Education />
-        </Stack>
+        </Reveal>
       </Box>
     </>
   );

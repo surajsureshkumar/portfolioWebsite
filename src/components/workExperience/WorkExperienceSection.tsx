@@ -1,26 +1,53 @@
 "use client";
-import { Box, Typography } from "@mui/material";
+import React from "react";
+import { Box, Collapse, Typography } from "@mui/material";
 import { experience } from "@/data/experience";
 import TimelineItem from "@/utils/timelineItem";
 
-const CURRENT_STATUS = "Looking for new opportunities";
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <Box
+      component="svg"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      sx={{
+        transform: open ? "rotate(90deg)" : "rotate(0deg)",
+        transition: "transform 160ms",
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      }}
+    >
+      <path d="m9 18 6-6-6-6" />
+    </Box>
+  );
+}
 
 export default function WorkExperienceSection() {
+  const [openJobs, setOpenJobs] = React.useState<number[]>([]);
+
+  const toggle = (index: number) => {
+    setOpenJobs((current) =>
+      current.includes(index)
+        ? current.filter((item) => item !== index)
+        : [...current, index]
+    );
+  };
+
   return (
     <Box sx={{ maxWidth: 640, width: "100%", textAlign: "left" }}>
       <Typography variant="h6" component="p" sx={{ fontWeight: 700, mb: 2 }}>
         Work experience:
       </Typography>
-      <TimelineItem isLast={false}>
-        <Typography
-          variant="subtitle1"
-          sx={{ fontWeight: 600, color: "primary.main" }}
-        >
-          {CURRENT_STATUS}
-        </Typography>
-      </TimelineItem>
       {experience.map((job, index) => {
         const isLast = index === experience.length - 1;
+        const duties = job.duties.filter((duty) => duty.trim() !== "");
+        const isOpen = openJobs.includes(index);
         return (
           <TimelineItem key={index} isLast={isLast}>
             {job.companyName !== "" && (
@@ -46,6 +73,53 @@ export default function WorkExperienceSection() {
                 .filter((part) => part !== "")
                 .join(" | ")}
             </Typography>
+            {duties.length > 0 && (
+              <>
+                <Box
+                  component="button"
+                  type="button"
+                  onClick={() => toggle(index)}
+                  aria-expanded={isOpen}
+                  data-testid={"duties-toggle-" + index}
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 1,
+                    mt: 1.5,
+                    p: 0,
+                    border: 0,
+                    bgcolor: "transparent",
+                    color: "primary.main",
+                    font: "inherit",
+                    fontSize: "0.9375rem",
+                    cursor: "pointer",
+                    "&:hover": { textDecoration: "underline" },
+                  }}
+                >
+                  <Chevron open={isOpen} />
+                  Show work and responsibilities
+                </Box>
+                <Collapse in={isOpen} unmountOnExit>
+                  <Box component="ul" sx={{ pl: 3, mt: 1.5, mb: 0 }}>
+                    {duties.map((duty, dutyIndex) => (
+                      <Typography
+                        key={dutyIndex}
+                        component="li"
+                        variant="body2"
+                        sx={{
+                          color: "text.secondary",
+                          mb: 1,
+                          fontSize: "0.9375rem",
+                          lineHeight: 1.7,
+                        }}
+                      >
+                        {duty}
+                      </Typography>
+                    ))}
+                  </Box>
+                </Collapse>
+              </>
+            )}
           </TimelineItem>
         );
       })}

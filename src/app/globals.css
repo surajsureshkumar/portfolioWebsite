@@ -22,10 +22,26 @@ body {
   height: 100%;
 }
 
-/* Defaults for the background wave highlight (see
-   src/utils/waveHighlight.ts). Zero intensity means every element
-   shows its normal color until the animation writes real values. */
 :root {
   --wave-color: transparent;
   --wave-intensity: 0;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transition: none;
+  }
 }

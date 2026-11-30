@@ -36,6 +36,13 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   const [dyslexicFont, setDyslexicFontState] = React.useState(false);
 
   React.useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+  }, []);
+
+  React.useEffect(() => {
     const storedMode = window.localStorage.getItem(MODE_KEY);
     if (storedMode && THEME_MODES.includes(storedMode as ThemeMode)) {
       setModeState(storedMode as ThemeMode);
