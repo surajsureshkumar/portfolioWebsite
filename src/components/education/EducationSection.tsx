@@ -78,6 +78,7 @@ export default function EducationSection() {
                     .filter((part) => part !== "")
                     .join(" to "),
                   entry.location,
+                  entry.score ?? "",
                 ]
                   .filter((part) => part !== "")
                   .join(" | ")}

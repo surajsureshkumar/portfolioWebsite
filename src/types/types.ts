@@ -27,6 +27,7 @@ export interface EducationEntry {
   endDate: string;
   location: string;
   clubs?: string;
+  score?: string;
   courses: string[];
   degreeImageUrl: string;
 }
