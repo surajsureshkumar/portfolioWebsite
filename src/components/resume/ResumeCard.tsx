@@ -7,8 +7,7 @@ import Modal from "@/utils/modal";
 const RESUME_URL = "/Suraj%20Sureshkumar%20Resume.pdf?v=1";
 const VIEWER_URL = RESUME_URL + "#toolbar=0&navpanes=0&statusbar=0&view=FitH";
 const PAGE_RATIO = "0.7727";
-const PAGE_HEIGHT = "62vh";
-const PAGE_HEIGHT_WIDE = "calc(96vh - 116px)";
+const PAGE_HEIGHT = "calc(96vh - 116px)";
 const RESUME_NAME = "Suraj Sureshkumar Resume.pdf";
 
 function DownloadIcon() {
@@ -33,11 +32,9 @@ function DownloadIcon() {
 
 export default function ResumeCard() {
   const [open, setOpen] = React.useState(false);
-  const [expanded, setExpanded] = React.useState(false);
 
   const close = () => {
     setOpen(false);
-    setExpanded(false);
   };
 
   return (
@@ -120,7 +117,7 @@ export default function ResumeCard() {
           </Box>
         </Box>
       </Box>
-      <Modal open={open} onClose={close} title="Resume" wide={expanded}>
+      <Modal open={open} onClose={close} title="Resume" wide>
         <Box
           sx={{
             display: "flex",
@@ -129,14 +126,6 @@ export default function ResumeCard() {
             mb: 1,
           }}
         >
-          <Button
-            size="small"
-            variant="outlined"
-            onClick={() => setExpanded(!expanded)}
-            data-testid="resume-expand"
-          >
-            {expanded ? "Shrink" : "Fit to screen"}
-          </Button>
           <Button
             size="small"
             variant="outlined"
@@ -156,10 +145,8 @@ export default function ResumeCard() {
           sx={{
             display: "block",
             mx: "auto",
-            height: expanded ? PAGE_HEIGHT_WIDE : PAGE_HEIGHT,
-            width: expanded
-              ? "calc(" + PAGE_HEIGHT_WIDE + " * " + PAGE_RATIO + ")"
-              : "calc(" + PAGE_HEIGHT + " * " + PAGE_RATIO + ")",
+            height: PAGE_HEIGHT,
+            width: "calc(" + PAGE_HEIGHT + " * " + PAGE_RATIO + ")",
             maxWidth: "100%",
             border: 0,
             borderRadius: 1,
