@@ -4,6 +4,7 @@ import { Box, Collapse, Typography } from "@mui/material";
 import { experience } from "@/data/experience";
 import TimelineItem from "@/utils/timelineItem";
 import Reveal from "@/utils/reveal";
+import { blendWithWave } from "@/utils/waveHighlight";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -66,7 +67,12 @@ export default function WorkExperienceSection() {
             )}
             <Typography
               variant="caption"
-              sx={{ color: "text.secondary", display: "block", mt: 0.5 }}
+              data-wave-highlight="true"
+              sx={(theme) => ({
+                color: blendWithWave(theme.palette.text.secondary),
+                display: "block",
+                mt: 0.5,
+              })}
             >
               {[
                 [job.startDate, job.endDate]
@@ -110,12 +116,13 @@ export default function WorkExperienceSection() {
                         key={dutyIndex}
                         component="li"
                         variant="body2"
-                        sx={{
-                          color: "text.secondary",
+                        data-wave-highlight="true"
+                        sx={(theme) => ({
+                          color: blendWithWave(theme.palette.text.secondary),
                           mb: 1,
                           fontSize: "0.9375rem",
                           lineHeight: 1.7,
-                        }}
+                        })}
                       >
                         {duty}
                       </Typography>

@@ -11,6 +11,7 @@ import { education } from "@/data/education";
 import { isUsableImageSrc } from "@/utils/links";
 import TimelineItem from "@/utils/timelineItem";
 import Reveal from "@/utils/reveal";
+import { blendWithWave } from "@/utils/waveHighlight";
 
 export default function EducationSection() {
   const [enlarged, setEnlarged] = React.useState<{
@@ -75,7 +76,12 @@ export default function EducationSection() {
               )}
               <Typography
                 variant="caption"
-                sx={{ color: "text.secondary", display: "block", mt: 0.5 }}
+                data-wave-highlight="true"
+                sx={(theme) => ({
+                  color: blendWithWave(theme.palette.text.secondary),
+                  display: "block",
+                  mt: 0.5,
+                })}
               >
                 {[
                   [entry.startDate, entry.endDate]
