@@ -6,7 +6,7 @@ import EducationSection from "@/components/education/EducationSection";
 import WorkExperienceSection from "@/components/workExperience/WorkExperienceSection";
 import HexagonBackground from "@/components/background/HexagonBackground";
 import LoadingScreen from "@/components/loading/LoadingScreen";
-import ResumeCard from "@/components/resume/ResumeCard";
+import ResumeSection from "@/components/resume/ResumeSection";
 import Reveal from "@/utils/reveal";
 import TechStackSection from "@/components/about/TechStackSection";
 import SocialDock from "@/components/socials/SocialDock";
@@ -48,8 +48,8 @@ export default function Home() {
         <Reveal sx={{ mt: 6, width: "100%" }}>
           <TechStackSection />
         </Reveal>
-        <Reveal sx={{ mt: 6 }}>
-          <ResumeCard />
+        <Reveal sx={{ mt: 6, width: "100%" }}>
+          <ResumeSection />
         </Reveal>
         <Box
           sx={{

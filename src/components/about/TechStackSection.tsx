@@ -14,7 +14,7 @@ export default function TechStackSection() {
     >
       <Box sx={{ maxWidth: 640, width: "100%", textAlign: "left" }}>
         <Typography variant="h6" component="p" sx={{ fontWeight: 700 }}>
-          Tech stack:
+          Tech Stack:
         </Typography>
       </Box>
       <TechStack />
