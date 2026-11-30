@@ -8,6 +8,10 @@ const RESUME_URL = "/Suraj%20Sureshkumar%20Resume.pdf?v=1";
 const VIEWER_URL = RESUME_URL + "#toolbar=0&navpanes=0&statusbar=0&view=FitH";
 const PAGE_RATIO = "0.7727";
 const PAGE_HEIGHT = "calc(96vh - 116px)";
+const VIEWER_PAD_LEFT = 6;
+const VIEWER_PAD_TOP = 4;
+const VIEWER_PAD_X = 10;
+const VIEWER_PAD_Y = 14;
 const RESUME_NAME = "Suraj Sureshkumar Resume.pdf";
 
 function DownloadIcon() {
@@ -139,20 +143,37 @@ export default function ResumeCard() {
           </Button>
         </Box>
         <Box
-          component="iframe"
-          src={VIEWER_URL}
-          title="Resume"
           sx={{
-            display: "block",
             mx: "auto",
-            height: PAGE_HEIGHT,
-            width: "calc(" + PAGE_HEIGHT + " * " + PAGE_RATIO + ")",
-            maxWidth: "100%",
-            border: 0,
+            overflow: "hidden",
             borderRadius: 1,
             bgcolor: "common.white",
+            height: "calc(" + PAGE_HEIGHT + " - " + VIEWER_PAD_Y + "px)",
+            width:
+              "calc(" +
+              PAGE_HEIGHT +
+              " * " +
+              PAGE_RATIO +
+              " - " +
+              VIEWER_PAD_X +
+              "px)",
+            maxWidth: "100%",
           }}
-        />
+        >
+          <Box
+            component="iframe"
+            src={VIEWER_URL}
+            title="Resume"
+            sx={{
+              display: "block",
+              border: 0,
+              height: PAGE_HEIGHT,
+              width: "calc(" + PAGE_HEIGHT + " * " + PAGE_RATIO + ")",
+              ml: "-" + VIEWER_PAD_LEFT + "px",
+              mt: "-" + VIEWER_PAD_TOP + "px",
+            }}
+          />
+        </Box>
       </Modal>
     </>
   );
