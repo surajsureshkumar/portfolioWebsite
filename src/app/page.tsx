@@ -35,7 +35,7 @@ export default function Home() {
         }}
       >
         <About />
-        <Reveal
+        <Box
           sx={{
             mt: 6,
             width: "100%",
@@ -44,14 +44,14 @@ export default function Home() {
           }}
         >
           <WorkExperienceSection />
-        </Reveal>
+        </Box>
         <Reveal sx={{ mt: 6, width: "100%" }}>
           <TechStackSection />
         </Reveal>
         <Reveal sx={{ mt: 6 }}>
           <ResumeCard />
         </Reveal>
-        <Reveal
+        <Box
           sx={{
             mt: 6,
             width: "100%",
@@ -60,7 +60,7 @@ export default function Home() {
           }}
         >
           <EducationSection />
-        </Reveal>
+        </Box>
         <Reveal
           sx={{
             mt: 9,

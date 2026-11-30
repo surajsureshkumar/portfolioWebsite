@@ -10,6 +10,7 @@ import {
 import { education } from "@/data/education";
 import { isUsableImageSrc } from "@/utils/links";
 import TimelineItem from "@/utils/timelineItem";
+import Reveal from "@/utils/reveal";
 
 export default function EducationSection() {
   const [enlarged, setEnlarged] = React.useState<{
@@ -23,11 +24,14 @@ export default function EducationSection() {
 
   return (
     <Box sx={{ maxWidth: 640, width: "100%", textAlign: "left" }}>
-      <Typography variant="h6" component="p" sx={{ fontWeight: 700, mb: 2 }}>
-        Education:
-      </Typography>
+      <Reveal>
+        <Typography variant="h6" component="p" sx={{ fontWeight: 700, mb: 2 }}>
+          Education:
+        </Typography>
+      </Reveal>
       {education.map((entry, index) => (
-        <TimelineItem key={index} isLast={index === education.length - 1}>
+        <Reveal key={index}>
+        <TimelineItem isLast={index === education.length - 1}>
           <Box
             sx={{
               display: "flex",
@@ -136,6 +140,7 @@ export default function EducationSection() {
             )}
           </Box>
         </TimelineItem>
+        </Reveal>
       ))}
       <MuiModal
         open={enlarged !== null}

@@ -3,6 +3,7 @@ import React from "react";
 import { Box, Collapse, Typography } from "@mui/material";
 import { experience } from "@/data/experience";
 import TimelineItem from "@/utils/timelineItem";
+import Reveal from "@/utils/reveal";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -41,15 +42,18 @@ export default function WorkExperienceSection() {
 
   return (
     <Box sx={{ maxWidth: 640, width: "100%", textAlign: "left" }}>
-      <Typography variant="h6" component="p" sx={{ fontWeight: 700, mb: 2 }}>
-        Work experience:
-      </Typography>
+      <Reveal>
+        <Typography variant="h6" component="p" sx={{ fontWeight: 700, mb: 2 }}>
+          Work experience:
+        </Typography>
+      </Reveal>
       {experience.map((job, index) => {
         const isLast = index === experience.length - 1;
         const duties = job.duties.filter((duty) => duty.trim() !== "");
         const isOpen = openJobs.includes(index);
         return (
-          <TimelineItem key={index} isLast={isLast}>
+          <Reveal key={index}>
+          <TimelineItem isLast={isLast}>
             {job.companyName !== "" && (
               <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
                 {job.companyName}
@@ -121,6 +125,7 @@ export default function WorkExperienceSection() {
               </>
             )}
           </TimelineItem>
+          </Reveal>
         );
       })}
     </Box>

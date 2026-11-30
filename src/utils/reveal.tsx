@@ -26,7 +26,7 @@ export default function Reveal({
           element.dataset.reveal = entry.isIntersecting ? "visible" : "hidden";
         }
       },
-      { threshold: 0.08 }
+      { threshold: 0, rootMargin: "-15% 0px -15% 0px" }
     );
     observer.observe(element);
     return () => observer.disconnect();
