@@ -1,11 +1,19 @@
 "use client";
 import React from "react";
-import { Box, Stack, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { personalInformation } from "@/data/personal";
 import { blendWithWave } from "@/utils/waveHighlight";
-import TechStack from "./TechStack";
 
 const TIME_ZONE = "Asia/Kolkata";
+
+const LOREM =
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod " +
+  "tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim " +
+  "veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea " +
+  "commodo consequat. Duis aute irure dolor in reprehenderit in voluptate " +
+  "velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint " +
+  "occaecat cupidatat non proident, sunt in culpa qui officia deserunt " +
+  "mollit anim id est laborum.";
 
 const formatLocalTime = () =>
   new Intl.DateTimeFormat("en-GB", {
@@ -39,11 +47,6 @@ function LocationPin() {
 export default function About() {
   const person = personalInformation;
   const fullName = (person.firstName + " " + person.lastName).trim();
-  const points = [
-    { label: "Who am I", value: person.whoAmI },
-    { label: "What do I do", value: person.whatIDo },
-    { label: "Tech stack", value: "" },
-  ];
   const [localTime, setLocalTime] = React.useState("");
 
   React.useEffect(() => {
@@ -98,31 +101,28 @@ export default function About() {
             {localTime !== "" && " · " + localTime}
           </Typography>
         )}
-        <Stack spacing={3} sx={{ mt: 4, textAlign: "left" }}>
-          {points.map((point) => (
-            <Box key={point.label}>
-              <Box sx={{ minWidth: 0 }}>
-                <Typography variant="h6" component="p" sx={{ fontWeight: 700 }}>
-                  {point.label}:
-                </Typography>
-                {point.value !== "" && (
-                  <Typography
-                    variant="body1"
-                    data-wave-highlight="true"
-                    sx={(theme) => ({
-                      mt: 0.5,
-                      color: blendWithWave(theme.palette.text.secondary),
-                    })}
-                  >
-                    {point.value}
-                  </Typography>
-                )}
-              </Box>
-            </Box>
-          ))}
-        </Stack>
+        <Typography
+          variant="h6"
+          component="p"
+          sx={{ fontWeight: 700, mt: 4, textAlign: "left" }}
+        >
+          About me:
+        </Typography>
+        <Typography
+          variant="body1"
+          data-wave-highlight="true"
+          sx={(theme) => ({
+            mt: 1,
+            textAlign: "left",
+            fontSize: "1.1rem",
+            lineHeight: 1.9,
+            wordSpacing: "0.18em",
+            color: blendWithWave(theme.palette.text.secondary),
+          })}
+        >
+          {LOREM}
+        </Typography>
       </Box>
-      <TechStack />
     </Box>
   );
 }

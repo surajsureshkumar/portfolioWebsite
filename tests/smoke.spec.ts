@@ -1,6 +1,6 @@
 import { expect, Page, test } from "@playwright/test";
 
-const TABS = ["Work Experience", "Projects", "Education"];
+const TABS = ["Projects", "Education"];
 const REPOSITORIES_URL = "https://github.com/surajsureshkumar?tab=repositories";
 
 const MODE_BACKGROUNDS = {

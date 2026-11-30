@@ -3,10 +3,11 @@ import About from "@/components/about/About";
 import ContactDock from "@/components/contact/ContactDock";
 import Projects from "@/components/projects/Projects";
 import Education from "@/components/education/Education";
-import WorkExperience from "@/components/workExperience/WorkExperience";
+import WorkExperienceSection from "@/components/workExperience/WorkExperienceSection";
 import HexagonBackground from "@/components/background/HexagonBackground";
 import LoadingScreen from "@/components/loading/LoadingScreen";
 import ResumeCard from "@/components/resume/ResumeCard";
+import TechStackSection from "@/components/about/TechStackSection";
 import SocialDock from "@/components/socials/SocialDock";
 import AccessibilityBar from "@/components/themeMode/AccessibilityBar";
 export default function Home() {
@@ -33,7 +34,13 @@ export default function Home() {
         }}
       >
         <About />
-        <Box sx={{ mt: 5 }}>
+        <Box sx={{ mt: 6, width: "100%", display: "flex", justifyContent: "center" }}>
+          <WorkExperienceSection />
+        </Box>
+        <Box sx={{ mt: 6, width: "100%" }}>
+          <TechStackSection />
+        </Box>
+        <Box sx={{ mt: 6 }}>
           <ResumeCard />
         </Box>
         <Stack
@@ -42,7 +49,6 @@ export default function Home() {
           useFlexGap
           sx={{ mt: 9, flexWrap: "wrap", justifyContent: "center" }}
         >
-          <WorkExperience />
           <Projects />
           <Education />
         </Stack>
