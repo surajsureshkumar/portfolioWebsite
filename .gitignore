@@ -43,6 +43,7 @@ next-env.d.ts
 
 # local notes
 issues.md
+knowledge.md
 
 # playwright artefacts
 /tests/test-results/
