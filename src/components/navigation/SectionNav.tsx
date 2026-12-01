@@ -6,6 +6,7 @@ import ShinyText from "@/utils/shinyText";
 const SECTIONS = [
   { id: "about-me", label: "About me" },
   { id: "work-experience", label: "Work experience" },
+  { id: "projects", label: "Projects" },
   { id: "tech-stack", label: "Tech Stack" },
   { id: "resume", label: "Resume" },
   { id: "education", label: "Education" },

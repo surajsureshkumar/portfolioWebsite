@@ -1,7 +1,13 @@
 import { expect, Page, test } from "@playwright/test";
 
-const TABS = ["Projects"];
-const REPOSITORIES_URL = "https://github.com/surajsureshkumar?tab=repositories";
+const SECTION_HEADINGS = [
+  "About me:",
+  "Work experience:",
+  "Tech Stack:",
+  "Resume:",
+  "Education:",
+  "Projects:",
+];
 
 const MODE_BACKGROUNDS = {
   Light: "rgb(241, 245, 249)",
@@ -16,13 +22,6 @@ const waitForSplash = async (page: Page) => {
   });
 };
 
-const openTab = async (page: Page, label: string) => {
-  await page.getByRole("button", { name: label, exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: label, exact: true })
-  ).toBeVisible();
-};
-
 const modeButton = (page: Page, label: string) =>
   page.getByRole("radio", { name: label, exact: true });
 
@@ -31,13 +30,9 @@ test.beforeEach(async ({ page }) => {
   await waitForSplash(page);
 });
 
-test("every tab opens and closes", async ({ page }) => {
-  for (const label of TABS) {
-    await openTab(page, label);
-    await page.keyboard.press("Escape");
-    await expect(
-      page.getByRole("heading", { name: label, exact: true })
-    ).toBeHidden();
+test("every section heading is on the page", async ({ page }) => {
+  for (const heading of SECTION_HEADINGS) {
+    await expect(page.getByText(heading, { exact: true })).toBeVisible();
   }
 });
 
@@ -95,13 +90,6 @@ test("the email link offers a mail provider for each service", async ({
     expect(href).toContain(encodeURIComponent(email));
     await expect(link).toHaveAttribute("target", "_blank");
   }
-});
-
-test("projects links to the repository list", async ({ page }) => {
-  await openTab(page, "Projects");
-  const link = page.getByRole("link", { name: "My repositories on GitHub" });
-  await expect(link).toHaveAttribute("href", REPOSITORIES_URL);
-  await expect(link).toHaveAttribute("target", "_blank");
 });
 
 test("the colour mode starts on dark", async ({ page }) => {

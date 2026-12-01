@@ -4,9 +4,11 @@ import { alpha } from "@mui/material/styles";
 export default function TimelineItem({
   isLast,
   children,
+  showLine = true,
 }: {
   isLast: boolean;
   children: React.ReactNode;
+  showLine?: boolean;
 }) {
   return (
     <Box sx={{ display: "flex", gap: 2 }}>
@@ -33,7 +35,7 @@ export default function TimelineItem({
               alpha(theme.palette.primary.main, 0.45),
           })}
         />
-        {!isLast && (
+        {showLine && !isLast && (
           <Box
             sx={{
               flexGrow: 1,

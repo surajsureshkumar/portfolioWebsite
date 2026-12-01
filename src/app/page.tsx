@@ -1,7 +1,7 @@
 import { Box } from "@mui/material";
 import About from "@/components/about/About";
 import ContactDock from "@/components/contact/ContactDock";
-import Projects from "@/components/projects/Projects";
+import ProjectsSection from "@/components/projects/ProjectsSection";
 import EducationSection from "@/components/education/EducationSection";
 import WorkExperienceSection from "@/components/workExperience/WorkExperienceSection";
 import HexagonBackground from "@/components/background/HexagonBackground";
@@ -51,6 +51,18 @@ export default function Home() {
         >
           <WorkExperienceSection />
         </Box>
+        <Box
+          id="projects"
+          sx={{
+            mt: 6,
+            width: "100%",
+            display: "flex",
+            justifyContent: "center",
+            scrollMarginTop: 24,
+          }}
+        >
+          <ProjectsSection />
+        </Box>
         <Reveal id="tech-stack" sx={{ mt: 6, width: "100%", scrollMarginTop: 24 }}>
           <TechStackSection />
         </Reveal>
@@ -69,17 +81,6 @@ export default function Home() {
         >
           <EducationSection />
         </Box>
-        <Reveal
-          sx={{
-            mt: 9,
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 2,
-            justifyContent: "center",
-          }}
-        >
-          <Projects />
-        </Reveal>
       </Box>
     </>
   );
