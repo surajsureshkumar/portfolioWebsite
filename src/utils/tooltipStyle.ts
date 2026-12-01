@@ -9,4 +9,5 @@ export const yellowTooltipSlotProps = {
     },
   },
   arrow: { sx: { color: "secondary.main" } },
+  popper: { popperOptions: { strategy: "fixed" as const } },
 };

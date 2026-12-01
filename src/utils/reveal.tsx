@@ -12,20 +12,22 @@ export default function Reveal({
   id?: string;
 }) {
   const ref = React.useRef<HTMLDivElement | null>(null);
+  const innerRef = React.useRef<HTMLDivElement | null>(null);
 
   React.useEffect(() => {
     const element = ref.current;
-    if (!element) {
+    const inner = innerRef.current;
+    if (!element || !inner) {
       return;
     }
     if (!("IntersectionObserver" in window)) {
-      element.dataset.reveal = "visible";
+      inner.dataset.reveal = "visible";
       return;
     }
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          element.dataset.reveal = entry.isIntersecting ? "visible" : "hidden";
+          inner.dataset.reveal = entry.isIntersecting ? "visible" : "hidden";
         }
       },
       { threshold: 0, rootMargin: "-15% 0px -15% 0px" }
@@ -35,8 +37,10 @@ export default function Reveal({
   }, []);
 
   return (
-    <Box ref={ref} id={id} data-reveal="hidden" sx={sx}>
-      {children}
+    <Box ref={ref} id={id} sx={sx}>
+      <Box ref={innerRef} data-reveal="hidden">
+        {children}
+      </Box>
     </Box>
   );
 }
