@@ -28,7 +28,7 @@ const palettes = {
     primary: { main: "#0284c7" },
     secondary: { main: "#b45309" },
     background: { default: "#f1f5f9", paper: "#ffffff" },
-    text: { primary: "#0f172a", secondary: "#475569" },
+    text: { primary: "#0f172a", secondary: "#0f172a" },
   },
   dark: {
     mode: "dark" as const,

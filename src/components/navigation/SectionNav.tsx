@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import { Box, Link } from "@mui/material";
-import ShinyText from "@/utils/shinyText";
 
 const SECTIONS = [
   { id: "about-me", label: "About me" },
@@ -114,11 +113,36 @@ export default function SectionNav() {
             opacity: active === section.id ? 1 : 0.5,
             fontSize: "1.125rem",
             fontWeight: active === section.id ? 700 : 500,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 1.25,
             transition: "opacity 240ms, color 240ms",
             "&:hover": { opacity: 1 },
           }}
         >
-          <ShinyText text={section.label} />
+          <Box
+            component="span"
+            aria-hidden="true"
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              flexShrink: 0,
+              color: (theme) =>
+                theme.palette.mode === "light" ? "#DC2626" : "#FACC15",
+              "& > span": {
+                width: "0.45em",
+                height: "0.45em",
+                borderTop: "2px solid currentColor",
+                borderRight: "2px solid currentColor",
+                transform: "rotate(45deg)",
+              },
+              "& > span + span": { marginLeft: "-0.15em" },
+            }}
+          >
+            <span />
+            <span />
+          </Box>
+          {section.label}
         </Link>
       ))}
     </Box>
