@@ -11,6 +11,7 @@ import Reveal from "@/utils/reveal";
 import TechStackSection from "@/components/about/TechStackSection";
 import SocialDock from "@/components/socials/SocialDock";
 import AccessibilityBar from "@/components/themeMode/AccessibilityBar";
+import SectionNav from "@/components/navigation/SectionNav";
 export default function Home() {
   return (
     <>
@@ -19,6 +20,7 @@ export default function Home() {
       <AccessibilityBar />
       <SocialDock />
       <ContactDock />
+      <SectionNav />
       <Box
         component="main"
         sx={{
@@ -34,29 +36,35 @@ export default function Home() {
           zIndex: 1,
         }}
       >
-        <About />
+        <Box id="about-me" sx={{ width: "100%", scrollMarginTop: 24 }}>
+          <About />
+        </Box>
         <Box
+          id="work-experience"
           sx={{
             mt: 6,
             width: "100%",
             display: "flex",
             justifyContent: "center",
+            scrollMarginTop: 24,
           }}
         >
           <WorkExperienceSection />
         </Box>
-        <Reveal sx={{ mt: 6, width: "100%" }}>
+        <Reveal id="tech-stack" sx={{ mt: 6, width: "100%", scrollMarginTop: 24 }}>
           <TechStackSection />
         </Reveal>
-        <Reveal sx={{ mt: 6, width: "100%" }}>
+        <Reveal id="resume" sx={{ mt: 6, width: "100%", scrollMarginTop: 24 }}>
           <ResumeSection />
         </Reveal>
         <Box
+          id="education"
           sx={{
             mt: 6,
             width: "100%",
             display: "flex",
             justifyContent: "center",
+            scrollMarginTop: 24,
           }}
         >
           <EducationSection />

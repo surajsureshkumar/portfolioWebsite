@@ -5,9 +5,11 @@ import { Box } from "@mui/material";
 export default function Reveal({
   children,
   sx,
+  id,
 }: {
   children: React.ReactNode;
   sx?: object;
+  id?: string;
 }) {
   const ref = React.useRef<HTMLDivElement | null>(null);
 
@@ -33,7 +35,7 @@ export default function Reveal({
   }, []);
 
   return (
-    <Box ref={ref} data-reveal="hidden" sx={sx}>
+    <Box ref={ref} id={id} data-reveal="hidden" sx={sx}>
       {children}
     </Box>
   );

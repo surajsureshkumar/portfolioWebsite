@@ -96,7 +96,11 @@ export default function EducationSection() {
               {entry.clubs && (
                 <Typography
                   variant="body2"
-                  sx={{ color: "text.secondary", mt: 0.5 }}
+                  data-wave-highlight="true"
+                  sx={(theme) => ({
+                    color: blendWithWave(theme.palette.text.secondary),
+                    mt: 0.5,
+                  })}
                 >
                   Clubs: {entry.clubs}
                 </Typography>

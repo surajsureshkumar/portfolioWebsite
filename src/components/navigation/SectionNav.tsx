@@ -1,0 +1,125 @@
+"use client";
+import React from "react";
+import { Box, Link } from "@mui/material";
+import ShinyText from "@/utils/shinyText";
+
+const SECTIONS = [
+  { id: "about-me", label: "About me" },
+  { id: "work-experience", label: "Work experience" },
+  { id: "tech-stack", label: "Tech Stack" },
+  { id: "resume", label: "Resume" },
+  { id: "education", label: "Education" },
+];
+
+const TOP_OFFSET = 0.22;
+const SPY_LINE = 0.3;
+
+export default function SectionNav() {
+  const [active, setActive] = React.useState(SECTIONS[0].id);
+  const locked = React.useRef(false);
+  const lockTimer = React.useRef(0);
+
+  React.useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (locked.current) {
+        return;
+      }
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActive(SECTIONS[SECTIONS.length - 1].id);
+        return;
+      }
+      const line = window.innerHeight * SPY_LINE;
+      let current = SECTIONS[0].id;
+      for (const section of SECTIONS) {
+        const element = document.getElementById(section.id);
+        if (element && element.getBoundingClientRect().top <= line) {
+          current = section.id;
+        }
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (frame === 0) {
+        frame = window.requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    const timer = lockTimer;
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer.current);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const goTo = (event: React.MouseEvent, id: string) => {
+    event.preventDefault();
+    const target = document.getElementById(id);
+    if (!target) {
+      return;
+    }
+    setActive(id);
+    locked.current = true;
+    window.clearTimeout(lockTimer.current);
+    lockTimer.current = window.setTimeout(() => {
+      locked.current = false;
+    }, 1200);
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const top =
+      window.scrollY +
+      target.getBoundingClientRect().top -
+      window.innerHeight * TOP_OFFSET;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  };
+
+  return (
+    <Box
+      component="nav"
+      aria-label="Sections"
+      sx={{
+        position: "fixed",
+        left: 48,
+        top: "50%",
+        transform: "translateY(-50%)",
+        zIndex: 1200,
+        display: { xs: "none", md: "flex" },
+        flexDirection: "column",
+        alignItems: "flex-start",
+        gap: 2,
+      }}
+    >
+      {SECTIONS.map((section) => (
+        <Link
+          key={section.id}
+          href={"#" + section.id}
+          onClick={(event) => goTo(event, section.id)}
+          underline="none"
+          aria-current={active === section.id ? "true" : undefined}
+          sx={{
+            color: active === section.id ? "text.primary" : "text.secondary",
+            opacity: active === section.id ? 1 : 0.5,
+            fontSize: "1.125rem",
+            fontWeight: active === section.id ? 700 : 500,
+            transition: "opacity 240ms, color 240ms",
+            "&:hover": { opacity: 1 },
+          }}
+        >
+          <ShinyText text={section.label} />
+        </Link>
+      ))}
+    </Box>
+  );
+}
