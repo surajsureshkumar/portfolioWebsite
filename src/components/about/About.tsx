@@ -2,6 +2,7 @@
 import { Box, Typography } from "@mui/material";
 import { personalInformation } from "@/data/personal";
 import { contact } from "@/data/contact";
+import { useThemeMode } from "@/app/providers";
 import { blendWithWave } from "@/utils/waveHighlight";
 import Reveal from "@/utils/reveal";
 
@@ -39,6 +40,7 @@ export default function About() {
   const person = personalInformation;
   const fullName = (person.firstName + " " + person.lastName).trim();
   const contactEntry = contact[0];
+  const { dyslexicFont } = useThemeMode();
   return (
     <Box
       sx={{
@@ -57,7 +59,7 @@ export default function About() {
             fontWeight: 800,
             lineHeight: 1.35,
             letterSpacing: "-0.03em",
-            fontSize: "min(9.5vw, 8rem)",
+            fontSize: dyslexicFont ? "min(6vw, 8rem)" : "min(9.5vw, 8rem)",
             whiteSpace: "nowrap",
             color: "text.primary",
             mt: 8,
@@ -75,6 +77,7 @@ export default function About() {
             data-wave-highlight="true"
             sx={(theme) => ({
               mt: 1,
+              overflowWrap: "anywhere",
               color: blendWithWave(theme.palette.text.secondary),
             })}
           >
@@ -84,7 +87,7 @@ export default function About() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 0.5,
-                whiteSpace: "nowrap",
+                maxWidth: "100%",
                 verticalAlign: "bottom",
               }}
             >
