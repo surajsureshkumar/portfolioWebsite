@@ -23,3 +23,14 @@ so it never ships in the build.
 | `certifications.ts` | `certifications` | certifications (not currently rendered) |
 
 The field types live in `src/types/types.ts`.
+
+Work experience entries can optionally show a company logo to the right of the
+company name:
+
+| Field | Value | Effect |
+| --- | --- | --- |
+| `logoUrl` | a path under `public/`, such as `/logos/company.svg`, or an `https://` URL | shows the logo at 64×64 |
+| `companyUrl` | an `https://` URL | makes the logo a link that opens in a new tab, with a hover hint naming the site |
+
+Leave either out, or set it to `""`, to skip it. A logo without `companyUrl` is
+shown but not clickable.

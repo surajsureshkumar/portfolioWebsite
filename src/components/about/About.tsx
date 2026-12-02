@@ -1,11 +1,9 @@
 "use client";
-import React from "react";
 import { Box, Typography } from "@mui/material";
 import { personalInformation } from "@/data/personal";
+import { contact } from "@/data/contact";
 import { blendWithWave } from "@/utils/waveHighlight";
 import Reveal from "@/utils/reveal";
-
-const TIME_ZONE = "Asia/Kolkata";
 
 const LOREM =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod " +
@@ -15,14 +13,6 @@ const LOREM =
   "velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint " +
   "occaecat cupidatat non proident, sunt in culpa qui officia deserunt " +
   "mollit anim id est laborum.";
-
-const formatLocalTime = () =>
-  new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-    timeZone: TIME_ZONE,
-  }).format(new Date());
 
 function LocationPin() {
   return (
@@ -48,16 +38,7 @@ function LocationPin() {
 export default function About() {
   const person = personalInformation;
   const fullName = (person.firstName + " " + person.lastName).trim();
-  const [localTime, setLocalTime] = React.useState("");
-
-  React.useEffect(() => {
-    setLocalTime(formatLocalTime());
-    const timer = window.setInterval(
-      () => setLocalTime(formatLocalTime()),
-      20_000
-    );
-    return () => window.clearInterval(timer);
-  }, []);
+  const contactEntry = contact[0];
   return (
     <Box
       sx={{
@@ -101,8 +82,9 @@ export default function About() {
             })}
           >
             <LocationPin />
-            {person.physicalLocation}
-            {localTime !== "" && " · " + localTime}
+            {[person.physicalLocation, contactEntry?.mobile, contactEntry?.email]
+              .filter((part) => part)
+              .join(" · ")}
           </Typography>
           </Reveal>
         )}

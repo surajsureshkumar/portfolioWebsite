@@ -6,6 +6,8 @@ export const experience: WorkExperienceEntry[] = [
     designation: "Your Title",
     startDate: "Jan 2025",
     endDate: "Present",
+    logoUrl: "",
+    companyUrl: "",
     duties: [
       "What you built or owned, with impact if you can quantify it.",
       "A second responsibility or achievement.",

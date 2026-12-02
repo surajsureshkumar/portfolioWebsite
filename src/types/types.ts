@@ -51,6 +51,8 @@ export interface WorkExperienceEntry {
   startDate: string;
   endDate: string;
   duties: string[];
+  logoUrl?: string;
+  companyUrl?: string;
 }
 export interface Interests {
   indoor: string[];
