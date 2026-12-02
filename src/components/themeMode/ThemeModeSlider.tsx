@@ -8,7 +8,7 @@ import { THEME_MODES, ThemeMode } from "@/theme";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
 const SEGMENT = 34;
-const HINT_VISIBLE_MILLISECONDS = 10_000;
+const HINT_VISIBLE_MILLISECONDS = 2_000;
 const HINT_TEXT = "Change the website theme here to suit your eyesight";
 
 const LABELS: Record<ThemeMode, string> = {
@@ -110,7 +110,10 @@ export default function ThemeModeSlider() {
       disableHoverListener
       disableFocusListener
       disableTouchListener
-      slotProps={yellowTooltipSlotProps}
+      slotProps={{
+        ...yellowTooltipSlotProps,
+        tooltip: { ...yellowTooltipSlotProps.tooltip, className: "theme-hint" },
+      }}
     >
       <Box
         role="radiogroup"

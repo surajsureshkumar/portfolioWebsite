@@ -8,8 +8,12 @@ import { TEXT_SCALES } from "@/theme";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
 const SEGMENT = 34;
-const HINT_VISIBLE_MILLISECONDS = 10_000;
+const HINT_VISIBLE_MILLISECONDS = 2_000;
 const HINT_TEXT = "Typography and Text Adjustments";
+const HINT_MAX_WIDTH = 160;
+const HINT_GAP = 6;
+const HINT_ARROW_SPACE = 14;
+const SCREEN_EDGE = 8;
 
 function LetterIcon({ size, bold }: { size: number; bold?: boolean }) {
   return (
@@ -30,6 +34,45 @@ export default function TypographyControls() {
   const { textScale, setTextScale, dyslexicFont, setDyslexicFont } =
     useThemeMode();
   const [hintOpen, setHintOpen] = React.useState(false);
+  const [hintLayout, setHintLayout] = React.useState({
+    shift: 0,
+    maxWidth: HINT_MAX_WIDTH,
+  });
+  const barRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    if (!hintOpen) {
+      return;
+    }
+    let frame = 0;
+    const measure = () => {
+      const bar = barRef.current?.getBoundingClientRect();
+      const ownHint = document
+        .querySelector(".typography-hint")
+        ?.getBoundingClientRect();
+      if (bar && ownHint) {
+        const themeHint = document
+          .querySelector(".theme-hint")
+          ?.getBoundingClientRect();
+        const centeredTop = bar.top + bar.height / 2 - ownHint.height / 2;
+        const shift = themeHint
+          ? Math.max(0, Math.ceil(themeHint.bottom + HINT_GAP - centeredTop))
+          : 0;
+        const maxWidth = Math.min(
+          HINT_MAX_WIDTH,
+          Math.floor(bar.left - HINT_ARROW_SPACE - SCREEN_EDGE)
+        );
+        setHintLayout((previous) =>
+          previous.shift === shift && previous.maxWidth === maxWidth
+            ? previous
+            : { shift, maxWidth }
+        );
+      }
+      frame = window.requestAnimationFrame(measure);
+    };
+    frame = window.requestAnimationFrame(measure);
+    return () => window.cancelAnimationFrame(frame);
+  }, [hintOpen]);
 
   React.useEffect(() => {
     const show = window.setTimeout(
@@ -76,9 +119,25 @@ export default function TypographyControls() {
       disableHoverListener
       disableFocusListener
       disableTouchListener
-      slotProps={yellowTooltipSlotProps}
+      slotProps={{
+        tooltip: {
+          className: "typography-hint",
+          sx: {
+            ...yellowTooltipSlotProps.tooltip.sx,
+            maxWidth: { xs: hintLayout.maxWidth, md: "none" },
+          },
+        },
+        arrow: yellowTooltipSlotProps.arrow,
+        popper: {
+          ...yellowTooltipSlotProps.popper,
+          modifiers: [
+            { name: "offset", options: { offset: [hintLayout.shift, 0] } },
+          ],
+        },
+      }}
     >
       <Box
+        ref={barRef}
         sx={(theme) => ({
           display: "inline-flex",
           alignItems: "center",
