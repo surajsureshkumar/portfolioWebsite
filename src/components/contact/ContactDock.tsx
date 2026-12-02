@@ -158,14 +158,14 @@ export default function ContactDock() {
       <Box
         aria-label="Contact details"
         sx={(theme) => ({
-          position: "fixed",
+          position: { xs: "static", md: "fixed" },
           bottom: 16,
           right: 16,
           zIndex: 1200,
           display: "flex",
           flexDirection: "column",
           gap: 1.5,
-          px: 3,
+          px: { xs: 2, md: 3 },
           py: 2.5,
           borderRadius: 4,
           border: "1px solid",
@@ -214,7 +214,11 @@ export default function ContactDock() {
               underline="hover"
               data-testid="email-link"
               onClick={() => setMailOpen(true)}
-              sx={{ typography: "body2" }}
+              sx={{
+                typography: "body2",
+                minWidth: 0,
+                overflowWrap: { xs: "anywhere", md: "normal" },
+              }}
             >
               {entry.email}
             </Link>

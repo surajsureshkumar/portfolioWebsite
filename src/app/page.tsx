@@ -18,8 +18,6 @@ export default function Home() {
       <LoadingScreen />
       <HexagonBackground />
       <AccessibilityBar />
-      <SocialDock />
-      <ContactDock />
       <SectionNav />
       <Box
         component="main"
@@ -30,8 +28,8 @@ export default function Home() {
           alignItems: "center",
           justifyContent: "center",
           px: 2,
-          pt: 6,
-          pb: 46,
+          pt: { xs: 10, md: 6 },
+          pb: { xs: 6, md: 46 },
           position: "relative",
           zIndex: 1,
         }}
@@ -81,6 +79,21 @@ export default function Home() {
         >
           <EducationSection />
         </Box>
+      </Box>
+      <Box
+        sx={{
+          position: { xs: "relative", md: "static" },
+          zIndex: { xs: 1, md: "auto" },
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 2,
+          px: 2,
+          pb: { xs: 12, md: 0 },
+        }}
+      >
+        <SocialDock />
+        <ContactDock />
       </Box>
     </>
   );

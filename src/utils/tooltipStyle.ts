@@ -3,8 +3,8 @@ export const yellowTooltipSlotProps = {
     sx: {
       bgcolor: "secondary.main",
       color: "background.default",
-      maxWidth: "none",
-      whiteSpace: "nowrap",
+      maxWidth: { xs: 160, md: "none" },
+      whiteSpace: { xs: "normal", md: "nowrap" },
       fontSize: 13,
     },
   },

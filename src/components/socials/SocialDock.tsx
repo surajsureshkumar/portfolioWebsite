@@ -26,10 +26,10 @@ export default function SocialDock() {
       component="footer"
       aria-label="Social links"
       sx={(theme) => ({
-        position: "fixed",
+        position: { xs: "static", md: "fixed" },
         bottom: 16,
         left: "50%",
-        transform: "translateX(-50%)",
+        transform: { xs: "none", md: "translateX(-50%)" },
         zIndex: 1200,
         display: "flex",
         alignItems: "center",

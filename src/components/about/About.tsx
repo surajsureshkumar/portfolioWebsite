@@ -75,16 +75,26 @@ export default function About() {
             data-wave-highlight="true"
             sx={(theme) => ({
               mt: 1,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 0.5,
               color: blendWithWave(theme.palette.text.secondary),
             })}
           >
-            <LocationPin />
-            {[person.physicalLocation, contactEntry?.mobile, contactEntry?.email]
+            <Box
+              component="span"
+              sx={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 0.5,
+                whiteSpace: "nowrap",
+                verticalAlign: "bottom",
+              }}
+            >
+              <LocationPin />
+              {person.physicalLocation}
+            </Box>
+            {[contactEntry?.mobile, contactEntry?.email]
               .filter((part) => part)
-              .join(" · ")}
+              .map((part) => " · " + part)
+              .join("")}
           </Typography>
           </Reveal>
         )}

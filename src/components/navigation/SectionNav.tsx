@@ -1,6 +1,16 @@
 "use client";
 import React from "react";
-import { Box, Link } from "@mui/material";
+import {
+  Box,
+  ButtonBase,
+  Link,
+  Popover,
+  Tooltip,
+  useMediaQuery,
+} from "@mui/material";
+import { alpha, useTheme } from "@mui/material/styles";
+import { SPLASH_TOTAL_MILLISECONDS } from "@/components/loading/LoadingScreen";
+import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
 const SECTIONS = [
   { id: "about-me", label: "About me" },
@@ -13,11 +23,52 @@ const SECTIONS = [
 
 const TOP_OFFSET = 0.22;
 const SPY_LINE = 0.3;
+const HINT_VISIBLE_MILLISECONDS = 3_500;
+
+function MenuIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <line x1="4" y1="7" x2="20" y2="7" />
+      <line x1="4" y1="12" x2="20" y2="12" />
+      <line x1="4" y1="17" x2="20" y2="17" />
+    </svg>
+  );
+}
 
 export default function SectionNav() {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const [active, setActive] = React.useState(SECTIONS[0].id);
+  const [menuAnchor, setMenuAnchor] = React.useState<HTMLElement | null>(
+    null
+  );
+  const [hintOpen, setHintOpen] = React.useState(false);
   const locked = React.useRef(false);
   const lockTimer = React.useRef(0);
+
+  React.useEffect(() => {
+    const show = window.setTimeout(
+      () => setHintOpen(true),
+      SPLASH_TOTAL_MILLISECONDS
+    );
+    const hide = window.setTimeout(
+      () => setHintOpen(false),
+      SPLASH_TOTAL_MILLISECONDS + HINT_VISIBLE_MILLISECONDS
+    );
+    return () => {
+      window.clearTimeout(show);
+      window.clearTimeout(hide);
+    };
+  }, []);
 
   React.useEffect(() => {
     let frame = 0;
@@ -85,66 +136,142 @@ export default function SectionNav() {
     });
   };
 
-  return (
-    <Box
-      component="nav"
-      aria-label="Sections"
-      sx={{
-        position: "fixed",
-        left: 48,
-        top: "50%",
-        transform: "translateY(-50%)",
-        zIndex: 1200,
-        display: { xs: "none", md: "flex" },
-        flexDirection: "column",
-        alignItems: "flex-start",
-        gap: 2,
-      }}
-    >
-      {SECTIONS.map((section) => (
-        <Link
-          key={section.id}
-          href={"#" + section.id}
-          onClick={(event) => goTo(event, section.id)}
-          underline="none"
-          aria-current={active === section.id ? "true" : undefined}
+  const links = (onNavigate?: () => void) =>
+    SECTIONS.map((section) => (
+      <Link
+        key={section.id}
+        href={"#" + section.id}
+        onClick={(event) => {
+          onNavigate?.();
+          goTo(event, section.id);
+        }}
+        underline="none"
+        aria-current={active === section.id ? "true" : undefined}
+        sx={{
+          color: active === section.id ? "text.primary" : "text.secondary",
+          opacity: active === section.id ? 1 : 0.5,
+          fontSize: "1.125rem",
+          fontWeight: active === section.id ? 700 : 500,
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 1.25,
+          transition: "opacity 240ms, color 240ms",
+          "&:hover": { opacity: 1 },
+        }}
+      >
+        <Box
+          component="span"
+          aria-hidden="true"
           sx={{
-            color: active === section.id ? "text.primary" : "text.secondary",
-            opacity: active === section.id ? 1 : 0.5,
-            fontSize: "1.125rem",
-            fontWeight: active === section.id ? 700 : 500,
             display: "inline-flex",
             alignItems: "center",
-            gap: 1.25,
-            transition: "opacity 240ms, color 240ms",
-            "&:hover": { opacity: 1 },
+            flexShrink: 0,
+            color: (theme) =>
+              theme.palette.mode === "light" ? "#DC2626" : "#FACC15",
+            "& > span": {
+              width: "0.45em",
+              height: "0.45em",
+              borderTop: "2px solid currentColor",
+              borderRight: "2px solid currentColor",
+              transform: "rotate(45deg)",
+            },
+            "& > span + span": { marginLeft: "-0.15em" },
           }}
         >
-          <Box
-            component="span"
-            aria-hidden="true"
-            sx={{
-              display: "inline-flex",
-              alignItems: "center",
-              flexShrink: 0,
-              color: (theme) =>
-                theme.palette.mode === "light" ? "#DC2626" : "#FACC15",
-              "& > span": {
-                width: "0.45em",
-                height: "0.45em",
-                borderTop: "2px solid currentColor",
-                borderRight: "2px solid currentColor",
-                transform: "rotate(45deg)",
-              },
-              "& > span + span": { marginLeft: "-0.15em" },
-            }}
-          >
-            <span />
-            <span />
-          </Box>
-          {section.label}
-        </Link>
-      ))}
-    </Box>
+          <span />
+          <span />
+        </Box>
+        {section.label}
+      </Link>
+    ));
+
+  const glass = {
+    border: "1px solid",
+    borderColor: alpha(theme.palette.text.primary, 0.18),
+    bgcolor: alpha(theme.palette.background.paper, 0.55),
+    backdropFilter: "blur(12px) saturate(160%)",
+    WebkitBackdropFilter: "blur(12px) saturate(160%)",
+    boxShadow: "0 8px 24px " + alpha(theme.palette.common.black, 0.35),
+  };
+
+  return (
+    <>
+      <Box
+        component="nav"
+        aria-label="Sections"
+        sx={{
+          position: "fixed",
+          left: 48,
+          top: "50%",
+          transform: "translateY(-50%)",
+          zIndex: 1200,
+          display: { xs: "none", md: "flex" },
+          flexDirection: "column",
+          alignItems: "flex-start",
+          gap: 2,
+        }}
+      >
+        {links()}
+      </Box>
+      <Tooltip
+        open={isMobile && hintOpen && menuAnchor === null}
+        title="Navbar"
+        arrow
+        placement="right"
+        disableHoverListener
+        disableFocusListener
+        disableTouchListener
+        slotProps={yellowTooltipSlotProps}
+      >
+        <ButtonBase
+          onClick={(event) => setMenuAnchor(event.currentTarget)}
+          aria-label="Open section navigation"
+          aria-haspopup="true"
+          aria-expanded={menuAnchor !== null}
+          sx={{
+            ...glass,
+            position: "fixed",
+            left: 16,
+            bottom: "calc(16px + env(safe-area-inset-bottom, 0px))",
+            zIndex: 1200,
+            width: 48,
+            height: 48,
+            borderRadius: "50%",
+            color: "text.primary",
+            display: { xs: "inline-flex", md: "none" },
+          }}
+        >
+          <MenuIcon />
+        </ButtonBase>
+      </Tooltip>
+      <Popover
+        open={menuAnchor !== null}
+        anchorEl={menuAnchor}
+        onClose={() => setMenuAnchor(null)}
+        anchorOrigin={{ vertical: "top", horizontal: "left" }}
+        transformOrigin={{ vertical: "bottom", horizontal: "left" }}
+        disableScrollLock
+        slotProps={{
+          paper: {
+            sx: { ...glass, mt: -1, borderRadius: 4, backgroundImage: "none" },
+          },
+        }}
+      >
+        <Box
+          component="nav"
+          aria-label="Sections"
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            gap: 2,
+            px: 3,
+            py: 2.5,
+          }}
+        >
+          {links(() => setMenuAnchor(null))}
+        </Box>
+      </Popover>
+    </>
   );
 }
