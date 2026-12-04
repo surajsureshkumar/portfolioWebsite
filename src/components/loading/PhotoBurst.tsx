@@ -1,0 +1,122 @@
+"use client";
+import { Box } from "@mui/material";
+import { keyframes } from "@mui/material/styles";
+
+type BurstPhoto = {
+  path: string;
+  top: string;
+  left: string;
+  rotate: number;
+};
+
+const CLOUDINARY_BASE =
+  "https://res.cloudinary.com/dqo5uhp4u/image/upload/f_auto,q_auto,w_600/";
+
+const PHOTOS: BurstPhoto[] = [
+  { path: "v1796393618/IMG_9077.jpg", top: "28%", left: "26%", rotate: -12 },
+  { path: "v1796393618/IMG_7334.jpg", top: "24%", left: "72%", rotate: 9 },
+  { path: "v1796393011/IMG_2021.jpg", top: "70%", left: "24%", rotate: 7 },
+  { path: "v1796392623/IMG_20220903_234252_885.jpg", top: "74%", left: "74%", rotate: -8},
+  { path: "v1796392622/IMG_9635.jpg", top: "50%", left: "50%", rotate: -4 },
+  { path: "v1796392622/IMG_7794.jpg", top: "16%", left: "48%", rotate: 6 },
+  { path: "v1796392620/IMG_1710.jpg", top: "84%", left: "50%", rotate: -6 },
+  { path: "v1796392621/IMG_4145.jpg", top: "50%", left: "12%", rotate: -10 },
+  { path: "v1796392621/IMG_3615.jpg", top: "48%", left: "88%", rotate: 11 },
+  { path: "v1796392620/IMG_3887.jpg", top: "10%", left: "10%", rotate: 8 },
+  { path: "v1796392620/IMG_1870.jpg", top: "10%", left: "90%", rotate: -9 },
+  { path: "v1796394263/IMG_9350.jpg", top: "90%", left: "10%", rotate: -7 },
+  { path: "v1796394263/IMG_7603.jpg", top: "90%", left: "90%", rotate: 10 },
+  { path: "v1796394808/IMG_9926.jpg", top: "50%", left: "38%", rotate: 7 },
+  { path: "v1796394808/e63bd9b7-1695-4349-ac9c-c205f0dc2bc4.jpg", top: "50%", left: "61%",rotate: 2},
+];
+
+const STAGGER_MILLISECONDS = 280;
+const POP_MILLISECONDS = 700;
+export const BURST_MILLISECONDS =
+  (PHOTOS.length - 1) * STAGGER_MILLISECONDS + POP_MILLISECONDS;
+
+const CARD_WIDTH = "min(24vw, 20vh)";
+const HALF_SPAN_X = "(var(--card-width) * 0.62 + 12px)";
+const HALF_SPAN_Y = "(var(--card-width) * 0.72 + 26px)";
+
+const keepOnScreen = (position: string, halfSpan: string) =>
+  "clamp(calc" +
+  halfSpan +
+  ", " +
+  position +
+  ", calc(100% - " +
+  halfSpan +
+  "))";
+
+const popIn = keyframes`
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08) rotate(var(--photo-rotate));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(var(--photo-rotate));
+  }
+`;
+
+export default function PhotoBurst() {
+  return (
+    <Box
+      aria-hidden
+      sx={{
+        position: "absolute",
+        inset: 0,
+        overflow: "hidden",
+        "--card-width": CARD_WIDTH,
+      }}
+    >
+      {PHOTOS.map((photo, index) => (
+        <Box
+          key={photo.path}
+          style={{ ["--photo-rotate" as string]: photo.rotate + "deg" }}
+          sx={{
+            position: "absolute",
+            top: keepOnScreen(photo.top, HALF_SPAN_Y),
+            left: keepOnScreen(photo.left, HALF_SPAN_X),
+            width: "var(--card-width)",
+            p: { xs: 0.75, sm: 1 },
+            pb: { xs: 2.5, sm: 3.5 },
+            bgcolor: "background.paper",
+            borderRadius: 1,
+            boxShadow: 6,
+            opacity: 0,
+            transform: "translate(-50%, -50%) rotate(var(--photo-rotate))",
+            animation:
+              popIn +
+              " " +
+              POP_MILLISECONDS +
+              "ms cubic-bezier(0.34, 1.56, 0.64, 1) " +
+              index * STAGGER_MILLISECONDS +
+              "ms forwards",
+            "@media (prefers-reduced-motion: reduce)": {
+              animation: "none",
+              opacity: 1,
+            },
+          }}
+        >
+          <Box
+            component="img"
+            src={CLOUDINARY_BASE + photo.path}
+            alt=""
+            sx={{
+              display: "block",
+              width: "100%",
+              aspectRatio: "4 / 5",
+              objectFit: "cover",
+              bgcolor: "action.hover",
+            }}
+          />
+        </Box>
+      ))}
+    </Box>
+  );
+}
