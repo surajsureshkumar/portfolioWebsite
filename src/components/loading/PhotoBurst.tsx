@@ -1,9 +1,10 @@
 "use client";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { keyframes } from "@mui/material/styles";
 
 type BurstPhoto = {
   path: string;
+  location: string;
   top: string;
   left: string;
   rotate: number;
@@ -13,21 +14,111 @@ const CLOUDINARY_BASE =
   "https://res.cloudinary.com/dqo5uhp4u/image/upload/f_auto,q_auto,w_600/";
 
 const PHOTOS: BurstPhoto[] = [
-  { path: "v1796393618/IMG_9077.jpg", top: "28%", left: "26%", rotate: -12 },
-  { path: "v1796393618/IMG_7334.jpg", top: "24%", left: "72%", rotate: 9 },
-  { path: "v1796393011/IMG_2021.jpg", top: "70%", left: "24%", rotate: 7 },
-  { path: "v1796392623/IMG_20220903_234252_885.jpg", top: "74%", left: "74%", rotate: -8},
-  { path: "v1796392622/IMG_9635.jpg", top: "50%", left: "50%", rotate: -4 },
-  { path: "v1796392622/IMG_7794.jpg", top: "16%", left: "48%", rotate: 6 },
-  { path: "v1796392620/IMG_1710.jpg", top: "84%", left: "50%", rotate: -6 },
-  { path: "v1796392621/IMG_4145.jpg", top: "50%", left: "12%", rotate: -10 },
-  { path: "v1796392621/IMG_3615.jpg", top: "48%", left: "88%", rotate: 11 },
-  { path: "v1796392620/IMG_3887.jpg", top: "10%", left: "10%", rotate: 8 },
-  { path: "v1796392620/IMG_1870.jpg", top: "10%", left: "90%", rotate: -9 },
-  { path: "v1796394263/IMG_9350.jpg", top: "90%", left: "10%", rotate: -7 },
-  { path: "v1796394263/IMG_7603.jpg", top: "90%", left: "90%", rotate: 10 },
-  { path: "v1796394808/IMG_9926.jpg", top: "50%", left: "38%", rotate: 7 },
-  { path: "v1796394808/e63bd9b7-1695-4349-ac9c-c205f0dc2bc4.jpg", top: "50%", left: "61%",rotate: 2},
+  {
+    path: "v1796393618/IMG_9077.jpg",
+    location: "Googleplex, Mountain View, CA",
+    top: "28%",
+    left: "26%",
+    rotate: -12,
+  },
+  {
+    path: "v1796393618/IMG_7334.jpg",
+    location: "Rochester Institute of Technology",
+    top: "24%",
+    left: "72%",
+    rotate: 9,
+  },
+  {
+    path: "v1796393011/IMG_2021.jpg",
+    location: "SUMMIT One Vanderbilt, New York",
+    top: "70%",
+    left: "24%",
+    rotate: 7,
+  },
+  {
+    path: "v1796392623/IMG_20220903_234252_885.jpg",
+    location: "Niagara Falls",
+    top: "74%",
+    left: "74%",
+    rotate: -8,
+  },
+  {
+    path: "v1796392622/IMG_9635.jpg",
+    location: "Arkansas",
+    top: "50%",
+    left: "50%",
+    rotate: -4,
+  },
+  {
+    path: "v1796392622/IMG_7794.jpg",
+    location: "Glacier Point, Yosemite",
+    top: "16%",
+    left: "48%",
+    rotate: 6,
+  },
+  {
+    path: "v1796392620/IMG_1710.jpg",
+    location: "Charging Bull, New York",
+    top: "84%",
+    left: "50%",
+    rotate: -6,
+  },
+  {
+    path: "v1796392621/IMG_4145.jpg",
+    location: "Rhode Island",
+    top: "50%",
+    left: "12%",
+    rotate: -10,
+  },
+  {
+    path: "v1796392621/IMG_3615.jpg",
+    location: "New York City",
+    top: "48%",
+    left: "88%",
+    rotate: 11,
+  },
+  {
+    path: "v1796392620/IMG_3887.jpg",
+    location: "Grand Prismatic Spring, Yellowstone",
+    top: "10%",
+    left: "10%",
+    rotate: 8,
+  },
+  {
+    path: "v1796392620/IMG_1870.jpg",
+    location: "Eastview Mall, Rochester",
+    top: "10%",
+    left: "90%",
+    rotate: -9,
+  },
+  {
+    path: "v1796394263/IMG_9350.jpg",
+    location: "Somewhere in the sky",
+    top: "90%",
+    left: "10%",
+    rotate: -7,
+  },
+  {
+    path: "v1796394263/IMG_7603.jpg",
+    location: "Golden Gate Bridge, San Francisco",
+    top: "90%",
+    left: "90%",
+    rotate: 10,
+  },
+  {
+    path: "v1796394808/IMG_9926.jpg",
+    location: "Somewhere in Arkansas",
+    top: "50%",
+    left: "38%",
+    rotate: 7,
+  },
+  {
+    path: "v1796394808/e63bd9b7-1695-4349-ac9c-c205f0dc2bc4.jpg",
+    location: "Carmel-by-the-Sea, CA",
+    top: "50%",
+    left: "61%",
+    rotate: 2,
+  },
 ];
 
 const STAGGER_MILLISECONDS = 280;
@@ -84,8 +175,8 @@ export default function PhotoBurst() {
             left: keepOnScreen(photo.left, HALF_SPAN_X),
             width: "var(--card-width)",
             p: { xs: 0.75, sm: 1 },
-            pb: { xs: 2.5, sm: 3.5 },
-            bgcolor: "background.paper",
+            pb: 0.5,
+            bgcolor: "#1e293b",
             borderRadius: 1,
             boxShadow: 6,
             opacity: 0,
@@ -115,6 +206,21 @@ export default function PhotoBurst() {
               bgcolor: "action.hover",
             }}
           />
+          <Typography
+            sx={{
+              mt: 0.5,
+              minHeight: "2.5em",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              textAlign: "center",
+              color: "#ffffff",
+              fontSize: { xs: "0.5rem", sm: "0.65rem", md: "0.75rem" },
+              lineHeight: 1.25,
+            }}
+          >
+            {photo.location}
+          </Typography>
         </Box>
       ))}
     </Box>

@@ -5,6 +5,8 @@ import { Box } from "@mui/material";
 import PhotoBurst, { BURST_MILLISECONDS } from "./PhotoBurst";
 // const RASPBERRY_PI_RED = "#c51a4a";
 // const LOADING_TEXT = "POWERED BY RASPBERRY PI • ";
+const BACKGROUND_IMAGE =
+  "https://res.cloudinary.com/dqo5uhp4u/image/upload/f_auto,q_auto,w_1920/v1796467228/WhatsApp_Image_2026-12-05_at_4.09.35_PM_1.jpg";
 const HOLD_AFTER_BURST_MILLISECONDS = 1500;
 const MINIMUM_VISIBLE_MILLISECONDS =
   BURST_MILLISECONDS + HOLD_AFTER_BURST_MILLISECONDS;
@@ -55,6 +57,9 @@ export default function LoadingScreen() {
           justifyContent: "center",
           gap: 3,
           bgcolor: "background.default",
+          backgroundImage: "url(" + BACKGROUND_IMAGE + ")",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
           zIndex: 2000,
           opacity: stage === "fading" ? 0 : 1,
           transition: "opacity " + FADE_OUT_MILLISECONDS + "ms ease",
