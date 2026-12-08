@@ -40,9 +40,8 @@ export interface Certification {
 export interface Project {
   title: string;
   techStack: string;
-  startDate: string;
-  endDate: string;
   highlights: string[];
+  githubUrl?: string;
 }
 export interface WorkExperienceEntry {
   companyName: string;

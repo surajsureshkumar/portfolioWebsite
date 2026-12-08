@@ -9,10 +9,9 @@ export const experience: WorkExperienceEntry[] = [
     logoUrl: "/logos/ksense.svg",
     companyUrl: "https://ksensetech.com",
     duties: [
-      "Developed a critical multi-tenant feature for a SaaS application enforcing API-level workspace data isolation across all backend endpoints with server-enforced authorizations for 5,000+ users, covered by Playwright E2E tests.",
-      "Integrated Zoom Contact Center webhooks to store 500+ of daily Zoom attribution call and life-cycle event data to Google BigQuery, secured with Zoom CRC validation and HMAC-SHA256 signature verification.",
-      "Designed dbt snapshot data pipeline on Linux VPS to capture historical changes in ERP-sales/CRM-data written to main SQL Server with automated data-quality alert emails sent to stakeholders via n8n workflow.",
-      "Prototyped a caching application for team members to demonstrate the use of caching for production Next.js applications comparing no-cache, use-cache, react-cache; usage of each and performance improvement.",
+      "Implemented a multi tenant feature, isolating API calls to particular user workspace for all endpoints with server and UI enforced permission checks, feature served 5000+ users, covered by Playwright E2E tests.",
+      "Setup pipeline infrastructure and integrated attribution API to process and store Zoom Contact Center webhook data for its entire lifecycle, 500+ calls on a daily process stored into Google Big Query, secured with Zoom CRC validation and HMAC-SHA256 signature verification.",
+      "Designed dbt snapshot data pipepline on a VPS to capture changes to historical ERP/CRM data with n8n workflow to send data quality alerts.",
     ],
   },
   {
@@ -24,9 +23,9 @@ export const experience: WorkExperienceEntry[] = [
     logoUrl: "/logos/saayam.webp",
     companyUrl: "https://saayamforall.org",
     duties: [
-      "Contributed to the 0-to-1 build of a non-profit platform connecting people with resources and volunteer help, owning Spring Boot REST APIs and frontend test coverage with Jest and Playwright.",
-      "Shipped breadcrumbs feature using React, improving website navigation and user experience.",
-      "Built comments features on help requests using Spring Boot REST APIs and React, where users could like, dislike and reply to comments.",
+      "Developed Spring Boot APIs, React.js UI components for a non-profit platform going 0-to-1 empowering people to request help on food, housing and medical resources.",
+      "Implemented unit and smoke test suites running in CI on pull requests, using Jest and Playwright to validate application flow and catch regressions.",
+      "Improved user navigation by developing a breadcrumb trail using React.js.",
     ],
   },
   {
@@ -38,9 +37,9 @@ export const experience: WorkExperienceEntry[] = [
     logoUrl: "/logos/humanoid.jpg",
     companyUrl: "https://www.linkedin.com/company/humanoid-systems/",
     duties: [
-      "Implemented and maintained REST API endpoints using Node.js and Firebase Cloud Functions for a ride sharing mobile application serving 2,000+ users in Nigeria.",
-      "Authored LLD and HLD technical documentation for projects aiding developers and stakeholders with the development and design of the applications.",
-      "Participated in agile ceremonies such as sprint planning, standups, reviews, and retrospectives to foster team alignment, remove blockers, and continuously improve delivery cadence.",
+      "Developed ride booking  REST API endpoints, stripe payment integration for a ride sharing mobile application serving 2000+ users in Nigeria using Firebase Cloud Functions and Node.js.",
+      "Created LLD and HLD for multiple applications covering architecture, data flow, interfaces, methods, diagrams.",
+      "Participated in agile ceremonies such as sprint planning, standups, reviews to foster team alignment.",
     ],
   },
   {
@@ -52,8 +51,9 @@ export const experience: WorkExperienceEntry[] = [
     logoUrl: "/logos/neoastra.png",
     companyUrl: "https://neoastra.com",
     duties: [
-      "Designed and developed REST APIs using Spring Boot, Java and MongoDB for e-commerce application backend microservices infrastructure.",
-      "Built event-driven order processing system using AWS SQS & SNS, Java and IAM for fault-tolerant message delivery and system decoupling.",
+      "Designed REST API endpoints using Java, Spring Boot, MongoDB for e-commerce microservices infrastructure.",
+      "Built a event-driven order processing system using Lambda, SQS, mobile notifications from SNS for users subcribed to IAM topic.",
+      "Implemented pdf generation REST API endpoint using Spring Boot and Thymeleaf for client billing process.",
     ],
-  }
+  },
 ];

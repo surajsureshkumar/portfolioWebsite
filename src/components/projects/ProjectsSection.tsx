@@ -1,9 +1,13 @@
 "use client";
-import { Box, Typography } from "@mui/material";
+import { Box, Link, Tooltip, Typography } from "@mui/material";
 import { projects } from "@/data/projects";
 import TimelineItem from "@/utils/timelineItem";
 import Reveal from "@/utils/reveal";
 import { blendWithWave } from "@/utils/waveHighlight";
+import { isSafeHttpsUrl } from "@/utils/links";
+import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
+import { GitHubIcon } from "@/utils/brandIcons";
+import RedirectIcon from "@/utils/redirectIcon";
 
 export default function ProjectsSection() {
   return (
@@ -22,28 +26,45 @@ export default function ProjectsSection() {
           <Reveal key={index}>
             <TimelineItem isLast={isLast} showLine={false}>
               {project.title !== "" && (
-                <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                  {project.title}
-                </Typography>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                    {project.title}
+                  </Typography>
+                  {project.githubUrl && isSafeHttpsUrl(project.githubUrl) && (
+                    <Tooltip
+                      title="Opens the GitHub repo in a new tab"
+                      arrow
+                      placement="top"
+                      slotProps={{
+                        tooltip: yellowTooltipSlotProps.tooltip,
+                        arrow: yellowTooltipSlotProps.arrow,
+                      }}
+                    >
+                      <Link
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={project.title + " on GitHub"}
+                        sx={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 0.5,
+                          color: "text.secondary",
+                          "&:hover": { color: "primary.main" },
+                        }}
+                      >
+                        <GitHubIcon size={16} />
+                        <RedirectIcon size={14} />
+                      </Link>
+                    </Tooltip>
+                  )}
+                </Box>
               )}
               {project.techStack !== "" && (
                 <Typography variant="body2" sx={{ color: "primary.main" }}>
                   {project.techStack}
                 </Typography>
               )}
-              <Typography
-                variant="caption"
-                data-wave-highlight="true"
-                sx={(theme) => ({
-                  color: blendWithWave(theme.palette.text.secondary),
-                  display: "block",
-                  mt: 0.5,
-                })}
-              >
-                {[project.startDate, project.endDate]
-                  .filter((part) => part !== "")
-                  .join(" to ")}
-              </Typography>
               {highlights.length > 0 && (
                 <Box component="ul" sx={{ pl: 3, mt: 1.5, mb: 0 }}>
                   {highlights.map((item, itemIndex) => (
