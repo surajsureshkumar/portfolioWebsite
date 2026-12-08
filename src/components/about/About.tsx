@@ -9,9 +9,9 @@ import Reveal from "@/utils/reveal";
 const LOREM =
   "FullStack Developer, semi-pro Dota 2 player and veteran snooker player (fun fact: the club where I used to play snooker gave me the nickname lion(simha in my native tongue) as I hadn't lost even a single day in two consecutive months of losers pay). " +
   "Proficient in TypeScript, Python, Next.js, AWS but not limited to just these. " +
-  "Master's in Computer Science with clusters in distributed systems and data science, also contributed to research work along with a PhD student in the domain of networking. While pursuing my masters I played for the college Esports Dota 2 team in the NACE Starleage (North America's largest collegiate esports league). " +
+  "Master's in Computer Science with clusters in distributed systems and data science, also contributed to research work along with a PhD student in the domain of networking. While pursuing my masters I played for the college Esports Dota 2 team in the NACE Starleague (North America's largest collegiate esports league). " +
   "I find joy in learning new technological aspects and reading good thriller books. My software contribution revolves around breaking the problem down into small conquerable modules while considering all edge cases for any feature or service plus 100% code coverage, most importantly customer first mindset. " +
-  "I am currently looking for opportunities and would love to give a shot at your interview process to see if I fit to your mission and if my skills align. ";
+  "I am currently looking for opportunities in the software domain and contact me I fit to your mission and if my skills align. ";
  
 
 function LocationPin() {
