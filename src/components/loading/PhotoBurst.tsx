@@ -46,7 +46,7 @@ const PHOTOS: BurstPhoto[] = [
     path: "v1796392622/IMG_9635.jpg",
     location: "Arkansas",
     top: "50%",
-    left: "50%",
+    left: "43%",
     rotate: -4,
   },
   {
@@ -108,15 +108,15 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796394808/IMG_9926.jpg",
     location: "Somewhere in Arkansas",
-    top: "50%",
-    left: "38%",
+    top: "86%",
+    left: "36%",
     rotate: 7,
   },
   {
     path: "v1796394808/e63bd9b7-1695-4349-ac9c-c205f0dc2bc4.jpg",
     location: "Carmel-by-the-Sea, CA",
     top: "50%",
-    left: "61%",
+    left: "57%",
     rotate: 2,
   },
 ];
