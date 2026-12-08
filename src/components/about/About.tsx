@@ -7,13 +7,12 @@ import { blendWithWave } from "@/utils/waveHighlight";
 import Reveal from "@/utils/reveal";
 
 const LOREM =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod " +
-  "tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim " +
-  "veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea " +
-  "commodo consequat. Duis aute irure dolor in reprehenderit in voluptate " +
-  "velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint " +
-  "occaecat cupidatat non proident, sunt in culpa qui officia deserunt " +
-  "mollit anim id est laborum.";
+  "FullStack Developer, semi-pro Dota 2 player and veteran snooker player (fun fact: the club where I used to play snooker gave me the nickname lion(simha in my native tongue) as I hadn't lost even a single day in two consecutive months of losers pay). " +
+  "Proficient in TypeScript, Python, Next.js, AWS but not limited to just these. " +
+  "Master's in Computer Science with clusters in distributed systems and data science, also contributed to research work along with a PhD student in the domain of networking. While pursuing my masters I played for the college Esports Dota 2 team in the NACE Starleage (North America's largest collegiate esports league). " +
+  "I find joy in learning new technological aspects and reading good thriller books. My software contribution revolves around breaking the problem down into small conquerable modules while considering all edge cases for any feature or service plus 100% code coverage, most importantly customer first mindset. " +
+  "I am currently looking for opportunities and would love to give a shot at your interview process to see if I fit to your mission and if my skills align. ";
+ 
 
 function LocationPin() {
   return (
@@ -41,6 +40,7 @@ export default function About() {
   const fullName = (person.firstName + " " + person.lastName).trim();
   const contactEntry = contact[0];
   const { dyslexicFont } = useThemeMode();
+  const matchNameWidth = fullName !== "";
   return (
     <Box
       sx={{
@@ -51,81 +51,97 @@ export default function About() {
         width: "100%",
       }}
     >
-      {fullName !== "" && (
-        <Reveal>
-        <Typography
-          component="h1"
-          sx={{
-            fontWeight: 800,
-            lineHeight: 1.35,
-            letterSpacing: "-0.03em",
-            fontSize: dyslexicFont ? "min(6vw, 8rem)" : "min(9.5vw, 8rem)",
-            whiteSpace: "nowrap",
-            color: "text.primary",
-            mt: 8,
-          }}
-        >
-          {fullName}
-        </Typography>
-        </Reveal>
-      )}
-      <Box sx={{ maxWidth: 640, width: "100%" }}>
-        {person.physicalLocation !== "" && (
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          maxWidth: "100%",
+          width: matchNameWidth ? "auto" : "100%",
+        }}
+      >
+        {fullName !== "" && (
           <Reveal>
-          <Typography
-            variant="body2"
-            data-wave-highlight="true"
-            sx={(theme) => ({
-              mt: 1,
-              overflowWrap: "anywhere",
-              color: blendWithWave(theme.palette.text.secondary),
-            })}
-          >
-            <Box
-              component="span"
+            <Typography
+              component="h1"
               sx={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 0.5,
-                maxWidth: "100%",
-                verticalAlign: "bottom",
+                fontWeight: 800,
+                lineHeight: 1.35,
+                letterSpacing: "-0.03em",
+                fontSize: dyslexicFont ? "min(6vw, 8rem)" : "min(9.5vw, 8rem)",
+                whiteSpace: "nowrap",
+                color: "text.primary",
+                mt: 8,
               }}
             >
-              <LocationPin />
-              {person.physicalLocation}
-            </Box>
-            {[contactEntry?.mobile, contactEntry?.email]
-              .filter((part) => part)
-              .map((part) => " · " + part)
-              .join("")}
-          </Typography>
+              {fullName}
+            </Typography>
           </Reveal>
         )}
-        <Reveal>
-          <Typography
-            variant="h6"
-            component="p"
-            sx={{ fontWeight: 700, mt: 4, textAlign: "left" }}
-          >
-            About me:
-          </Typography>
-        </Reveal>
-        <Reveal>
-        <Typography
-          variant="body1"
-          data-wave-highlight="true"
-          sx={(theme) => ({
-            mt: 1,
-            textAlign: "left",
-            fontSize: "1.1rem",
-            lineHeight: 1.9,
-            wordSpacing: "0.18em",
-            color: blendWithWave(theme.palette.text.secondary),
-          })}
+        <Box
+          sx={
+            matchNameWidth
+              ? { width: 0, minWidth: "100%" }
+              : { maxWidth: 640, width: "100%" }
+          }
         >
-          {LOREM}
-        </Typography>
-        </Reveal>
+          {person.physicalLocation !== "" && (
+            <Reveal>
+              <Typography
+                variant="body2"
+                data-wave-highlight="true"
+                sx={(theme) => ({
+                  mt: 1,
+                  overflowWrap: "anywhere",
+                  color: blendWithWave(theme.palette.text.secondary),
+                })}
+              >
+                <Box
+                  component="span"
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 0.5,
+                    maxWidth: "100%",
+                    verticalAlign: "bottom",
+                  }}
+                >
+                  <LocationPin />
+                  {person.physicalLocation}
+                </Box>
+                {[contactEntry?.mobile, contactEntry?.email]
+                  .filter((part) => part)
+                  .map((part) => " · " + part)
+                  .join("")}
+              </Typography>
+            </Reveal>
+          )}
+          <Reveal>
+            <Typography
+              variant="h6"
+              component="p"
+              sx={{ fontWeight: 700, mt: 4, textAlign: "left" }}
+            >
+              About me:
+            </Typography>
+          </Reveal>
+          <Reveal>
+            <Typography
+              variant="body1"
+              data-wave-highlight="true"
+              sx={(theme) => ({
+                mt: 1,
+                textAlign: "left",
+                fontSize: "1.1rem",
+                lineHeight: 1.9,
+                wordSpacing: "0.18em",
+                color: blendWithWave(theme.palette.text.secondary),
+              })}
+            >
+              {LOREM}
+            </Typography>
+          </Reveal>
+        </Box>
       </Box>
     </Box>
   );
