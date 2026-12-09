@@ -12,6 +12,7 @@ import TechStackSection from "@/components/about/TechStackSection";
 import SocialDock from "@/components/socials/SocialDock";
 import AccessibilityBar from "@/components/themeMode/AccessibilityBar";
 import SectionNav from "@/components/navigation/SectionNav";
+import GetInTouchButton from "@/components/contact/GetInTouchButton";
 export default function Home() {
   return (
     <>
@@ -19,6 +20,7 @@ export default function Home() {
       <HexagonBackground />
       <AccessibilityBar />
       <SectionNav />
+      <GetInTouchButton />
       <Box
         component="main"
         sx={{

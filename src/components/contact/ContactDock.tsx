@@ -55,7 +55,6 @@ const mailProviders = (email: string) => [
   },
 ];
 
-
 function ExclamationIcon() {
   return (
     <svg
@@ -114,6 +113,40 @@ function CheckIcon() {
 }
 
 export default function ContactDock() {
+  if (!contact[0]) {
+    return null;
+  }
+
+  return (
+    <Box
+      id="contact"
+      aria-label="Contact details"
+      sx={(theme) => ({
+        position: { xs: "static", md: "fixed" },
+        bottom: 16,
+        right: 16,
+        zIndex: 1200,
+        display: "flex",
+        flexDirection: "column",
+        gap: 1.5,
+        px: { xs: 2, md: 3 },
+        py: 2.5,
+        borderRadius: 4,
+        border: "1px solid",
+        borderColor: alpha(theme.palette.text.primary, 0.18),
+        bgcolor: alpha(theme.palette.background.paper, 0.55),
+        backdropFilter: "blur(12px) saturate(160%)",
+        WebkitBackdropFilter: "blur(12px) saturate(160%)",
+        boxShadow: "0 8px 24px " + alpha(theme.palette.common.black, 0.35),
+        maxWidth: "calc(100vw - 32px)",
+      })}
+    >
+      <ContactDetails />
+    </Box>
+  );
+}
+
+export function ContactDetails() {
   const entry = contact[0];
   const [mailOpen, setMailOpen] = React.useState(false);
   const [copied, setCopied] = React.useState("");
@@ -155,97 +188,74 @@ export default function ContactDock() {
 
   return (
     <>
-      <Box
-        aria-label="Contact details"
-        sx={(theme) => ({
-          position: { xs: "static", md: "fixed" },
-          bottom: 16,
-          right: 16,
-          zIndex: 1200,
-          display: "flex",
-          flexDirection: "column",
-          gap: 1.5,
-          px: { xs: 2, md: 3 },
-          py: 2.5,
-          borderRadius: 4,
-          border: "1px solid",
-          borderColor: alpha(theme.palette.text.primary, 0.18),
-          bgcolor: alpha(theme.palette.background.paper, 0.55),
-          backdropFilter: "blur(12px) saturate(160%)",
-          WebkitBackdropFilter: "blur(12px) saturate(160%)",
-          boxShadow: "0 8px 24px " + alpha(theme.palette.common.black, 0.35),
-          maxWidth: "calc(100vw - 32px)",
-        })}
-      >
-        {entry.mobile !== "" && (
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-            <Typography variant="body2">{entry.mobile}</Typography>
-            {copyButton("phone", entry.mobile, "Copy phone number")}
-            <Tooltip
-              title="Message me on WhatsApp (opens in a new tab)"
-              arrow
-              placement="top"
-            >
-              <Link
-                href={whatsappLink(entry.mobile)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Message me on WhatsApp"
-                data-testid="whatsapp-link"
-                sx={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 0.25,
-                  color: "#25D366",
-                  "&:hover": { opacity: 0.8 },
-                }}
-              >
-                <WhatsAppIcon size={20} />
-                <RedirectIcon size={11} />
-              </Link>
-            </Tooltip>
-          </Stack>
-        )}
-        {entry.email !== "" && (
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+      {entry.mobile !== "" && (
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+          <Typography variant="body2">{entry.mobile}</Typography>
+          {copyButton("phone", entry.mobile, "Copy phone number")}
+          <Tooltip
+            title="Message me on WhatsApp (opens in a new tab)"
+            arrow
+            placement="top"
+          >
             <Link
-              component="button"
-              type="button"
-              underline="hover"
-              data-testid="email-link"
-              onClick={() => setMailOpen(true)}
+              href={whatsappLink(entry.mobile)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Message me on WhatsApp"
+              data-testid="whatsapp-link"
               sx={{
-                typography: "body2",
-                minWidth: 0,
-                overflowWrap: { xs: "anywhere", md: "normal" },
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 0.25,
+                color: "#25D366",
+                "&:hover": { opacity: 0.8 },
               }}
             >
-              {entry.email}
+              <WhatsAppIcon size={20} />
+              <RedirectIcon size={11} />
             </Link>
-            <Tooltip
-              title="Clicking on the email opens a list of email providers to send an email"
-              arrow
-              placement="top"
-              slotProps={yellowTooltipSlotProps}
+          </Tooltip>
+        </Stack>
+      )}
+      {entry.email !== "" && (
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+          <Link
+            component="button"
+            type="button"
+            underline="hover"
+            data-testid="email-link"
+            onClick={() => setMailOpen(true)}
+            sx={{
+              typography: "body2",
+              minWidth: 0,
+              overflowWrap: { xs: "anywhere", md: "normal" },
+            }}
+          >
+            {entry.email}
+          </Link>
+          <Tooltip
+            title="Clicking on the email opens a list of email providers to send an email"
+            arrow
+            placement="top"
+            slotProps={yellowTooltipSlotProps}
+          >
+            <Box
+              component="span"
+              role="img"
+              aria-label="About the email link"
+              data-testid="email-hint"
+              sx={{
+                display: "inline-flex",
+                color: "secondary.main",
+                cursor: "help",
+              }}
             >
-              <Box
-                component="span"
-                role="img"
-                aria-label="About the email link"
-                data-testid="email-hint"
-                sx={{
-                  display: "inline-flex",
-                  color: "secondary.main",
-                  cursor: "help",
-                }}
-              >
-                <ExclamationIcon />
-              </Box>
-            </Tooltip>
-            {copyButton("email", entry.email, "Copy email address")}
-          </Stack>
-        )}
-      </Box>
+              <ExclamationIcon />
+            </Box>
+          </Tooltip>
+          {copyButton("email", entry.email, "Copy email address")}
+        </Stack>
+      )}
       <SmallModal
         open={mailOpen}
         onClose={() => setMailOpen(false)}
