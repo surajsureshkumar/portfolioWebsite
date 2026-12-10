@@ -29,9 +29,10 @@ export default function Home() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          px: 2,
-          pt: { xs: 10, md: 6 },
-          pb: { xs: 6, md: 46 },
+          px: { xs: 2, lg: "calc(var(--section-nav-right, 208px) + 24px)" },
+          containerType: "inline-size",
+          pt: { xs: 10, lg: 6 },
+          pb: { xs: 6, lg: 46 },
           position: "relative",
           zIndex: 1,
         }}
@@ -63,7 +64,10 @@ export default function Home() {
         >
           <ProjectsSection />
         </Box>
-        <Reveal id="tech-stack" sx={{ mt: 6, width: "100%", scrollMarginTop: 24 }}>
+        <Reveal
+          id="tech-stack"
+          sx={{ mt: 6, width: "100%", scrollMarginTop: 24 }}
+        >
           <TechStackSection />
         </Reveal>
         <Reveal id="resume" sx={{ mt: 6, width: "100%", scrollMarginTop: 24 }}>
@@ -84,14 +88,14 @@ export default function Home() {
       </Box>
       <Box
         sx={{
-          position: { xs: "relative", md: "static" },
-          zIndex: { xs: 1, md: "auto" },
+          position: { xs: "relative", lg: "static" },
+          zIndex: { xs: 1, lg: "auto" },
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           gap: 2,
           px: 2,
-          pb: { xs: 12, md: 0 },
+          pb: { xs: 12, lg: 0 },
         }}
       >
         <SocialDock />

@@ -68,7 +68,9 @@ export default function About() {
                 fontWeight: 800,
                 lineHeight: 1.35,
                 letterSpacing: "-0.03em",
-                fontSize: dyslexicFont ? "min(6vw, 8rem)" : "min(9.5vw, 8rem)",
+                fontSize: dyslexicFont
+                  ? "min(6vw, 8rem, 7cqw)"
+                  : "min(9.5vw, 8rem, 11.4cqw)",
                 whiteSpace: "nowrap",
                 color: "text.primary",
                 mt: 8,

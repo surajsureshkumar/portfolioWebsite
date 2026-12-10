@@ -46,7 +46,7 @@ function MenuIcon() {
 
 export default function SectionNav() {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
   const [active, setActive] = React.useState(SECTIONS[0].id);
   const [menuAnchor, setMenuAnchor] = React.useState<HTMLElement | null>(
     null
@@ -54,6 +54,26 @@ export default function SectionNav() {
   const [hintOpen, setHintOpen] = React.useState(false);
   const locked = React.useRef(false);
   const lockTimer = React.useRef(0);
+  const desktopNav = React.useRef<HTMLElement>(null);
+
+  React.useEffect(() => {
+    const element = desktopNav.current;
+    if (!element) {
+      return;
+    }
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty(
+        "--section-nav-right",
+        Math.ceil(element.getBoundingClientRect().right) + "px"
+      );
+    });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--section-nav-right");
+    };
+  }, []);
 
   React.useEffect(() => {
     const show = window.setTimeout(
@@ -198,6 +218,7 @@ export default function SectionNav() {
     <>
       <Box
         component="nav"
+        ref={desktopNav}
         aria-label="Sections"
         sx={{
           position: "fixed",
@@ -205,7 +226,7 @@ export default function SectionNav() {
           top: "50%",
           transform: "translateY(-50%)",
           zIndex: 1200,
-          display: { xs: "none", md: "flex" },
+          display: { xs: "none", lg: "flex" },
           flexDirection: "column",
           alignItems: "flex-start",
           gap: 2,
@@ -238,7 +259,7 @@ export default function SectionNav() {
             height: 48,
             borderRadius: "50%",
             color: "text.primary",
-            display: { xs: "inline-flex", md: "none" },
+            display: { xs: "inline-flex", lg: "none" },
           }}
         >
           <MenuIcon />

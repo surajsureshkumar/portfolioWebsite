@@ -70,7 +70,7 @@ export default function GetInTouchButton() {
             top: 16,
             left: 16,
             zIndex: 1200,
-            display: { xs: "inline-flex", md: "none" },
+            display: { xs: "inline-flex", lg: "none" },
             height: 44,
             px: 2,
             borderRadius: 999,

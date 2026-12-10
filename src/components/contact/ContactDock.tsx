@@ -122,14 +122,14 @@ export default function ContactDock() {
       id="contact"
       aria-label="Contact details"
       sx={(theme) => ({
-        position: { xs: "static", md: "fixed" },
+        position: { xs: "static", lg: "fixed" },
         bottom: 16,
         right: 16,
         zIndex: 1200,
         display: "flex",
         flexDirection: "column",
         gap: 1.5,
-        px: { xs: 2, md: 3 },
+        px: { xs: 2, lg: 3 },
         py: 2.5,
         borderRadius: 4,
         border: "1px solid",
@@ -228,7 +228,7 @@ export function ContactDetails() {
             sx={{
               typography: "body2",
               minWidth: 0,
-              overflowWrap: { xs: "anywhere", md: "normal" },
+              overflowWrap: { xs: "anywhere", lg: "normal" },
             }}
           >
             {entry.email}
