@@ -8,6 +8,8 @@ type BurstPhoto = {
   top: string;
   left: string;
   rotate: number;
+  mobileTop: string;
+  mobileLeft: string;
 };
 
 const CLOUDINARY_BASE =
@@ -20,6 +22,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "28%",
     left: "26%",
     rotate: -12,
+    mobileTop: "31%",
+    mobileLeft: "0%",
   },
   {
     path: "v1796393618/IMG_7334.jpg",
@@ -27,6 +31,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "24%",
     left: "72%",
     rotate: 9,
+    mobileTop: "31%",
+    mobileLeft: "100%",
   },
   {
     path: "v1796393011/IMG_2021.jpg",
@@ -34,6 +40,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "70%",
     left: "24%",
     rotate: 7,
+    mobileTop: "69%",
+    mobileLeft: "0%",
   },
   {
     path: "v1796392623/IMG_20220903_234252_885.jpg",
@@ -41,6 +49,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "74%",
     left: "74%",
     rotate: -8,
+    mobileTop: "69%",
+    mobileLeft: "100%",
   },
   {
     path: "v1796392622/IMG_9635.jpg",
@@ -48,6 +58,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "50%",
     left: "43%",
     rotate: -4,
+    mobileTop: "50%",
+    mobileLeft: "50%",
   },
   {
     path: "v1796392622/IMG_7794.jpg",
@@ -55,6 +67,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "16%",
     left: "48%",
     rotate: 6,
+    mobileTop: "12%",
+    mobileLeft: "50%",
   },
   {
     path: "v1796392620/IMG_1710.jpg",
@@ -62,6 +76,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "84%",
     left: "50%",
     rotate: -6,
+    mobileTop: "88%",
+    mobileLeft: "50%",
   },
   {
     path: "v1796392621/IMG_4145.jpg",
@@ -69,6 +85,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "50%",
     left: "12%",
     rotate: -10,
+    mobileTop: "50%",
+    mobileLeft: "0%",
   },
   {
     path: "v1796392621/IMG_3615.jpg",
@@ -76,6 +94,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "48%",
     left: "88%",
     rotate: 11,
+    mobileTop: "50%",
+    mobileLeft: "100%",
   },
   {
     path: "v1796392620/IMG_3887.jpg",
@@ -83,6 +103,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "10%",
     left: "10%",
     rotate: 8,
+    mobileTop: "12%",
+    mobileLeft: "0%",
   },
   {
     path: "v1796392620/IMG_1870.jpg",
@@ -90,6 +112,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "10%",
     left: "90%",
     rotate: -9,
+    mobileTop: "12%",
+    mobileLeft: "100%",
   },
   {
     path: "v1796394263/IMG_9350.jpg",
@@ -97,6 +121,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "90%",
     left: "10%",
     rotate: -7,
+    mobileTop: "88%",
+    mobileLeft: "0%",
   },
   {
     path: "v1796394263/IMG_7603.jpg",
@@ -104,6 +130,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "90%",
     left: "90%",
     rotate: 10,
+    mobileTop: "88%",
+    mobileLeft: "100%",
   },
   {
     path: "v1796394808/IMG_9926.jpg",
@@ -111,6 +139,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "86%",
     left: "36%",
     rotate: 7,
+    mobileTop: "69%",
+    mobileLeft: "50%",
   },
   {
     path: "v1796394808/e63bd9b7-1695-4349-ac9c-c205f0dc2bc4.jpg",
@@ -118,6 +148,8 @@ const PHOTOS: BurstPhoto[] = [
     top: "50%",
     left: "57%",
     rotate: 2,
+    mobileTop: "31%",
+    mobileLeft: "50%",
   },
 ];
 
@@ -127,6 +159,7 @@ export const BURST_MILLISECONDS =
   (PHOTOS.length - 1) * STAGGER_MILLISECONDS + POP_MILLISECONDS;
 
 const CARD_WIDTH = "min(24vw, 20vh)";
+const MOBILE_CARD_WIDTH = "min(29vw, 13.5vh)";
 const HALF_SPAN_X = "(var(--card-width) * 0.62 + 12px)";
 const HALF_SPAN_Y = "(var(--card-width) * 0.72 + 26px)";
 
@@ -162,7 +195,7 @@ export default function PhotoBurst() {
         position: "absolute",
         inset: 0,
         overflow: "hidden",
-        "--card-width": CARD_WIDTH,
+        "--card-width": { xs: MOBILE_CARD_WIDTH, sm: CARD_WIDTH },
       }}
     >
       {PHOTOS.map((photo, index) => (
@@ -171,8 +204,14 @@ export default function PhotoBurst() {
           style={{ ["--photo-rotate" as string]: photo.rotate + "deg" }}
           sx={{
             position: "absolute",
-            top: keepOnScreen(photo.top, HALF_SPAN_Y),
-            left: keepOnScreen(photo.left, HALF_SPAN_X),
+            top: {
+              xs: keepOnScreen(photo.mobileTop, HALF_SPAN_Y),
+              sm: keepOnScreen(photo.top, HALF_SPAN_Y),
+            },
+            left: {
+              xs: keepOnScreen(photo.mobileLeft, HALF_SPAN_X),
+              sm: keepOnScreen(photo.left, HALF_SPAN_X),
+            },
             width: "var(--card-width)",
             p: { xs: 0.75, sm: 1 },
             pb: 0.5,
