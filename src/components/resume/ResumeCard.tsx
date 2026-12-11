@@ -11,7 +11,7 @@ import {
 import { alpha, Theme } from "@mui/material/styles";
 import { useThemeMode } from "@/app/providers";
 
-const RESUME_URL = "/Suraj%20Sureshkumar%20Resume.pdf?v=1";
+const RESUME_URL = "/Suraj%20Sureshkumar%20Resume.pdf?v=2";
 const DYSLEXIC_RESUME_URL = "/Suraj%20Sureshkumar%20Resume%20Dyslexic.pdf?v=1";
 const VIEWER_PARAMS = "#toolbar=0&navpanes=0&statusbar=0&view=FitH";
 const PAGE_RATIO = "0.7727";
