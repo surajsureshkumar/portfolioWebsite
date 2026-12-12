@@ -9,10 +9,8 @@ import {
   Typography,
 } from "@mui/material";
 import { alpha, Theme } from "@mui/material/styles";
-import { useThemeMode } from "@/app/providers";
 
 const RESUME_URL = "/Suraj%20Sureshkumar%20Resume.pdf?v=2";
-const DYSLEXIC_RESUME_URL = "/Suraj%20Sureshkumar%20Resume%20Dyslexic.pdf?v=1";
 const VIEWER_PARAMS = "#toolbar=0&navpanes=0&statusbar=0&view=FitH";
 const PAGE_RATIO = "0.7727";
 const BASE_PAGE_WIDTH = "max(41.75vw, min(92vw, 640px))";
@@ -112,26 +110,7 @@ export default function ResumeCard() {
   const [zoom, setZoom] = React.useState(DEFAULT_ZOOM);
   const [isFullscreen, setIsFullscreen] = React.useState(false);
   const viewerRef = React.useRef<HTMLDivElement | null>(null);
-  const { dyslexicFont } = useThemeMode();
-  const [hasDyslexicResume, setHasDyslexicResume] = React.useState(false);
-
-  React.useEffect(() => {
-    let active = true;
-    fetch(DYSLEXIC_RESUME_URL, { method: "HEAD" })
-      .then((response) => {
-        if (active) {
-          setHasDyslexicResume(response.ok);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const resumeUrl =
-    dyslexicFont && hasDyslexicResume ? DYSLEXIC_RESUME_URL : RESUME_URL;
-  const viewerUrl = resumeUrl + VIEWER_PARAMS;
+  const viewerUrl = RESUME_URL + VIEWER_PARAMS;
 
   React.useEffect(() => {
     const onChange = () => {
@@ -249,7 +228,7 @@ export default function ResumeCard() {
               <IconButton
                 size="small"
                 component="a"
-                href={resumeUrl}
+                href={RESUME_URL}
                 download
                 aria-label="Download resume"
                 data-testid="resume-download"
@@ -463,7 +442,7 @@ export default function ResumeCard() {
             <IconButton
               size="small"
               component="a"
-              href={resumeUrl}
+              href={RESUME_URL}
               download
               aria-label="Download resume"
               title="Download"
