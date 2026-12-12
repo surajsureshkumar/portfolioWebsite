@@ -4,6 +4,18 @@ import { useTheme } from "@mui/material/styles";
 import { waveColorPoolFor } from "@/theme";
 import { useThemeMode } from "@/app/providers";
 const HEXAGON_RADIUS = 36;
+const MIN_HEXAGON_RADIUS = 16;
+const MOBILE_BREAKPOINT = 900;
+const MOBILE_RADIUS_DIVISOR = 18;
+function hexagonRadiusFor(viewportWidth: number): number {
+  if (viewportWidth >= MOBILE_BREAKPOINT) {
+    return HEXAGON_RADIUS;
+  }
+  return Math.max(
+    MIN_HEXAGON_RADIUS,
+    Math.min(HEXAGON_RADIUS, viewportWidth / MOBILE_RADIUS_DIVISOR)
+  );
+}
 const WAVE_SPEED = 320;
 const WAVE_WIDTH = 90;
 const WAVE_GAP = 150;
@@ -75,6 +87,7 @@ export default function HexagonBackground() {
     let width = 0;
     let height = 0;
     let travelDistance = 0;
+    let radius = HEXAGON_RADIUS;
     let animationFrame = 0;
     const startTime = performance.now();
     const buildGrid = () => {
@@ -85,10 +98,11 @@ export default function HexagonBackground() {
       canvas.height = Math.floor(height * pixelRatio);
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       hexagons = [];
-      const hexWidth = Math.sqrt(3) * HEXAGON_RADIUS;
-      const rowHeight = 1.5 * HEXAGON_RADIUS;
+      radius = hexagonRadiusFor(width);
+      const hexWidth = Math.sqrt(3) * radius;
+      const rowHeight = 1.5 * radius;
       let row = 0;
-      for (let y = -HEXAGON_RADIUS; y < height + HEXAGON_RADIUS; y += rowHeight) {
+      for (let y = -radius; y < height + radius; y += rowHeight) {
         const rowOffset = row % 2 === 0 ? 0 : hexWidth / 2;
         for (let x = -hexWidth; x < width + hexWidth; x += hexWidth) {
           const cx = x + rowOffset;
@@ -112,7 +126,7 @@ export default function HexagonBackground() {
         const r = Math.round(resting.r + (current.r - resting.r) * intensity);
         const g = Math.round(resting.g + (current.g - resting.g) * intensity);
         const b = Math.round(resting.b + (current.b - resting.b) * intensity);
-        traceHexagon(ctx, hexagon.x, hexagon.y, HEXAGON_RADIUS - 2);
+        traceHexagon(ctx, hexagon.x, hexagon.y, radius - 2);
         if (intensity > 0.01) {
           ctx.fillStyle =
             "rgba(" +
