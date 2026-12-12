@@ -10,7 +10,7 @@ const SECTION_HEADINGS = [
 ];
 
 const MODE_BACKGROUNDS = {
-  Light: "rgb(241, 245, 249)",
+  Light: "rgb(245, 239, 227)",
   Dark: "rgb(15, 23, 42)",
   Colourblind: "rgb(17, 22, 28)",
 };
