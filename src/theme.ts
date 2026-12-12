@@ -47,7 +47,7 @@ const palettes = {
 };
 
 const DEFAULT_FONT_STACK =
-  '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  'var(--font-main), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 
 const DYSLEXIC_FONT_STACK =
   'OpenDyslexic, Verdana, Tahoma, "Trebuchet MS", Arial, sans-serif';

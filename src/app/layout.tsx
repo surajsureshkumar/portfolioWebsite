@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import Providers from "./providers";
 import "./globals.css";
+const mainFont = Atkinson_Hyperlegible_Next({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-main",
+});
 export const metadata: Metadata = {
   title: "Suraj Sureshkumar | Portfolio",
   description: "Personal portfolio of Suraj Sureshkumar",
@@ -12,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={mainFont.variable}>
       <body>
         <noscript>
           <style>
