@@ -9,9 +9,10 @@ export const experience: WorkExperienceEntry[] = [
     logoUrl: "/logos/ksense.svg",
     companyUrl: "https://ksensetech.com",
     duties: [
-      "Implemented a multi tenant feature, isolating API calls to particular user workspace for all endpoints with server and UI enforced permission checks, feature served 5000+ users, covered by Playwright E2E tests.",
-      "Setup pipeline infrastructure and integrated attribution API to process and store Zoom Contact Center webhook data for its entire lifecycle, 500+ calls on a daily process stored into Google Big Query, secured with Zoom CRC validation and HMAC-SHA256 signature verification.",
-      "Designed dbt snapshot data pipepline on a VPS to capture changes to historical ERP/CRM data with n8n workflow to send data quality alerts.",
+      "Contributor and maintainer of production Next.js and custom JS injected Knack applications.",
+      "Implemented a Typescript multi-tenant feature, isolating API data to each workspace for all endpoints with server-enforced plus UI permission checks and feature served 5,500+ users.",
+      "Set up data pipeline infrastructure and integrated lead attribution API to process Zoom Contact Center webhook call lifecycle, storing 500+ calls daily in Google BigQuery.",
+      "Reduced full page load time of project planning page from 530ms to 205ms via server-side rendering.",
     ],
   },
   {
@@ -23,9 +24,9 @@ export const experience: WorkExperienceEntry[] = [
     logoUrl: "/logos/saayam.webp",
     companyUrl: "https://saayamforall.org",
     duties: [
-      "Developed Spring Boot APIs, React.js UI components for a non-profit platform going 0-to-1 empowering people to request help on food, housing and medical resources.",
-      "Implemented unit and smoke test suites running in CI on pull requests, using Jest and Playwright to validate application flow and catch regressions.",
-      "Improved user navigation by developing a breadcrumb trail using React.js.",
+      "Developed Spring Boot APIs and React.js UI components for a non-profit platform allowing people to request help on food, housing and medical resources.",
+      "Built a threaded comments feature for user help requests using Spring Boot and React.js, with likes, dislikes and replies.",
+      "Tested REST API endpoints using JUnit and Mockito before pull requests, reported missing edge cases and resolved them.",
     ],
   },
   {
@@ -37,9 +38,8 @@ export const experience: WorkExperienceEntry[] = [
     logoUrl: "/logos/humanoid.jpg",
     companyUrl: "https://www.linkedin.com/company/humanoid-systems/",
     duties: [
-      "Developed ride booking  REST API endpoints, stripe payment integration for a ride sharing mobile application serving 2000+ users in Nigeria using Firebase Cloud Functions and Node.js.",
-      "Created LLD and HLD for multiple applications covering architecture, data flow, interfaces, methods, diagrams.",
-      "Participated in agile ceremonies such as sprint planning, standups, reviews to foster team alignment.",
+      "Developed ride-booking REST API endpoints and Stripe payment integration using Firebase Cloud Functions and Node.js for a ride-sharing mobile application for 2,000+ cab commuters in Nigeria.",
+      "Contributed to system design meetings with senior developers and the CTO, and wrote HLD and LLD for a ride sharing and B2B mandate management applications.",
     ],
   },
   {
@@ -51,9 +51,9 @@ export const experience: WorkExperienceEntry[] = [
     logoUrl: "/logos/neoastra.png",
     companyUrl: "https://neoastra.com",
     duties: [
-      "Designed REST API endpoints using Java, Spring Boot, MongoDB for e-commerce microservices infrastructure.",
-      "Built a event-driven order processing system using Lambda, SQS, mobile notifications from SNS for users subcribed to IAM topic.",
-      "Implemented pdf generation REST API endpoint using Spring Boot and Thymeleaf for client billing process.",
+      "Built an event-driven order processing system using Lambda, SQS and mobile notifications from SNS for users subscribed to an SNS topic.",
+      "Implemented PDF generation REST API endpoint using Spring Boot and Thymeleaf HTML templates for billing clients on services.",
+      "Designed REST API endpoints using Spring Boot and MongoDB for e-commerce microservices application.",
     ],
   },
 ];
