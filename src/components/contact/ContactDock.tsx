@@ -190,7 +190,9 @@ export function ContactDetails() {
     <>
       {entry.mobile !== "" && (
         <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-          <Typography variant="body2">{entry.mobile}</Typography>
+          <Typography variant="body2">
+            {"+" + COUNTRY_CODE + " " + entry.mobile}
+          </Typography>
           {copyButton("phone", entry.mobile, "Copy phone number")}
           <Tooltip
             title="Message me on WhatsApp (opens in a new tab)"
