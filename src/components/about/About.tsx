@@ -6,7 +6,7 @@ import { useThemeMode } from "@/app/providers";
 import { blendWithWave } from "@/utils/waveHighlight";
 import Reveal from "@/utils/reveal";
 
-const LOREM =
+const BIO =
   "FullStack Developer. " +
   "Proficient in TypeScript, Python, Next.js, AWS but not limited to just these. " +
   "Master's in Computer Science with clusters in distributed systems and data science, also contributed to research work along with a PhD student to benchmark deep packet inspection (DPI) based filtering at high throughput. While pursuing my masters I played for the college Esports Dota 2 team in the NACE Starleague (North America's largest collegiate esports league). " +
@@ -143,7 +143,7 @@ export default function About() {
                 color: blendWithWave(theme.palette.text.secondary),
               })}
             >
-              {LOREM}
+              {BIO}
             </Typography>
           </Reveal>
         </Box>
