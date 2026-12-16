@@ -9,6 +9,13 @@ import {
   Typography,
 } from "@mui/material";
 import { alpha, Theme } from "@mui/material/styles";
+import {
+  CloseIcon,
+  DownloadIcon,
+  FullscreenIcon,
+  MinusIcon,
+  PlusIcon,
+} from "@/icons/uiIcons";
 
 const RESUME_URL = "/Suraj%20Sureshkumar%20Resume.pdf?v=2";
 const VIEWER_PARAMS = "#toolbar=0&navpanes=0&statusbar=0&view=FitH";
@@ -23,72 +30,6 @@ const TOP_BAR_HEIGHT = 56;
 const TOOLBAR_TOP = 64;
 const TOOLBAR_HEIGHT = 44;
 const RESUME_NAME = "Suraj Sureshkumar Resume.pdf";
-
-function Icon({ children }: { children: React.ReactNode }) {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {children}
-    </svg>
-  );
-}
-
-function DownloadIcon() {
-  return (
-    <Icon>
-      <path d="M12 3v12" />
-      <path d="m7 10 5 5 5-5" />
-      <path d="M5 21h14" />
-    </Icon>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <Icon>
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </Icon>
-  );
-}
-
-function MinusIcon() {
-  return (
-    <Icon>
-      <path d="M5 12h14" />
-    </Icon>
-  );
-}
-
-function PlusIcon() {
-  return (
-    <Icon>
-      <path d="M12 5v14" />
-      <path d="M5 12h14" />
-    </Icon>
-  );
-}
-
-function FullscreenIcon({ active }: { active: boolean }) {
-  return (
-    <Icon>
-      {active ? (
-        <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
-      ) : (
-        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
-      )}
-    </Icon>
-  );
-}
 
 const glass = (theme: Theme) => ({
   bgcolor: alpha(theme.palette.background.paper, 0.55),

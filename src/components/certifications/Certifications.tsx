@@ -4,7 +4,7 @@ import { Box, Link, Stack, Tooltip, Typography } from "@mui/material";
 import { certifications } from "@/data/certifications";
 import { isSafeHttpsUrl } from "@/utils/links";
 import Modal from "@/utils/modal";
-import RedirectIcon from "@/utils/redirectIcon";
+import RedirectIcon from "@/icons/redirectIcon";
 import TabButton from "@/utils/tabButton";
 export default function Certifications() {
   const [open, setOpen] = React.useState(false);

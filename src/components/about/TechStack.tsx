@@ -1,7 +1,8 @@
 "use client";
 import { Box, Tooltip } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import { TECH_STACK } from "@/utils/techIcons";
+import { Mark } from "@/icons/brandIcons";
+import { TECH_STACK } from "@/icons/techIcons";
 
 const TILE = "clamp(34px, 4.6vw, 62px)";
 
@@ -53,15 +54,7 @@ export default function TechStack() {
               },
             })}
           >
-            <svg
-              width="55%"
-              height="55%"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d={tech.path} />
-            </svg>
+            <Mark path={tech.path} size="55%" />
           </Box>
         </Tooltip>
       ))}

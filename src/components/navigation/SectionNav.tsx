@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import { alpha, useTheme } from "@mui/material/styles";
 import { SPLASH_TOTAL_MILLISECONDS } from "@/components/loading/LoadingScreen";
+import { MenuIcon } from "@/icons/uiIcons";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
 const SECTIONS = [
@@ -24,25 +25,6 @@ const SECTIONS = [
 const TOP_OFFSET = 0.22;
 const SPY_LINE = 0.3;
 const HINT_VISIBLE_MILLISECONDS = 3_500;
-
-function MenuIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <line x1="4" y1="7" x2="20" y2="7" />
-      <line x1="4" y1="12" x2="20" y2="12" />
-      <line x1="4" y1="17" x2="20" y2="17" />
-    </svg>
-  );
-}
 
 export default function SectionNav() {
   const theme = useTheme();

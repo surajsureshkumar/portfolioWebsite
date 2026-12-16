@@ -1,4 +1,10 @@
-function Mark({ path, size }: { path: string; size: number }) {
+export function Mark({
+  path,
+  size,
+}: {
+  path: string;
+  size: number | string;
+}) {
   return (
     <svg
       width={size}

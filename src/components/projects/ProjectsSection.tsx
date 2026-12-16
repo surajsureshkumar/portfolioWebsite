@@ -6,8 +6,8 @@ import Reveal from "@/utils/reveal";
 import { blendWithWave } from "@/utils/waveHighlight";
 import { isSafeHttpsUrl } from "@/utils/links";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
-import { GitHubIcon } from "@/utils/brandIcons";
-import RedirectIcon from "@/utils/redirectIcon";
+import { GitHubIcon } from "@/icons/brandIcons";
+import RedirectIcon from "@/icons/redirectIcon";
 
 export default function ProjectsSection() {
   return (

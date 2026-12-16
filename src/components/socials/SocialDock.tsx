@@ -7,7 +7,7 @@ import {
   LinkedInIcon,
   SteamIcon,
   XIcon,
-} from "@/utils/brandIcons";
+} from "@/icons/brandIcons";
 
 const socials = [
   { label: "GitHub", url: personalInformation.githubUrl, icon: <GitHubIcon /> },
