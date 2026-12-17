@@ -1,12 +1,7 @@
 "use client";
 import { Box, Link, Tooltip } from "@mui/material";
 import { personalInformation } from "@/data/personal";
-import {
-  GitHubIcon,
-  LinkedInIcon,
-  SteamIcon,
-  XIcon,
-} from "@/icons/brandIcons";
+import { GitHubIcon, LinkedInIcon, SteamIcon, XIcon } from "@/icons/brandIcons";
 import { panelGlass } from "@/utils/glassStyle";
 
 const socials = [

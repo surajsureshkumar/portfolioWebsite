@@ -1,21 +1,8 @@
 "use client";
 import React from "react";
-import {
-  Box,
-  IconButton,
-  Link,
-  Stack,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+import { Box, IconButton, Link, Stack, Tooltip, Typography } from "@mui/material";
 import { contact } from "@/data/contact";
-import {
-  GmailIcon,
-  OutlookIcon,
-  ProtonIcon,
-  WhatsAppIcon,
-  YahooIcon,
-} from "@/icons/brandIcons";
+import { GmailIcon, OutlookIcon, ProtonIcon, WhatsAppIcon, YahooIcon } from "@/icons/brandIcons";
 import RedirectIcon from "@/icons/redirectIcon";
 import { CheckIcon, CopyIcon, ExclamationIcon } from "@/icons/uiIcons";
 import { panelGlass } from "@/utils/glassStyle";

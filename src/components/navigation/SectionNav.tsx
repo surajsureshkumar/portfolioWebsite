@@ -1,13 +1,6 @@
 "use client";
 import React from "react";
-import {
-  Box,
-  ButtonBase,
-  Link,
-  Popover,
-  Tooltip,
-  useMediaQuery,
-} from "@mui/material";
+import { Box, ButtonBase, Link, Popover, Tooltip, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { SPLASH_TOTAL_MILLISECONDS } from "@/components/loading/LoadingScreen";
 import { MenuIcon } from "@/icons/uiIcons";
