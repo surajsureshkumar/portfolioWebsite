@@ -1,11 +1,11 @@
 "use client";
 import React from "react";
 import { Box, ButtonBase, Tooltip } from "@mui/material";
-import { alpha } from "@mui/material/styles";
 import { useThemeMode } from "@/app/providers";
 import { SPLASH_TOTAL_MILLISECONDS } from "@/components/loading/LoadingScreen";
 import { EyeIcon, MoonIcon, SunIcon } from "@/icons/uiIcons";
 import { THEME_MODES, ThemeMode } from "@/theme";
+import { pillGlass } from "@/utils/glassStyle";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
 const SEGMENT = 34;
@@ -62,14 +62,10 @@ export default function ThemeModeSlider() {
         role="radiogroup"
         aria-label="Colour mode"
         sx={(theme) => ({
+          ...pillGlass(theme),
           display: "inline-flex",
           p: "3px",
           borderRadius: 999,
-          border: "2px solid",
-          borderColor: theme.palette.text.primary,
-          bgcolor: alpha(theme.palette.background.paper, 0.55),
-          backdropFilter: "blur(12px) saturate(160%)",
-          WebkitBackdropFilter: "blur(12px) saturate(160%)",
         })}
       >
         <Box sx={{ position: "relative", display: "flex" }}>

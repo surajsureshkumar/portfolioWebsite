@@ -8,7 +8,6 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import { alpha } from "@mui/material/styles";
 import { contact } from "@/data/contact";
 import {
   GmailIcon,
@@ -19,6 +18,7 @@ import {
 } from "@/icons/brandIcons";
 import RedirectIcon from "@/icons/redirectIcon";
 import { CheckIcon, CopyIcon, ExclamationIcon } from "@/icons/uiIcons";
+import { panelGlass } from "@/utils/glassStyle";
 import SmallModal from "@/utils/smallModal";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
@@ -66,6 +66,7 @@ export default function ContactDock() {
       id="contact"
       aria-label="Contact details"
       sx={(theme) => ({
+        ...panelGlass(theme),
         position: { xs: "static", lg: "fixed" },
         bottom: 16,
         right: 16,
@@ -76,12 +77,6 @@ export default function ContactDock() {
         px: { xs: 2, lg: 3 },
         py: 2.5,
         borderRadius: 4,
-        border: "1px solid",
-        borderColor: alpha(theme.palette.text.primary, 0.18),
-        bgcolor: alpha(theme.palette.background.paper, 0.55),
-        backdropFilter: "blur(12px) saturate(160%)",
-        WebkitBackdropFilter: "blur(12px) saturate(160%)",
-        boxShadow: "0 8px 24px " + alpha(theme.palette.common.black, 0.35),
         maxWidth: "calc(100vw - 32px)",
       })}
     >

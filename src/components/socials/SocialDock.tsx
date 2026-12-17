@@ -1,6 +1,5 @@
 "use client";
 import { Box, Link, Tooltip } from "@mui/material";
-import { alpha } from "@mui/material/styles";
 import { personalInformation } from "@/data/personal";
 import {
   GitHubIcon,
@@ -8,6 +7,7 @@ import {
   SteamIcon,
   XIcon,
 } from "@/icons/brandIcons";
+import { panelGlass } from "@/utils/glassStyle";
 
 const socials = [
   { label: "GitHub", url: personalInformation.githubUrl, icon: <GitHubIcon /> },
@@ -26,6 +26,7 @@ export default function SocialDock() {
       component="footer"
       aria-label="Social links"
       sx={(theme) => ({
+        ...panelGlass(theme),
         position: { xs: "static", lg: "fixed" },
         bottom: 16,
         left: "50%",
@@ -37,12 +38,6 @@ export default function SocialDock() {
         px: 2.5,
         py: 1,
         borderRadius: 999,
-        border: "1px solid",
-        borderColor: alpha(theme.palette.text.primary, 0.18),
-        bgcolor: alpha(theme.palette.background.paper, 0.55),
-        backdropFilter: "blur(12px) saturate(160%)",
-        WebkitBackdropFilter: "blur(12px) saturate(160%)",
-        boxShadow: "0 8px 24px " + alpha(theme.palette.common.black, 0.35),
         maxWidth: "calc(100vw - 32px)",
         flexWrap: "wrap",
         justifyContent: "center",

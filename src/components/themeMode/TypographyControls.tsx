@@ -1,10 +1,10 @@
 "use client";
 import React from "react";
 import { Box, ButtonBase, Tooltip } from "@mui/material";
-import { alpha } from "@mui/material/styles";
 import { useThemeMode } from "@/app/providers";
 import { SPLASH_TOTAL_MILLISECONDS } from "@/components/loading/LoadingScreen";
 import { TEXT_SCALES } from "@/theme";
+import { pillGlass } from "@/utils/glassStyle";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
 const SEGMENT = 34;
@@ -139,15 +139,11 @@ export default function TypographyControls() {
       <Box
         ref={barRef}
         sx={(theme) => ({
+          ...pillGlass(theme),
           display: "inline-flex",
           alignItems: "center",
           p: "3px",
           borderRadius: 999,
-          border: "2px solid",
-          borderColor: theme.palette.text.primary,
-          bgcolor: alpha(theme.palette.background.paper, 0.55),
-          backdropFilter: "blur(12px) saturate(160%)",
-          WebkitBackdropFilter: "blur(12px) saturate(160%)",
         })}
       >
         <Tooltip title="Smaller text" arrow>

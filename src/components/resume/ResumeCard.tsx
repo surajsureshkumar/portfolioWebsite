@@ -1,21 +1,9 @@
 "use client";
 import React from "react";
-import {
-  Box,
-  ButtonBase,
-  IconButton,
-  Modal,
-  Tooltip,
-  Typography,
-} from "@mui/material";
-import { alpha, Theme } from "@mui/material/styles";
-import {
-  CloseIcon,
-  DownloadIcon,
-  FullscreenIcon,
-  MinusIcon,
-  PlusIcon,
-} from "@/icons/uiIcons";
+import { Box, ButtonBase, IconButton, Modal, Tooltip, Typography } from "@mui/material";
+import { alpha } from "@mui/material/styles";
+import { CloseIcon, DownloadIcon, FullscreenIcon, MinusIcon, PlusIcon } from "@/icons/uiIcons";
+import { panelGlass } from "@/utils/glassStyle";
 
 const RESUME_URL = "/Suraj%20Sureshkumar%20Resume.pdf?v=2";
 const VIEWER_PARAMS = "#toolbar=0&navpanes=0&statusbar=0&view=FitH";
@@ -30,15 +18,6 @@ const TOP_BAR_HEIGHT = 56;
 const TOOLBAR_TOP = 64;
 const TOOLBAR_HEIGHT = 44;
 const RESUME_NAME = "Suraj Sureshkumar Resume.pdf";
-
-const glass = (theme: Theme) => ({
-  bgcolor: alpha(theme.palette.background.paper, 0.55),
-  backdropFilter: "blur(12px) saturate(160%)",
-  WebkitBackdropFilter: "blur(12px) saturate(160%)",
-  border: "1px solid",
-  borderColor: alpha(theme.palette.text.primary, 0.18),
-  boxShadow: "0 8px 24px " + alpha(theme.palette.common.black, 0.35),
-});
 
 const toolButtonSx = {
   color: "text.secondary",
@@ -252,7 +231,7 @@ export default function ResumeCard() {
           </Box>
           <Box
             sx={(theme) => ({
-              ...glass(theme),
+              ...panelGlass(theme),
               position: "absolute",
               top: 0,
               left: 0,
@@ -306,7 +285,7 @@ export default function ResumeCard() {
             role="toolbar"
             aria-label="Resume controls"
             sx={(theme) => ({
-              ...glass(theme),
+              ...panelGlass(theme),
               position: "absolute",
               top: TOOLBAR_TOP,
               left: "50%",

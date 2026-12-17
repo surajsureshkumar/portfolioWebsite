@@ -8,9 +8,10 @@ import {
   Tooltip,
   useMediaQuery,
 } from "@mui/material";
-import { alpha, useTheme } from "@mui/material/styles";
+import { useTheme } from "@mui/material/styles";
 import { SPLASH_TOTAL_MILLISECONDS } from "@/components/loading/LoadingScreen";
 import { MenuIcon } from "@/icons/uiIcons";
+import { panelGlass } from "@/utils/glassStyle";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
 const SECTIONS = [
@@ -187,15 +188,6 @@ export default function SectionNav() {
       </Link>
     ));
 
-  const glass = {
-    border: "1px solid",
-    borderColor: alpha(theme.palette.text.primary, 0.18),
-    bgcolor: alpha(theme.palette.background.paper, 0.55),
-    backdropFilter: "blur(12px) saturate(160%)",
-    WebkitBackdropFilter: "blur(12px) saturate(160%)",
-    boxShadow: "0 8px 24px " + alpha(theme.palette.common.black, 0.35),
-  };
-
   return (
     <>
       <Box
@@ -232,7 +224,7 @@ export default function SectionNav() {
           aria-haspopup="true"
           aria-expanded={menuAnchor !== null}
           sx={{
-            ...glass,
+            ...panelGlass(theme),
             position: "fixed",
             left: 16,
             bottom: "calc(16px + env(safe-area-inset-bottom, 0px))",
@@ -256,7 +248,12 @@ export default function SectionNav() {
         disableScrollLock
         slotProps={{
           paper: {
-            sx: { ...glass, mt: -1, borderRadius: 4, backgroundImage: "none" },
+            sx: {
+              ...panelGlass(theme),
+              mt: -1,
+              borderRadius: 4,
+              backgroundImage: "none",
+            },
           },
         }}
       >

@@ -1,8 +1,8 @@
 "use client";
 import React from "react";
 import { ButtonBase, Stack, Tooltip } from "@mui/material";
-import { alpha } from "@mui/material/styles";
 import { ContactDetails } from "@/components/contact/ContactDock";
+import { pillGlass } from "@/utils/glassStyle";
 import SmallModal from "@/utils/smallModal";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
@@ -66,6 +66,7 @@ export default function GetInTouchButton() {
           onClick={handleClick}
           data-testid="get-in-touch"
           sx={(theme) => ({
+            ...pillGlass(theme),
             position: "fixed",
             top: 16,
             left: 16,
@@ -74,11 +75,6 @@ export default function GetInTouchButton() {
             height: 44,
             px: 2,
             borderRadius: 999,
-            border: "2px solid",
-            borderColor: theme.palette.text.primary,
-            bgcolor: alpha(theme.palette.background.paper, 0.55),
-            backdropFilter: "blur(12px) saturate(160%)",
-            WebkitBackdropFilter: "blur(12px) saturate(160%)",
             color: "text.primary",
             fontSize: "0.9375rem",
             fontWeight: 600,
