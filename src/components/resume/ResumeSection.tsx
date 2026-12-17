@@ -13,7 +13,7 @@ export default function ResumeSection() {
       }}
     >
       <Box sx={{ maxWidth: 640, width: "100%", textAlign: "left" }}>
-        <Typography variant="h6" component="p" sx={{ fontWeight: 700, mb: 2 }}>
+        <Typography variant="h6" component="h2" sx={{ fontWeight: 700, mb: 2 }}>
           Resume:
         </Typography>
       </Box>

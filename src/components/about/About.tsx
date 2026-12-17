@@ -124,7 +124,7 @@ export default function About() {
           <Reveal>
             <Typography
               variant="h6"
-              component="p"
+              component="h2"
               sx={{ fontWeight: 700, mt: 4, textAlign: "left" }}
             >
               About me:

@@ -13,7 +13,7 @@ export default function ProjectsSection() {
   return (
     <Box sx={{ maxWidth: 640, width: "100%", textAlign: "left" }}>
       <Reveal>
-        <Typography variant="h6" component="p" sx={{ fontWeight: 700, mb: 2 }}>
+        <Typography variant="h6" component="h2" sx={{ fontWeight: 700, mb: 2 }}>
           Projects:
         </Typography>
       </Reveal>
