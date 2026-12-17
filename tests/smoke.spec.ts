@@ -26,6 +26,7 @@ const modeButton = (page: Page, label: string) =>
   page.getByRole("radio", { name: label, exact: true });
 
 test.beforeEach(async ({ page }) => {
+  await page.route(/^https:\/\//, (route) => route.abort());
   await page.goto("/");
   await waitForSplash(page);
 });
