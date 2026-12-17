@@ -8,6 +8,8 @@ const mainFont = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-main",
+  adjustFontFallback: false,
+  fallback: ["system-ui", "arial"],
 });
 export const metadata: Metadata = {
   title: "Suraj Sureshkumar | Portfolio",
