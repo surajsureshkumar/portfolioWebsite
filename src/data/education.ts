@@ -4,7 +4,6 @@ export const education: EducationEntry[] = [
     collegeName: "Rochester Institute of Technology",
     degreeTitle: "Masters in Computer Science",
     major: "Computer Science",
-    minor: "Distributed Systems and Data Science",
     startDate: "Aug 2022",
     endDate: "Dec 2024",
     location: "Rochester, New York",
@@ -20,7 +19,6 @@ export const education: EducationEntry[] = [
       "Database System Implementation",
       "Computational Problem Solving",
     ],
-    degreeImageUrl: "",
   },
   {
     collegeName: "Global Academy of Technology",
@@ -37,6 +35,5 @@ export const education: EducationEntry[] = [
       "Computer Organization",
       "Compiler Design",
     ],
-    degreeImageUrl: "",
   }
 ];

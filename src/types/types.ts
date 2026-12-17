@@ -22,20 +22,12 @@ export interface EducationEntry {
   collegeName: string;
   degreeTitle: string;
   major: string;
-  minor?: string;
   startDate: string;
   endDate: string;
   location: string;
   clubs?: string;
   score?: string;
   courses: string[];
-  degreeImageUrl: string;
-}
-export interface Certification {
-  name: string;
-  credentialId: string;
-  issueDate: string;
-  credentialUrl: string;
 }
 export interface Project {
   title: string;
