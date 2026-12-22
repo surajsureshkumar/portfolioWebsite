@@ -3,7 +3,7 @@ export const experience: WorkExperienceEntry[] = [
   {
     companyName: "Ksense Technology Group LLC",
     companyLocation: "Salt Lake City, Utah",
-    designation: "Mid Level FullStack Engineer",
+    designation: "Mid Level FullStack TypeScript Developer",
     startDate: "January 2026",
     endDate: "July 2026",
     logoUrl: "/logos/ksense.svg",
