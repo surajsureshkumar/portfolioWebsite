@@ -15,7 +15,7 @@ export interface Personal {
 }
 export interface ContactEntry {
   email: string;
-  mobile: string;
+  whatsapp: string;
   linkedin: string;
 }
 export interface EducationEntry {

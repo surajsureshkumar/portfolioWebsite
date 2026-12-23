@@ -9,11 +9,6 @@ import { panelGlass } from "@/utils/glassStyle";
 import SmallModal from "@/utils/smallModal";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
-const COUNTRY_CODE = "91";
-
-const whatsappLink = (mobile: string) =>
-  "https://wa.me/" + COUNTRY_CODE + mobile.replace(/\D/g, "");
-
 const mailProviders = (email: string) => [
   {
     name: "Gmail",
@@ -114,7 +109,7 @@ export function ContactDetails() {
 
   return (
     <>
-      {entry.mobile !== "" && (
+      {entry.whatsapp !== "" && (
         <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <Tooltip
             title="Message me on WhatsApp (opens in a new tab)"
@@ -122,7 +117,7 @@ export function ContactDetails() {
             placement="top"
           >
             <Link
-              href={whatsappLink(entry.mobile)}
+              href={entry.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Message me on WhatsApp"
