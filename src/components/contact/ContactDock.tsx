@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Box, IconButton, Link, Stack, Tooltip, Typography } from "@mui/material";
+import { Box, IconButton, Link, Stack, Tooltip } from "@mui/material";
 import { contact } from "@/data/contact";
 import { GmailIcon, OutlookIcon, ProtonIcon, WhatsAppIcon, YahooIcon } from "@/icons/brandIcons";
 import RedirectIcon from "@/icons/redirectIcon";
@@ -116,10 +116,6 @@ export function ContactDetails() {
     <>
       {entry.mobile !== "" && (
         <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-          <Typography variant="body2">
-            {"+" + COUNTRY_CODE + " " + entry.mobile}
-          </Typography>
-          {copyButton("phone", entry.mobile, "Copy phone number")}
           <Tooltip
             title="Message me on WhatsApp (opens in a new tab)"
             arrow

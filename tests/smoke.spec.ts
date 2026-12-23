@@ -48,7 +48,7 @@ test("the social dock links out to every account", async ({ page }) => {
   }
 });
 
-test("the contact dock copies the phone number and email", async ({
+test("the contact dock copies the email", async ({
   page,
   context,
 }) => {
@@ -59,10 +59,6 @@ test("the contact dock copies the phone number and email", async ({
   await page.getByTestId("copy-email").click();
   const copiedEmail = await page.evaluate(() => navigator.clipboard.readText());
   expect(copiedEmail).toContain("@");
-
-  await page.getByTestId("copy-phone").click();
-  const copiedPhone = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copiedPhone).not.toEqual("");
 });
 
 test("the email link offers a mail provider for each service", async ({

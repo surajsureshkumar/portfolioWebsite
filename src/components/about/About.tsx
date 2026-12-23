@@ -114,13 +114,7 @@ export default function About() {
                   <LocationPin />
                   {person.physicalLocation}
                 </Box>
-                {[
-                  contactEntry?.mobile && "+91 " + contactEntry.mobile,
-                  contactEntry?.email,
-                ]
-                  .filter((part) => part)
-                  .map((part) => " · " + part)
-                  .join("")}
+                {contactEntry?.email && " · " + contactEntry.email}
               </Typography>
             </Reveal>
           )}
