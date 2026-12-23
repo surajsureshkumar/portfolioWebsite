@@ -23,11 +23,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={mainFont.variable}>
       <body>
-        <noscript>
-          <style>
-            {"[data-reveal]{opacity:1 !important;transform:none !important}"}
-          </style>
-        </noscript>
         <AppRouterCacheProvider>
           <Providers>{children}</Providers>
         </AppRouterCacheProvider>

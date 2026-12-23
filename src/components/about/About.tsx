@@ -4,7 +4,6 @@ import { personalInformation } from "@/data/personal";
 import { contact } from "@/data/contact";
 import { useThemeMode } from "@/app/providers";
 import { blendWithWave } from "@/utils/waveHighlight";
-import Reveal from "@/utils/reveal";
 
 const ROLE = "FullStack Developer.";
 
@@ -64,24 +63,22 @@ export default function About() {
         }}
       >
         {fullName !== "" && (
-          <Reveal>
-            <Typography
-              component="h1"
-              sx={{
-                fontWeight: 800,
-                lineHeight: 1.35,
-                letterSpacing: "-0.03em",
-                fontSize: dyslexicFont
-                  ? "min(6vw, 8rem, 7cqw)"
-                  : "min(9.5vw, 8rem, 11.4cqw)",
-                whiteSpace: "nowrap",
-                color: "text.primary",
-                mt: 8,
-              }}
-            >
-              {fullName}
-            </Typography>
-          </Reveal>
+          <Typography
+            component="h1"
+            sx={{
+              fontWeight: 800,
+              lineHeight: 1.35,
+              letterSpacing: "-0.03em",
+              fontSize: dyslexicFont
+                ? "min(6vw, 8rem, 7cqw)"
+                : "min(9.5vw, 8rem, 11.4cqw)",
+              whiteSpace: "nowrap",
+              color: "text.primary",
+              mt: 8,
+            }}
+          >
+            {fullName}
+          </Typography>
         )}
         <Box
           sx={
@@ -91,86 +88,76 @@ export default function About() {
           }
         >
           {person.physicalLocation !== "" && (
-            <Reveal>
-              <Typography
-                variant="body2"
-                data-wave-highlight="true"
-                sx={(theme) => ({
-                  mt: 1,
-                  overflowWrap: "anywhere",
-                  color: blendWithWave(theme.palette.text.secondary),
-                })}
-              >
-                <Box
-                  component="span"
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 0.5,
-                    maxWidth: "100%",
-                    verticalAlign: "bottom",
-                  }}
-                >
-                  <LocationPin />
-                  {person.physicalLocation}
-                </Box>
-                {contactEntry?.email && " · " + contactEntry.email}
-              </Typography>
-            </Reveal>
-          )}
-          <Reveal>
             <Typography
-              variant="h6"
-              component="h2"
-              sx={{ fontWeight: 700, mt: 4, textAlign: "left" }}
-            >
-              About me:
-            </Typography>
-          </Reveal>
-          <Reveal>
-            <Typography
-              variant="body1"
-              sx={{
-                mt: 1,
-                textAlign: "left",
-                fontSize: "1.1rem",
-                fontWeight: 700,
-                color: "text.primary",
-              }}
-            >
-              {ROLE}
-            </Typography>
-          </Reveal>
-          <Reveal>
-            <Typography
-              variant="body1"
-              sx={{
-                mt: 1,
-                textAlign: "left",
-                fontSize: "1.1rem",
-                fontWeight: 600,
-                color: "secondary.main",
-              }}
-            >
-              {LOOKING_FOR}
-            </Typography>
-          </Reveal>
-          <Reveal>
-            <Typography
-              variant="body1"
+              variant="body2"
               data-wave-highlight="true"
               sx={(theme) => ({
-                mt: 2,
-                textAlign: "left",
-                fontSize: "1.1rem",
-                lineHeight: 1.9,
-                wordSpacing: "0.18em",
+                mt: 1,
+                overflowWrap: "anywhere",
                 color: blendWithWave(theme.palette.text.secondary),
               })}
             >
-              {BIO}
+              <Box
+                component="span"
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                  maxWidth: "100%",
+                  verticalAlign: "bottom",
+                }}
+              >
+                <LocationPin />
+                {person.physicalLocation}
+              </Box>
+              {contactEntry?.email && " · " + contactEntry.email}
             </Typography>
-          </Reveal>
+          )}
+          <Typography
+            variant="h6"
+            component="h2"
+            sx={{ fontWeight: 700, mt: 4, textAlign: "left" }}
+          >
+            About me:
+          </Typography>
+          <Typography
+            variant="body1"
+            sx={{
+              mt: 1,
+              textAlign: "left",
+              fontSize: "1.1rem",
+              fontWeight: 700,
+              color: "text.primary",
+            }}
+          >
+            {ROLE}
+          </Typography>
+          <Typography
+            variant="body1"
+            sx={{
+              mt: 1,
+              textAlign: "left",
+              fontSize: "1.1rem",
+              fontWeight: 600,
+              color: "secondary.main",
+            }}
+          >
+            {LOOKING_FOR}
+          </Typography>
+          <Typography
+            variant="body1"
+            data-wave-highlight="true"
+            sx={(theme) => ({
+              mt: 2,
+              textAlign: "left",
+              fontSize: "1.1rem",
+              lineHeight: 1.9,
+              wordSpacing: "0.18em",
+              color: blendWithWave(theme.palette.text.secondary),
+            })}
+          >
+            {BIO}
+          </Typography>
         </Box>
       </Box>
     </Box>
