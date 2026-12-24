@@ -108,53 +108,63 @@ export default function ResumeCard() {
           })}
         />
         <Box
-          component="button"
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label={"View " + RESUME_NAME}
-          data-testid="resume-card"
-          sx={(theme) => ({
+          sx={{
             position: "relative",
-            display: "block",
-            width: "100%",
-            textAlign: "left",
-            p: 2,
-            pb: 5,
-            border: "1px solid",
-            borderColor: alpha(theme.palette.common.white, 0.35),
-            borderRadius: "0 16px 16px 16px",
-            bgcolor: theme.palette.primary.main,
-            boxShadow: "0 10px 28px " + alpha(theme.palette.common.black, 0.4),
-            cursor: "pointer",
-            font: "inherit",
             transition: "transform 160ms",
             "&:hover": { transform: "translateY(-2px)" },
             "@media (prefers-reduced-motion: reduce)": {
               transition: "none",
               "&:hover": { transform: "none" },
             },
-          })}
+          }}
         >
           <Box
+            component="button"
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={"View " + RESUME_NAME}
+            data-testid="resume-card"
             sx={(theme) => ({
-              px: 2,
-              py: 1.5,
-              borderRadius: 2,
-              bgcolor: theme.palette.common.white,
-              boxShadow: "0 8px 20px " + alpha(theme.palette.common.black, 0.35),
-              transform: "rotate(-1.2deg)",
+              display: "block",
+              width: "100%",
+              textAlign: "left",
+              p: 2,
+              pb: 5,
+              border: "1px solid",
+              borderColor: alpha(theme.palette.common.white, 0.35),
+              borderRadius: "0 16px 16px 16px",
+              bgcolor: theme.palette.primary.main,
+              boxShadow:
+                "0 10px 28px " + alpha(theme.palette.common.black, 0.4),
+              cursor: "pointer",
+              font: "inherit",
             })}
           >
-            <Typography
-              variant="subtitle1"
-              sx={{ fontWeight: 700, color: "#0f172a" }}
+            <Box
+              component="span"
+              sx={(theme) => ({
+                display: "block",
+                px: 2,
+                py: 1.5,
+                borderRadius: 2,
+                bgcolor: theme.palette.common.white,
+                boxShadow:
+                  "0 8px 20px " + alpha(theme.palette.common.black, 0.35),
+                transform: "rotate(-1.2deg)",
+              })}
             >
-              {RESUME_NAME}
-            </Typography>
+              <Typography
+                component="span"
+                variant="subtitle1"
+                sx={{ display: "block", fontWeight: 700, color: "#0f172a" }}
+              >
+                {RESUME_NAME}
+              </Typography>
+            </Box>
           </Box>
           <Box
             component="span"
-            sx={{ position: "absolute", right: 12, bottom: 8 }}
+            sx={{ position: "absolute", right: 13, bottom: 9 }}
           >
             <Tooltip title="Download my resume" arrow placement="top">
               <IconButton
@@ -164,7 +174,6 @@ export default function ResumeCard() {
                 download
                 aria-label="Download resume"
                 data-testid="resume-download"
-                onClick={(event) => event.stopPropagation()}
                 sx={{
                   color: "common.white",
                   "&:hover": { bgcolor: "rgba(255, 255, 255, 0.18)" },
