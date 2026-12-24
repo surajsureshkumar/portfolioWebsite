@@ -59,15 +59,19 @@ const mainFont = Atkinson_Hyperlegible_Next({
   adjustFontFallback: false,
   fallback: ["system-ui", "arial"],
 });
+const siteTitle = `${fullName} | Portfolio`;
+const siteDescription =
+  "Suraj Sureshkumar is a full stack developer in Bengaluru, India, working with TypeScript, Next.js, Python and AWS. Master's in Computer Science from RIT.";
 export const metadata: Metadata = {
-  title: "Suraj Sureshkumar | Portfolio",
-  description: "Personal portfolio of Suraj Sureshkumar",
+  title: siteTitle,
+  description: siteDescription,
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
     url: siteUrl,
-    title: "Suraj Sureshkumar | Portfolio",
-    description: "Personal portfolio of Suraj Sureshkumar",
+    title: siteTitle,
+    description: siteDescription,
     images: [personalInformation.photoUrl],
   },
   twitter: { card: "summary_large_image" },
