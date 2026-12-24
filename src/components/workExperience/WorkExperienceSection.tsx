@@ -1,6 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
-import { Box, Link, Tooltip, Typography } from "@mui/material";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Box, Link, Tooltip, Typography, useMediaQuery } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
+import { useThemeMode } from "@/app/providers";
 import { experience } from "@/data/experience";
 import TimelineItem from "@/utils/timelineItem";
 import { blendWithWave } from "@/utils/waveHighlight";
@@ -52,6 +54,47 @@ function CompanyLogoLink({
   );
 }
 
+function CompanyName({ name }: { name: string }) {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const { textScale, dyslexicFont } = useThemeMode();
+  const ref = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) {
+      return;
+    }
+    if (!isMobile) {
+      element.style.fontSize = "";
+      return;
+    }
+    const fit = () => {
+      element.style.fontSize = "";
+      const overflow = element.scrollWidth / element.clientWidth;
+      if (overflow > 1) {
+        const natural = parseFloat(getComputedStyle(element).fontSize);
+        element.style.fontSize = Math.floor((natural / overflow) * 10) / 10 + "px";
+      }
+    };
+    fit();
+    document.fonts.ready.then(fit);
+    const observer = new ResizeObserver(fit);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [isMobile, textScale, dyslexicFont]);
+
+  return (
+    <Typography
+      ref={ref}
+      variant="subtitle1"
+      sx={{ fontWeight: 600, whiteSpace: { xs: "nowrap", md: "normal" } }}
+    >
+      {name}
+    </Typography>
+  );
+}
+
 export default function WorkExperienceSection() {
   return (
     <Box sx={{ maxWidth: 640, width: "100%", textAlign: "left" }}>
@@ -87,9 +130,7 @@ export default function WorkExperienceSection() {
             >
               <Box sx={{ minWidth: 0 }}>
                 {job.companyName !== "" && (
-                  <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                    {job.companyName}
-                  </Typography>
+                  <CompanyName name={job.companyName} />
                 )}
                 {job.designation !== "" && (
                   <Typography variant="body2" sx={{ color: "primary.main" }}>

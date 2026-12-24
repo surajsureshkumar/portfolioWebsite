@@ -8,7 +8,7 @@ import { blendWithWave } from "@/utils/waveHighlight";
 const ROLE = "FullStack Developer.";
 
 const LOOKING_FOR =
-  "Currently looking for opportunities as software/fullstack engineer/developer.";
+  "Currently looking for opportunities as FullStack Developer.";
 
 const BIO =
   "Proficient in TypeScript, Python, Next.js, AWS but not limited to just these. " +
@@ -140,6 +140,7 @@ export default function About() {
               fontSize: "1.1rem",
               fontWeight: 600,
               color: "secondary.main",
+              textWrap: "wrap",
             }}
           >
             {LOOKING_FOR}
