@@ -7,6 +7,9 @@ import { panelGlass } from "@/utils/glassStyle";
 
 const RESUME_URL = "/Suraj%20Sureshkumar%20Resume.pdf?v=2";
 const VIEWER_PARAMS = "#toolbar=0&navpanes=0&statusbar=0&view=FitH";
+const TOUCH_QUERY = "@media (hover: none) and (pointer: coarse)";
+const PDF_WIDTH = 612;
+const PDF_HEIGHT = 792;
 const PAGE_RATIO = "0.7727";
 const BASE_PAGE_WIDTH = "max(41.75vw, min(92vw, 640px))";
 const VIEWER_INSET = 8;
@@ -29,7 +32,16 @@ export default function ResumeCard() {
   const [open, setOpen] = React.useState(false);
   const [zoom, setZoom] = React.useState(DEFAULT_ZOOM);
   const [isFullscreen, setIsFullscreen] = React.useState(false);
+  const [pageScale, setPageScale] = React.useState(1);
   const viewerRef = React.useRef<HTMLDivElement | null>(null);
+  const measurePage = React.useCallback((node: HTMLDivElement | null) => {
+    if (!node) return;
+    const observer = new ResizeObserver(() => {
+      setPageScale(node.clientWidth / PDF_WIDTH);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const viewerUrl = RESUME_URL + VIEWER_PARAMS;
 
   React.useEffect(() => {
@@ -202,6 +214,7 @@ export default function ResumeCard() {
             }}
           >
             <Box
+              ref={measurePage}
               data-testid="resume-page"
               sx={(theme) => ({
                 mx: "auto",
@@ -225,6 +238,13 @@ export default function ResumeCard() {
                   height: frameHeight,
                   ml: "-" + VIEWER_INSET + "px",
                   mt: "-" + VIEWER_INSET + "px",
+                  [TOUCH_QUERY]: {
+                    width: PDF_WIDTH,
+                    height: PDF_HEIGHT,
+                    m: 0,
+                    transform: "scale(" + pageScale + ")",
+                    transformOrigin: "0 0",
+                  },
                 }}
               />
             </Box>
