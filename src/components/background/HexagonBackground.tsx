@@ -96,6 +96,8 @@ export default function HexagonBackground() {
       height = window.innerHeight;
       canvas.width = Math.floor(width * pixelRatio);
       canvas.height = Math.floor(height * pixelRatio);
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       hexagons = [];
       radius = hexagonRadiusFor(width);

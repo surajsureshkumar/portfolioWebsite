@@ -54,7 +54,9 @@ export default function ProjectsSection() {
                         alignItems: "center",
                         gap: 0.5,
                         color: "text.secondary",
-                        "&:hover": { color: "secondary.main" },
+                        "@media (hover: hover)": {
+                          "&:hover": { color: "secondary.main" },
+                        },
                       }}
                     >
                       <GitHubIcon size={16} />

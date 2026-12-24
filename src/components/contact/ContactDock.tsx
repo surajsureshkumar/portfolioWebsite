@@ -198,7 +198,9 @@ export function ContactDetails() {
                 sx={{
                   display: "inline-flex",
                   color: "text.secondary",
-                  "&:hover": { color: "secondary.main" },
+                  "@media (hover: hover)": {
+                    "&:hover": { color: "secondary.main" },
+                  },
                 }}
               >
                 {provider.icon}

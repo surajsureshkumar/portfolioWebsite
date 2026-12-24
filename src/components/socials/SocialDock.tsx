@@ -48,7 +48,9 @@ export default function SocialDock() {
             sx={{
               display: "inline-flex",
               color: "text.secondary",
-              "&:hover": { color: "secondary.main" },
+              "@media (hover: hover)": {
+                "&:hover": { color: "secondary.main" },
+              },
             }}
           >
             {social.icon}
