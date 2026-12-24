@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Box, Link, Tooltip, Typography, useMediaQuery } from "@mui/material";
+import { alignWithAboutSx } from "@/utils/sectionTitle";
 import { useTheme } from "@mui/material/styles";
 import { useThemeMode } from "@/app/providers";
 import { experience } from "@/data/experience";
@@ -103,7 +104,11 @@ function CompanyName({ name }: { name: string }) {
 export default function WorkExperienceSection() {
   return (
     <Box sx={{ maxWidth: 640, width: "100%", textAlign: "left" }}>
-      <Typography variant="h6" component="h2" sx={{ fontWeight: 700, mb: 2 }}>
+      <Typography
+        variant="h6"
+        component="h2"
+        sx={{ fontWeight: 700, mb: 2, ...alignWithAboutSx }}
+      >
         Work experience:
       </Typography>
       {experience.map((job, index) => {

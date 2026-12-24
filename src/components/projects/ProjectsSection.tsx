@@ -1,5 +1,6 @@
 "use client";
 import { Box, Link, Tooltip, Typography } from "@mui/material";
+import { alignWithAboutSx } from "@/utils/sectionTitle";
 import { projects } from "@/data/projects";
 import TimelineItem from "@/utils/timelineItem";
 import { blendWithWave } from "@/utils/waveHighlight";
@@ -11,7 +12,11 @@ import RedirectIcon from "@/icons/redirectIcon";
 export default function ProjectsSection() {
   return (
     <Box sx={{ maxWidth: 640, width: "100%", textAlign: "left" }}>
-      <Typography variant="h6" component="h2" sx={{ fontWeight: 700, mb: 2 }}>
+      <Typography
+        variant="h6"
+        component="h2"
+        sx={{ fontWeight: 700, mb: 2, ...alignWithAboutSx }}
+      >
         Projects:
       </Typography>
       {projects.map((project, index) => {

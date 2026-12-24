@@ -1,5 +1,7 @@
 "use client";
+import { useEffect, useRef } from "react";
 import { Box, Typography } from "@mui/material";
+import { ABOUT_WIDTH_VARIABLE } from "@/utils/sectionTitle";
 import { personalInformation } from "@/data/personal";
 import { contact } from "@/data/contact";
 import { useThemeMode } from "@/app/providers";
@@ -44,6 +46,27 @@ export default function About() {
   const contactEntry = contact[0];
   const { dyslexicFont } = useThemeMode();
   const matchNameWidth = fullName !== "";
+  const columnRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const column = columnRef.current;
+    if (!column) {
+      return;
+    }
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty(
+        ABOUT_WIDTH_VARIABLE,
+        column.getBoundingClientRect().width + "px"
+      );
+    });
+    observer.observe(column);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty(ABOUT_WIDTH_VARIABLE);
+    };
+  }, []);
+
   return (
     <Box
       sx={{
@@ -55,6 +78,7 @@ export default function About() {
       }}
     >
       <Box
+        ref={columnRef}
         sx={{
           display: "flex",
           flexDirection: "column",
