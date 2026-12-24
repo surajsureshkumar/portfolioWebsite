@@ -8,10 +8,9 @@ import { useThemeMode } from "@/app/providers";
 import { blendWithWave } from "@/utils/waveHighlight";
 import WaveText from "@/utils/waveText";
 
-const ROLE = "FullStack Developer.";
+const ROLE = "FullStack Developer";
 
-const LOOKING_FOR =
-  "Currently looking for opportunities as FullStack Developer.";
+const LOOKING_FOR = "Currently looking for Software Engineering opportunities";
 
 const BIO =
   "Proficient in TypeScript, Python, Next.js, AWS but not limited to just these. " +
@@ -112,6 +111,32 @@ export default function About() {
               : { maxWidth: 640, width: "100%" }
           }
         >
+          <Typography
+            variant="body1"
+            sx={{
+              mt: 1,
+              fontSize: { xs: "1.35rem", sm: "1.6rem" },
+              fontWeight: 700,
+              lineHeight: 1.35,
+              color: "text.primary",
+            }}
+          >
+            {ROLE}
+          </Typography>
+          <Typography
+            variant="body1"
+            sx={{
+              mt: 0.5,
+              mb: 1.5,
+              fontSize: { xs: "1.15rem", sm: "1.3rem" },
+              fontWeight: 600,
+              lineHeight: 1.4,
+              color: "secondary.main",
+              textWrap: "balance",
+            }}
+          >
+            {LOOKING_FOR}
+          </Typography>
           {person.physicalLocation !== "" && (
             <Typography
               variant="body2"
@@ -147,33 +172,8 @@ export default function About() {
           </Typography>
           <Typography
             variant="body1"
-            sx={{
-              mt: 1,
-              textAlign: "left",
-              fontSize: "1.1rem",
-              fontWeight: 700,
-              color: "text.primary",
-            }}
-          >
-            {ROLE}
-          </Typography>
-          <Typography
-            variant="body1"
-            sx={{
-              mt: 1,
-              textAlign: "left",
-              fontSize: "1.1rem",
-              fontWeight: 600,
-              color: "secondary.main",
-              textWrap: "wrap",
-            }}
-          >
-            {LOOKING_FOR}
-          </Typography>
-          <Typography
-            variant="body1"
             sx={(theme) => ({
-              mt: 2,
+              mt: 1,
               textAlign: "left",
               fontSize: "1.1rem",
               lineHeight: 1.9,
