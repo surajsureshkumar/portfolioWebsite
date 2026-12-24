@@ -31,7 +31,7 @@ export default function Home() {
           px: { xs: 2, lg: "calc(var(--section-nav-right, 208px) + 24px)" },
           containerType: "inline-size",
           pt: { xs: 10, lg: 6 },
-          pb: { xs: 6, lg: 46 },
+          pb: { xs: 6, lg: 20 },
           position: "relative",
           zIndex: 1,
         }}
@@ -63,10 +63,7 @@ export default function Home() {
         >
           <ProjectsSection />
         </Box>
-        <Box
-          id="tech-stack"
-          sx={{ mt: 6, width: "100%", scrollMarginTop: 24 }}
-        >
+        <Box id="tech-stack" sx={{ mt: 6, width: "100%", scrollMarginTop: 24 }}>
           <TechStackSection />
         </Box>
         <Box id="resume" sx={{ mt: 6, width: "100%", scrollMarginTop: 24 }}>
