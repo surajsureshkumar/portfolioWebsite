@@ -4,7 +4,7 @@ import { Box, ButtonBase, Tooltip } from "@mui/material";
 import { useThemeMode } from "@/app/providers";
 import { SPLASH_TOTAL_MILLISECONDS } from "@/components/loading/LoadingScreen";
 import { EyeIcon, MoonIcon, SunIcon } from "@/icons/uiIcons";
-import { THEME_MODES, ThemeMode } from "@/theme";
+import { THEME_MODES, ThemeMode } from "@/preferences";
 import { pillGlass } from "@/utils/glassStyle";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 

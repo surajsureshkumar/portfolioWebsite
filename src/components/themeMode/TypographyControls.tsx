@@ -3,7 +3,7 @@ import React from "react";
 import { Box, ButtonBase, Tooltip } from "@mui/material";
 import { useThemeMode } from "@/app/providers";
 import { SPLASH_TOTAL_MILLISECONDS } from "@/components/loading/LoadingScreen";
-import { TEXT_SCALES } from "@/theme";
+import { TEXT_SCALES } from "@/preferences";
 import { pillGlass } from "@/utils/glassStyle";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 

@@ -138,6 +138,30 @@ test("the chosen colour mode survives a reload", async ({ page }) => {
   );
 });
 
+test("saved preferences apply before the app loads", async ({ page }) => {
+  await page.evaluate(() => {
+    window.localStorage.setItem("theme-mode", "light");
+    window.localStorage.setItem("text-scale", "150");
+    window.localStorage.setItem("dyslexic-font", "true");
+  });
+  await page.route(/\.js(\?|$)/, (route) => route.abort());
+  await page.goto("/");
+
+  await expect(page.locator("#loading-screen")).toHaveCSS(
+    "background-color",
+    MODE_BACKGROUNDS.Light
+  );
+  await expect(page.locator("body")).toHaveCSS(
+    "background-color",
+    MODE_BACKGROUNDS.Light
+  );
+  await expect(page.locator("html")).toHaveCSS("font-size", "24px");
+  await expect(page.locator("#loading-screen p").first()).toHaveCSS(
+    "font-family",
+    /OpenDyslexic/
+  );
+});
+
 test("the text size steps up and down", async ({ page }) => {
   const larger = page.getByRole("button", { name: "Increase text size" });
   const smaller = page.getByRole("button", { name: "Decrease text size" });

@@ -1,5 +1,6 @@
 "use client";
 import { createTheme } from "@mui/material/styles";
+import { MODE_BACKGROUNDS, ThemeMode } from "@/preferences";
 
 declare module "@mui/material/styles" {
   interface Palette {
@@ -11,10 +12,6 @@ declare module "@mui/material/styles" {
     date?: { main: string };
   }
 }
-
-export type ThemeMode = "light" | "dark" | "colorblind";
-
-export const THEME_MODES: ThemeMode[] = ["light", "dark", "colorblind"];
 
 const wavePools: Record<ThemeMode, string[]> = {
   light: ["#7c3aed", "#db2777", "#b45309", "#047857", "#be123c", "#0284c7"],
@@ -40,7 +37,7 @@ const palettes = {
     secondary: { main: "#92400e" },
     teal: { main: "#0f766e" },
     date: { main: "#4a6662" },
-    background: { default: "#f5efe3", paper: "#fbf7ef" },
+    background: { default: MODE_BACKGROUNDS.light, paper: "#fbf7ef" },
     text: { primary: "#0f172a", secondary: "#0f172a" },
   },
   dark: {
@@ -49,7 +46,7 @@ const palettes = {
     secondary: { main: "#fbbf24" },
     teal: { main: "#2dd4bf" },
     date: { main: "#94b8b3" },
-    background: { default: "#0f172a", paper: "#1e293b" },
+    background: { default: MODE_BACKGROUNDS.dark, paper: "#1e293b" },
     text: { primary: "#e2e8f0", secondary: "#94a3b8" },
   },
   colorblind: {
@@ -58,7 +55,7 @@ const palettes = {
     secondary: { main: "#e69f00" },
     teal: { main: "#2fbf97" },
     date: { main: "#9cc2b8" },
-    background: { default: "#11161c", paper: "#1c232b" },
+    background: { default: MODE_BACKGROUNDS.colorblind, paper: "#1c232b" },
     text: { primary: "#f0f0f0", secondary: "#a7b0b8" },
   },
 };
@@ -68,8 +65,6 @@ const DEFAULT_FONT_STACK =
 
 const DYSLEXIC_FONT_STACK =
   'OpenDyslexic, Verdana, Tahoma, "Trebuchet MS", Arial, sans-serif';
-
-export const TEXT_SCALES = [100, 125, 150, 175, 200];
 
 export function createAppTheme(mode: ThemeMode, dyslexicFont = false) {
   return createTheme({

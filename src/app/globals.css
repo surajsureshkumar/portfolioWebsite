@@ -26,3 +26,17 @@ body {
   --wave-color: transparent;
   --wave-intensity: 0;
 }
+
+html[data-pending-preferences] body,
+html[data-pending-preferences] #loading-screen {
+  background-color: var(--saved-background);
+}
+
+html[data-pending-preferences] main {
+  visibility: hidden;
+}
+
+html[data-pending-preferences="dyslexic"] #loading-screen * {
+  font-family: OpenDyslexic, Verdana, Tahoma, "Trebuchet MS", Arial, sans-serif;
+  word-spacing: 0.08em;
+}

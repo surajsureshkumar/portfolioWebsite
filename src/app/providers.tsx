@@ -2,11 +2,15 @@
 import React from "react";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
-import { createAppTheme, TEXT_SCALES, ThemeMode, THEME_MODES } from "@/theme";
-
-const MODE_KEY = "theme-mode";
-const SCALE_KEY = "text-scale";
-const FONT_KEY = "dyslexic-font";
+import {
+  FONT_KEY,
+  MODE_KEY,
+  SCALE_KEY,
+  TEXT_SCALES,
+  ThemeMode,
+  THEME_MODES,
+} from "@/preferences";
+import { createAppTheme } from "@/theme";
 
 type ThemeModeValue = {
   mode: ThemeMode;
@@ -34,6 +38,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   const [mode, setModeState] = React.useState<ThemeMode>("dark");
   const [textScale, setTextScaleState] = React.useState(100);
   const [dyslexicFont, setDyslexicFontState] = React.useState(false);
+  const [loaded, setLoaded] = React.useState(false);
 
   React.useEffect(() => {
     if ("scrollRestoration" in window.history) {
@@ -42,7 +47,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     window.scrollTo(0, 0);
   }, []);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const storedMode = window.localStorage.getItem(MODE_KEY);
     if (storedMode && THEME_MODES.includes(storedMode as ThemeMode)) {
       setModeState(storedMode as ThemeMode);
@@ -52,14 +57,14 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       setTextScaleState(storedScale);
     }
     setDyslexicFontState(window.localStorage.getItem(FONT_KEY) === "true");
+    setLoaded(true);
   }, []);
 
-  React.useEffect(() => {
-    document.documentElement.style.fontSize = textScale + "%";
-    return () => {
-      document.documentElement.style.fontSize = "";
-    };
-  }, [textScale]);
+  React.useLayoutEffect(() => {
+    if (loaded) {
+      delete document.documentElement.dataset.pendingPreferences;
+    }
+  }, [loaded]);
 
   const setMode = React.useCallback((next: ThemeMode) => {
     setModeState(next);
@@ -68,6 +73,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
   const setTextScale = React.useCallback((next: number) => {
     setTextScaleState(next);
+    document.documentElement.style.fontSize = next + "%";
     window.localStorage.setItem(SCALE_KEY, String(next));
   }, []);
 

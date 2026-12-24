@@ -3,6 +3,8 @@ import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import Providers from "./providers";
+import { preferencesScript } from "@/preferences";
+import InlineScript from "@/utils/inlineScript";
 import { personalInformation } from "@/data/personal";
 import "./globals.css";
 const siteUrl = "https://www.surajsureshkumar.com";
@@ -82,13 +84,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={mainFont.variable}>
+    <html lang="en" className={mainFont.variable} suppressHydrationWarning>
+      <head>
+        <InlineScript code={preferencesScript} />
+      </head>
       <body>
-        <script
+        <InlineScript
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-          }}
+          code={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
         />
         <AppRouterCacheProvider>
           <Providers>{children}</Providers>
