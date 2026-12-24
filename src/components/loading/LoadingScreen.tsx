@@ -11,13 +11,23 @@ const HOLD_AFTER_BURST_MILLISECONDS = 1500;
 const MINIMUM_VISIBLE_MILLISECONDS =
   BURST_MILLISECONDS + HOLD_AFTER_BURST_MILLISECONDS;
 const FADE_OUT_MILLISECONDS = 500;
-export const SPLASH_TOTAL_MILLISECONDS =
-  MINIMUM_VISIBLE_MILLISECONDS + FADE_OUT_MILLISECONDS;
+let splashSkipped = false;
+export function skipSplash() {
+  splashSkipped = true;
+}
+export function getSplashMilliseconds() {
+  return splashSkipped
+    ? 0
+    : MINIMUM_VISIBLE_MILLISECONDS + FADE_OUT_MILLISECONDS;
+}
 export default function LoadingScreen() {
-  const [stage, setStage] = React.useState<"visible" | "fading" | "done">(
-    "visible"
+  const [stage, setStage] = React.useState<"visible" | "fading" | "done">(() =>
+    splashSkipped ? "done" : "visible"
   );
   React.useEffect(() => {
+    if (splashSkipped) {
+      return;
+    }
     const fadeTimer = window.setTimeout(() => {
       setStage("fading");
     }, MINIMUM_VISIBLE_MILLISECONDS);

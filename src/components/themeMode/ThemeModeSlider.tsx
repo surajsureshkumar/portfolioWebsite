@@ -2,7 +2,7 @@
 import React from "react";
 import { Box, ButtonBase, Tooltip } from "@mui/material";
 import { useThemeMode } from "@/app/providers";
-import { SPLASH_TOTAL_MILLISECONDS } from "@/components/loading/LoadingScreen";
+import { getSplashMilliseconds } from "@/components/loading/LoadingScreen";
 import { EyeIcon, MoonIcon, SunIcon } from "@/icons/uiIcons";
 import { THEME_MODES, ThemeMode } from "@/preferences";
 import { pillGlass } from "@/utils/glassStyle";
@@ -30,13 +30,11 @@ export default function ThemeModeSlider() {
   const [hintOpen, setHintOpen] = React.useState(false);
 
   React.useEffect(() => {
-    const show = window.setTimeout(
-      () => setHintOpen(true),
-      SPLASH_TOTAL_MILLISECONDS,
-    );
+    const delay = getSplashMilliseconds();
+    const show = window.setTimeout(() => setHintOpen(true), delay);
     const hide = window.setTimeout(
       () => setHintOpen(false),
-      SPLASH_TOTAL_MILLISECONDS + HINT_VISIBLE_MILLISECONDS,
+      delay + HINT_VISIBLE_MILLISECONDS,
     );
     return () => {
       window.clearTimeout(show);

@@ -2,7 +2,7 @@
 import React from "react";
 import { Box, ButtonBase, Link, Popover, Tooltip, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import { SPLASH_TOTAL_MILLISECONDS } from "@/components/loading/LoadingScreen";
+import { getSplashMilliseconds } from "@/components/loading/LoadingScreen";
 import { MenuIcon } from "@/icons/uiIcons";
 import { panelGlass } from "@/utils/glassStyle";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
@@ -52,13 +52,11 @@ export default function SectionNav() {
   }, []);
 
   React.useEffect(() => {
-    const show = window.setTimeout(
-      () => setHintOpen(true),
-      SPLASH_TOTAL_MILLISECONDS
-    );
+    const delay = getSplashMilliseconds();
+    const show = window.setTimeout(() => setHintOpen(true), delay);
     const hide = window.setTimeout(
       () => setHintOpen(false),
-      SPLASH_TOTAL_MILLISECONDS + HINT_VISIBLE_MILLISECONDS
+      delay + HINT_VISIBLE_MILLISECONDS
     );
     return () => {
       window.clearTimeout(show);

@@ -191,4 +191,7 @@ test("an unknown address shows the 404 and returns home", async ({ page }) => {
   await page.getByRole("link", { name: "Back home" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page).toHaveURL("/");
+  await expect(page.locator("#loading-screen")).toHaveCount(0, {
+    timeout: 1_000,
+  });
 });

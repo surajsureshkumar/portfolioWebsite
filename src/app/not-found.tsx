@@ -1,9 +1,14 @@
 "use client";
+import React from "react";
 import Link from "next/link";
 import { Box, Button, Typography } from "@mui/material";
 import HexagonBackground from "@/components/background/HexagonBackground";
+import { skipSplash } from "@/components/loading/LoadingScreen";
 import FuzzyText from "@/utils/fuzzyText";
 export default function NotFound() {
+  React.useEffect(() => {
+    skipSplash();
+  }, []);
   return (
     <>
       <HexagonBackground />

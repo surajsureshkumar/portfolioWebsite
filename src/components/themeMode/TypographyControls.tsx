@@ -2,7 +2,7 @@
 import React from "react";
 import { Box, ButtonBase, Tooltip } from "@mui/material";
 import { useThemeMode } from "@/app/providers";
-import { SPLASH_TOTAL_MILLISECONDS } from "@/components/loading/LoadingScreen";
+import { getSplashMilliseconds } from "@/components/loading/LoadingScreen";
 import { TEXT_SCALES } from "@/preferences";
 import { pillGlass } from "@/utils/glassStyle";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
@@ -75,13 +75,11 @@ export default function TypographyControls() {
   }, [hintOpen]);
 
   React.useEffect(() => {
-    const show = window.setTimeout(
-      () => setHintOpen(true),
-      SPLASH_TOTAL_MILLISECONDS
-    );
+    const delay = getSplashMilliseconds();
+    const show = window.setTimeout(() => setHintOpen(true), delay);
     const hide = window.setTimeout(
       () => setHintOpen(false),
-      SPLASH_TOTAL_MILLISECONDS + HINT_VISIBLE_MILLISECONDS
+      delay + HINT_VISIBLE_MILLISECONDS
     );
     return () => {
       window.clearTimeout(show);
