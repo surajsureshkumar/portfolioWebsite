@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { useThemeMode } from "@/app/providers";
 export default function FuzzyText({
   children,
   fontSize = "clamp(4rem, 18vw, 10rem)",
@@ -21,6 +22,7 @@ export default function FuzzyText({
   fuzzRange?: number;
   fps?: number;
 }) {
+  const { mode, dyslexicFont } = useThemeMode();
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
   React.useEffect(() => {
     const canvas = canvasRef.current;
@@ -157,6 +159,8 @@ export default function FuzzyText({
     hoverIntensity,
     fuzzRange,
     fps,
+    mode,
+    dyslexicFont,
   ]);
   return (
     <canvas
