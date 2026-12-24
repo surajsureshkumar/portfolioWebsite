@@ -19,6 +19,7 @@ function hexagonRadiusFor(viewportWidth: number): number {
 const WAVE_SPEED = 320;
 const WAVE_WIDTH = 90;
 const WAVE_GAP = 150;
+const MAX_FRAME_SECONDS = 0.1;
 const BASE_ALPHA = 0.15;
 const RESTING_COLOR = "#b45309";
 const PEAK_STROKE_ALPHA = 0.55;
@@ -89,7 +90,9 @@ export default function HexagonBackground() {
     let travelDistance = 0;
     let radius = HEXAGON_RADIUS;
     let animationFrame = 0;
-    const startTime = performance.now();
+    let sweepNumber = 0;
+    let sweepProgress = 0;
+    let lastFrameTime: number | null = null;
     const buildGrid = () => {
       const pixelRatio = window.devicePixelRatio || 1;
       width = window.innerWidth;
@@ -112,7 +115,8 @@ export default function HexagonBackground() {
         }
         row++;
       }
-      travelDistance = (width + height) / Math.SQRT2 + WAVE_GAP;
+      travelDistance =
+        (width + height) / Math.SQRT2 + WAVE_GAP + 6 * WAVE_WIDTH;
     };
     const drawFrame = (
       waveFront: number,
@@ -178,11 +182,18 @@ export default function HexagonBackground() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
     const animate = (now: number) => {
-      const elapsedSeconds = Math.max(0, (now - startTime) / 1000);
-      const totalTravel = elapsedSeconds * WAVE_SPEED;
-      const sweepNumber = Math.floor(totalTravel / travelDistance);
+      const elapsedSeconds =
+        lastFrameTime === null
+          ? 0
+          : Math.min(MAX_FRAME_SECONDS, Math.max(0, (now - lastFrameTime) / 1000));
+      lastFrameTime = now;
+      sweepProgress += elapsedSeconds * WAVE_SPEED;
+      if (sweepProgress >= travelDistance) {
+        sweepNumber += Math.floor(sweepProgress / travelDistance);
+        sweepProgress %= travelDistance;
+      }
       const current = pool[sweepNumber % pool.length];
-      const waveFront = (totalTravel % travelDistance) - 3 * WAVE_WIDTH;
+      const waveFront = sweepProgress - 3 * WAVE_WIDTH;
       drawFrame(waveFront, current);
       paintHighlights(waveFront, current);
       animationFrame = window.requestAnimationFrame(animate);
