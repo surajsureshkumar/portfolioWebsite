@@ -15,7 +15,7 @@ const LOOKING_FOR =
 
 const BIO =
   "Proficient in TypeScript, Python, Next.js, AWS but not limited to just these. " +
-  "Master's in Computer Science with clusters in distributed systems and data science, also contributed to research work along with a PhD student to benchmark deep packet inspection (DPI) based filtering at high throughput. While pursuing my masters I played for the college Esports Dota 2 team in the NACE Starleague (North America's largest collegiate esports league). " +
+  "Master's in Computer Science, capstone project involving research work along with a PhD student to benchmark deep packet inspection (DPI) based filtering at high throughput on Intel Tofino Switch using Mellanox ConnectX-5 NICs . While pursuing my masters I played for the college Esports Dota 2 team in the NACE Starleague (North America's largest collegiate esports league). " +
   "I find joy in learning new technological aspects and reading good thriller books. My software contribution revolves around breaking the problem down into small conquerable modules while considering all edge cases for any feature or service plus 100% code coverage, most importantly customer first mindset. " +
   "Moved back from USA to India.";
 
