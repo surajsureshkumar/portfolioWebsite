@@ -1,6 +1,17 @@
 "use client";
 import { createTheme } from "@mui/material/styles";
 
+declare module "@mui/material/styles" {
+  interface Palette {
+    teal: { main: string };
+    rust: { main: string };
+  }
+  interface PaletteOptions {
+    teal?: { main: string };
+    rust?: { main: string };
+  }
+}
+
 export type ThemeMode = "light" | "dark" | "colorblind";
 
 export const THEME_MODES: ThemeMode[] = ["light", "dark", "colorblind"];
@@ -26,7 +37,9 @@ const palettes = {
   light: {
     mode: "light" as const,
     primary: { main: "#0284c7" },
-    secondary: { main: "#b45309" },
+    secondary: { main: "#92400e" },
+    teal: { main: "#0f766e" },
+    rust: { main: "#9a3412" },
     background: { default: "#f5efe3", paper: "#fbf7ef" },
     text: { primary: "#0f172a", secondary: "#0f172a" },
   },
@@ -34,6 +47,8 @@ const palettes = {
     mode: "dark" as const,
     primary: { main: "#38bdf8" },
     secondary: { main: "#fbbf24" },
+    teal: { main: "#2dd4bf" },
+    rust: { main: "#fb923c" },
     background: { default: "#0f172a", paper: "#1e293b" },
     text: { primary: "#e2e8f0", secondary: "#94a3b8" },
   },
@@ -41,6 +56,8 @@ const palettes = {
     mode: "dark" as const,
     primary: { main: "#56b4e9" },
     secondary: { main: "#e69f00" },
+    teal: { main: "#2fbf97" },
+    rust: { main: "#e8742a" },
     background: { default: "#11161c", paper: "#1c232b" },
     text: { primary: "#f0f0f0", secondary: "#a7b0b8" },
   },

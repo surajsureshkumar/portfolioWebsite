@@ -23,7 +23,10 @@ export default function ProjectsSection() {
           <TimelineItem key={index} isLast={isLast} showLine={false}>
             {project.title !== "" && (
               <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                <Typography
+                  variant="subtitle1"
+                  sx={{ fontWeight: 600, color: "teal.main" }}
+                >
                   {project.title}
                 </Typography>
                 {project.githubUrl && isSafeHttpsUrl(project.githubUrl) && (
@@ -46,7 +49,7 @@ export default function ProjectsSection() {
                         alignItems: "center",
                         gap: 0.5,
                         color: "text.secondary",
-                        "&:hover": { color: "primary.main" },
+                        "&:hover": { color: "secondary.main" },
                       }}
                     >
                       <GitHubIcon size={16} />
@@ -57,7 +60,7 @@ export default function ProjectsSection() {
               </Box>
             )}
             {project.techStack !== "" && (
-              <Typography variant="body2" sx={{ color: "primary.main" }}>
+              <Typography variant="body2" sx={{ color: "secondary.main" }}>
                 {project.techStack}
               </Typography>
             )}

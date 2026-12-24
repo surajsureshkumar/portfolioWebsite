@@ -163,7 +163,7 @@ export default function SectionNav() {
             alignItems: "center",
             flexShrink: 0,
             color: (theme) =>
-              theme.palette.mode === "light" ? "#DC2626" : "#FACC15",
+              theme.palette.mode === "light" ? "#b91c1c" : "#FACC15",
             "& > span": {
               width: "0.45em",
               height: "0.45em",

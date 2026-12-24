@@ -13,12 +13,15 @@ export default function EducationSection() {
       {education.map((entry, index) => (
         <TimelineItem key={index} isLast={index === education.length - 1}>
           {entry.collegeName !== "" && (
-            <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+            <Typography
+              variant="subtitle1"
+              sx={{ fontWeight: 600, color: "teal.main" }}
+            >
               {entry.collegeName}
             </Typography>
           )}
           {entry.degreeTitle !== "" && (
-            <Typography variant="body2" sx={{ color: "primary.main" }}>
+            <Typography variant="body2" sx={{ color: "secondary.main" }}>
               {entry.degreeTitle}
               {entry.major !== "" && ", " + entry.major}
             </Typography>
@@ -48,7 +51,7 @@ export default function EducationSection() {
             variant="caption"
             data-wave-highlight="true"
             sx={(theme) => ({
-              color: blendWithWave(theme.palette.text.secondary),
+              color: blendWithWave(theme.palette.rust.main),
               display: "block",
               mt: 0.5,
             })}

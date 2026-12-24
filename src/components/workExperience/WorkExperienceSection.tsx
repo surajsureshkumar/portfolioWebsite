@@ -88,7 +88,11 @@ function CompanyName({ name }: { name: string }) {
     <Typography
       ref={ref}
       variant="subtitle1"
-      sx={{ fontWeight: 600, whiteSpace: { xs: "nowrap", md: "normal" } }}
+      sx={{
+        fontWeight: 600,
+        color: "teal.main",
+        whiteSpace: { xs: "nowrap", md: "normal" },
+      }}
     >
       {name}
     </Typography>
@@ -133,7 +137,7 @@ export default function WorkExperienceSection() {
                   <CompanyName name={job.companyName} />
                 )}
                 {job.designation !== "" && (
-                  <Typography variant="body2" sx={{ color: "primary.main" }}>
+                  <Typography variant="body2" sx={{ color: "secondary.main" }}>
                     {job.designation}
                   </Typography>
                 )}
@@ -141,7 +145,7 @@ export default function WorkExperienceSection() {
                   variant="caption"
                   data-wave-highlight="true"
                   sx={(theme) => ({
-                    color: blendWithWave(theme.palette.text.secondary),
+                    color: blendWithWave(theme.palette.rust.main),
                     display: "block",
                     mt: 0.5,
                   })}

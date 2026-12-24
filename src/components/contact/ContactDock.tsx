@@ -126,7 +126,8 @@ export function ContactDetails() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 0.25,
-                color: "#25D366",
+                color: (theme) =>
+                  theme.palette.mode === "light" ? "#166534" : "#25D366",
                 "&:hover": { opacity: 0.8 },
               }}
             >
@@ -197,7 +198,7 @@ export function ContactDetails() {
                 sx={{
                   display: "inline-flex",
                   color: "text.secondary",
-                  "&:hover": { color: "primary.main" },
+                  "&:hover": { color: "secondary.main" },
                 }}
               >
                 {provider.icon}
