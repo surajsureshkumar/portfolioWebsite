@@ -4,11 +4,11 @@ import { createTheme } from "@mui/material/styles";
 declare module "@mui/material/styles" {
   interface Palette {
     teal: { main: string };
-    rust: { main: string };
+    date: { main: string };
   }
   interface PaletteOptions {
     teal?: { main: string };
-    rust?: { main: string };
+    date?: { main: string };
   }
 }
 
@@ -39,7 +39,7 @@ const palettes = {
     primary: { main: "#0284c7" },
     secondary: { main: "#92400e" },
     teal: { main: "#0f766e" },
-    rust: { main: "#9a3412" },
+    date: { main: "#4a6662" },
     background: { default: "#f5efe3", paper: "#fbf7ef" },
     text: { primary: "#0f172a", secondary: "#0f172a" },
   },
@@ -48,7 +48,7 @@ const palettes = {
     primary: { main: "#38bdf8" },
     secondary: { main: "#fbbf24" },
     teal: { main: "#2dd4bf" },
-    rust: { main: "#fb923c" },
+    date: { main: "#94b8b3" },
     background: { default: "#0f172a", paper: "#1e293b" },
     text: { primary: "#e2e8f0", secondary: "#94a3b8" },
   },
@@ -57,7 +57,7 @@ const palettes = {
     primary: { main: "#56b4e9" },
     secondary: { main: "#e69f00" },
     teal: { main: "#2fbf97" },
-    rust: { main: "#e8742a" },
+    date: { main: "#9cc2b8" },
     background: { default: "#11161c", paper: "#1c232b" },
     text: { primary: "#f0f0f0", secondary: "#a7b0b8" },
   },

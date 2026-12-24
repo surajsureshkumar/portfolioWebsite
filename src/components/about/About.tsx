@@ -4,6 +4,7 @@ import { personalInformation } from "@/data/personal";
 import { contact } from "@/data/contact";
 import { useThemeMode } from "@/app/providers";
 import { blendWithWave } from "@/utils/waveHighlight";
+import WaveText from "@/utils/waveText";
 
 const ROLE = "FullStack Developer.";
 
@@ -147,17 +148,19 @@ export default function About() {
           </Typography>
           <Typography
             variant="body1"
-            data-wave-highlight="true"
             sx={(theme) => ({
               mt: 2,
               textAlign: "left",
               fontSize: "1.1rem",
               lineHeight: 1.9,
               wordSpacing: "0.18em",
-              color: blendWithWave(theme.palette.text.secondary),
+              color: "text.secondary",
+              "& [data-wave-highlight]": {
+                color: blendWithWave(theme.palette.text.secondary),
+              },
             })}
           >
-            {BIO}
+            <WaveText text={BIO} />
           </Typography>
         </Box>
       </Box>

@@ -155,7 +155,7 @@ export default function HexagonBackground() {
         "--wave-color",
         "rgb(" + current.r + "," + current.g + "," + current.b + ")"
       );
-      for (const element of highlightTargets) {
+      const intensities = highlightTargets.map((element) => {
         const rect = element.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
@@ -164,11 +164,13 @@ export default function HexagonBackground() {
         const intensity = Math.exp(
           -(distance * distance) / (2 * WAVE_WIDTH * WAVE_WIDTH)
         );
-        element.style.setProperty(
-          "--wave-intensity",
-          intensity < 0.01 ? "0" : intensity.toFixed(3)
-        );
-      }
+        return intensity < 0.01 ? "0" : intensity.toFixed(3);
+      });
+      highlightTargets.forEach((element, index) => {
+        if (element.style.getPropertyValue("--wave-intensity") !== intensities[index]) {
+          element.style.setProperty("--wave-intensity", intensities[index]);
+        }
+      });
     };
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"

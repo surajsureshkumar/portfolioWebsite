@@ -7,15 +7,13 @@ export const education: EducationEntry[] = [
     startDate: "Aug 2022",
     endDate: "Dec 2024",
     location: "Rochester, New York",
-    clubs: "RIT Esports",
+    clubs: "RIT Esports · Anime Club",
     courses: [
       "Algorithms",
-      "Intro to Big Data",
       "Big Data Analytics",
       "Computer Networks",
       "Topics in Systems",
       "Advanced Cloud Computing",
-      "Foundations in Statistics",
       "Database System Implementation",
       "Computational Problem Solving",
     ],
@@ -27,13 +25,6 @@ export const education: EducationEntry[] = [
     startDate: "Aug 2016",
     endDate: "Aug 2020",
     location: "Bengaluru, India",
-    courses: [
-      "Python Application Programming",
-      "Design and Analysis of Algorithms",
-      "Microprocessors",
-      "Computer Networks",
-      "Computer Organization",
-      "Compiler Design",
-    ],
+    courses: [],
   }
 ];

@@ -6,6 +6,7 @@ import { useThemeMode } from "@/app/providers";
 import { experience } from "@/data/experience";
 import TimelineItem from "@/utils/timelineItem";
 import { blendWithWave } from "@/utils/waveHighlight";
+import WaveText from "@/utils/waveText";
 import { isSafeHttpsUrl, isUsableImageSrc } from "@/utils/links";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
@@ -145,7 +146,7 @@ export default function WorkExperienceSection() {
                   variant="caption"
                   data-wave-highlight="true"
                   sx={(theme) => ({
-                    color: blendWithWave(theme.palette.rust.main),
+                    color: blendWithWave(theme.palette.date.main),
                     display: "block",
                     mt: 0.5,
                   })}
@@ -174,15 +175,17 @@ export default function WorkExperienceSection() {
                     key={dutyIndex}
                     component="li"
                     variant="body2"
-                    data-wave-highlight="true"
                     sx={(theme) => ({
-                      color: blendWithWave(theme.palette.text.secondary),
+                      color: "text.secondary",
                       mb: 1,
                       fontSize: "0.9375rem",
                       lineHeight: 1.7,
+                      "& [data-wave-highlight]": {
+                        color: blendWithWave(theme.palette.text.secondary),
+                      },
                     })}
                   >
-                    {duty}
+                    <WaveText text={duty} />
                   </Typography>
                 ))}
               </Box>

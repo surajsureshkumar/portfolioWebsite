@@ -1,5 +1,5 @@
 "use client";
-import { Box, Chip, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { education } from "@/data/education";
 import TimelineItem from "@/utils/timelineItem";
 import { blendWithWave } from "@/utils/waveHighlight";
@@ -26,32 +26,11 @@ export default function EducationSection() {
               {entry.major !== "" && ", " + entry.major}
             </Typography>
           )}
-          {entry.courses.length > 0 && (
-            <Box
-              sx={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 0.75,
-                mt: 1,
-                mb: 1,
-              }}
-            >
-              {entry.courses.map((course) => (
-                <Chip
-                  key={course}
-                  label={course}
-                  size="small"
-                  color="secondary"
-                  variant="outlined"
-                />
-              ))}
-            </Box>
-          )}
           <Typography
             variant="caption"
             data-wave-highlight="true"
             sx={(theme) => ({
-              color: blendWithWave(theme.palette.rust.main),
+              color: blendWithWave(theme.palette.date.main),
               display: "block",
               mt: 0.5,
             })}
@@ -66,16 +45,51 @@ export default function EducationSection() {
               .filter((part) => part !== "")
               .join(" | ")}
           </Typography>
+          {entry.courses.length > 0 && (
+            <Typography
+              variant="body2"
+              sx={(theme) => ({
+                color: "text.primary",
+                mt: 1,
+                "& [data-wave-highlight]": {
+                  color: blendWithWave(theme.palette.text.primary),
+                },
+              })}
+            >
+              <Box
+                component="span"
+                data-wave-highlight="true"
+                sx={{ fontWeight: 700 }}
+              >
+                Courses:
+              </Box>{" "}
+              {entry.courses.map((course, courseIndex) => (
+                <span key={course}>
+                  {courseIndex > 0 && " · "}
+                  <Box
+                    component="span"
+                    data-wave-highlight="true"
+                    sx={{ whiteSpace: "nowrap" }}
+                  >
+                    {course}
+                  </Box>
+                </span>
+              ))}
+            </Typography>
+          )}
           {entry.clubs && (
             <Typography
               variant="body2"
               data-wave-highlight="true"
               sx={(theme) => ({
-                color: blendWithWave(theme.palette.text.secondary),
+                color: blendWithWave(theme.palette.text.primary),
                 mt: 0.5,
               })}
             >
-              Clubs: {entry.clubs}
+              <Box component="span" sx={{ fontWeight: 700 }}>
+                Clubs:
+              </Box>{" "}
+              {entry.clubs}
             </Typography>
           )}
         </TimelineItem>
