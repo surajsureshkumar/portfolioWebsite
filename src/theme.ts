@@ -45,9 +45,9 @@ const palettes = {
     primary: { main: "#38bdf8" },
     secondary: { main: "#fbbf24" },
     teal: { main: "#2dd4bf" },
-    date: { main: "#94b8b3" },
+    date: { main: "#ffffff" },
     background: { default: MODE_BACKGROUNDS.dark, paper: "#1e293b" },
-    text: { primary: "#e2e8f0", secondary: "#94a3b8" },
+    text: { primary: "#ffffff", secondary: "#ffffff" },
   },
   colorblind: {
     mode: "dark" as const,
