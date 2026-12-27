@@ -5,8 +5,10 @@ import { keyframes } from "@mui/material/styles";
 type BurstPhoto = {
   path: string;
   location: string;
-  top: string;
-  left: string;
+  column: number;
+  row: number;
+  shiftX: number;
+  shiftY: number;
   rotate: number;
   mobileTop: string;
   mobileLeft: string;
@@ -19,8 +21,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796393618/IMG_9077.jpg",
     location: "Googleplex, Mountain View, CA",
-    top: "28%",
-    left: "26%",
+    column: 1,
+    row: 0,
+    shiftX: -0.3,
+    shiftY: 0.8,
     rotate: -12,
     mobileTop: "31%",
     mobileLeft: "0%",
@@ -28,8 +32,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796393618/IMG_7334.jpg",
     location: "Rochester Institute of Technology",
-    top: "24%",
-    left: "72%",
+    column: 3,
+    row: 0,
+    shiftX: 0.3,
+    shiftY: 0.7,
     rotate: 9,
     mobileTop: "31%",
     mobileLeft: "100%",
@@ -37,8 +43,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796393011/IMG_2021.jpg",
     location: "SUMMIT One Vanderbilt, New York",
-    top: "70%",
-    left: "24%",
+    column: 1,
+    row: 1,
+    shiftX: -0.4,
+    shiftY: 0.6,
     rotate: 7,
     mobileTop: "69%",
     mobileLeft: "0%",
@@ -46,8 +54,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796392623/IMG_20220903_234252_885.jpg",
     location: "Niagara Falls",
-    top: "74%",
-    left: "74%",
+    column: 3,
+    row: 2,
+    shiftX: 0.2,
+    shiftY: -0.6,
     rotate: -8,
     mobileTop: "69%",
     mobileLeft: "100%",
@@ -55,8 +65,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796392622/IMG_9635.jpg",
     location: "Arkansas",
-    top: "50%",
-    left: "43%",
+    column: 2,
+    row: 1,
+    shiftX: -0.5,
+    shiftY: -0.2,
     rotate: -4,
     mobileTop: "50%",
     mobileLeft: "50%",
@@ -64,8 +76,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796392622/IMG_7794.jpg",
     location: "Glacier Point, Yosemite",
-    top: "16%",
-    left: "48%",
+    column: 2,
+    row: 0,
+    shiftX: 0.2,
+    shiftY: -0.4,
     rotate: 6,
     mobileTop: "12%",
     mobileLeft: "50%",
@@ -73,8 +87,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796392620/IMG_1710.jpg",
     location: "Charging Bull, New York",
-    top: "84%",
-    left: "50%",
+    column: 2,
+    row: 2,
+    shiftX: 0.3,
+    shiftY: 0.7,
     rotate: -6,
     mobileTop: "88%",
     mobileLeft: "50%",
@@ -82,8 +98,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796392621/IMG_4145.jpg",
     location: "Rhode Island",
-    top: "50%",
-    left: "12%",
+    column: 0,
+    row: 1,
+    shiftX: 0.3,
+    shiftY: -0.3,
     rotate: -10,
     mobileTop: "50%",
     mobileLeft: "0%",
@@ -91,8 +109,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796392621/IMG_3615.jpg",
     location: "New York City",
-    top: "48%",
-    left: "88%",
+    column: 4,
+    row: 1,
+    shiftX: 0.4,
+    shiftY: -0.5,
     rotate: 11,
     mobileTop: "50%",
     mobileLeft: "100%",
@@ -100,8 +120,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796392620/IMG_3887.jpg",
     location: "Grand Prismatic Spring, Yellowstone",
-    top: "10%",
-    left: "10%",
+    column: 0,
+    row: 0,
+    shiftX: -0.5,
+    shiftY: -0.6,
     rotate: 8,
     mobileTop: "12%",
     mobileLeft: "0%",
@@ -109,8 +131,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796392620/IMG_1870.jpg",
     location: "Eastview Mall, Rochester",
-    top: "10%",
-    left: "90%",
+    column: 4,
+    row: 0,
+    shiftX: 0.5,
+    shiftY: -0.7,
     rotate: -9,
     mobileTop: "12%",
     mobileLeft: "100%",
@@ -118,8 +142,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796394263/IMG_9350.jpg",
     location: "Somewhere in the sky",
-    top: "90%",
-    left: "10%",
+    column: 0,
+    row: 2,
+    shiftX: -0.5,
+    shiftY: 0.6,
     rotate: -7,
     mobileTop: "88%",
     mobileLeft: "0%",
@@ -127,8 +153,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796394263/IMG_7603.jpg",
     location: "Golden Gate Bridge, San Francisco",
-    top: "90%",
-    left: "90%",
+    column: 4,
+    row: 2,
+    shiftX: 0.5,
+    shiftY: 0.5,
     rotate: 10,
     mobileTop: "88%",
     mobileLeft: "100%",
@@ -136,8 +164,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796394808/IMG_9926.jpg",
     location: "Somewhere in Arkansas",
-    top: "86%",
-    left: "36%",
+    column: 1,
+    row: 2,
+    shiftX: 0.4,
+    shiftY: 0.3,
     rotate: 7,
     mobileTop: "69%",
     mobileLeft: "50%",
@@ -145,8 +175,10 @@ const PHOTOS: BurstPhoto[] = [
   {
     path: "v1796394808/e63bd9b7-1695-4349-ac9c-c205f0dc2bc4.jpg",
     location: "Carmel-by-the-Sea, CA",
-    top: "50%",
-    left: "57%",
+    column: 3,
+    row: 1,
+    shiftX: -0.4,
+    shiftY: 0.3,
     rotate: 2,
     mobileTop: "31%",
     mobileLeft: "50%",
@@ -158,7 +190,18 @@ const POP_MILLISECONDS = 800;
 export const BURST_MILLISECONDS =
   (PHOTOS.length - 1) * STAGGER_MILLISECONDS + POP_MILLISECONDS;
 
-const CARD_WIDTH = "min(24vw, 20vh)";
+const COLUMNS = 5;
+const ROWS = 3;
+const CELL_WIDTH = 100 / COLUMNS;
+const CELL_HEIGHT = 100 / ROWS;
+const CARD_WIDTH =
+  "min((" +
+  CELL_WIDTH +
+  "cqw - 8px) / 1.3, (" +
+  CELL_HEIGHT +
+  "cqh - 8px) / 1.66)";
+const CARD_REACH_X = "(var(--card-width) * 0.65 + 4px)";
+const CARD_REACH_Y = "(var(--card-width) * 0.83 + 4px)";
 const MOBILE_CARD_WIDTH = "min(29vw, 13.5vh)";
 const HALF_SPAN_X = "(var(--card-width) * 0.62 + 12px)";
 const HALF_SPAN_Y = "(var(--card-width) * 0.72 + 26px)";
@@ -170,6 +213,22 @@ const keepOnScreen = (position: string, halfSpan: string) =>
   position +
   ", calc(100% - " +
   halfSpan +
+  "))";
+
+const placeInCell = (
+  index: number,
+  cellSize: number,
+  shift: number,
+  reach: string
+) =>
+  "calc(" +
+  (index + 0.5) * cellSize +
+  "% + " +
+  shift +
+  " * (" +
+  cellSize / 2 +
+  "% - " +
+  reach +
   "))";
 
 const popIn = keyframes`
@@ -195,6 +254,7 @@ export default function PhotoBurst() {
         position: "absolute",
         inset: 0,
         overflow: "hidden",
+        containerType: "size",
         "--card-width": { xs: MOBILE_CARD_WIDTH, sm: CARD_WIDTH },
       }}
     >
@@ -206,11 +266,11 @@ export default function PhotoBurst() {
             position: "absolute",
             top: {
               xs: keepOnScreen(photo.mobileTop, HALF_SPAN_Y),
-              sm: keepOnScreen(photo.top, HALF_SPAN_Y),
+              sm: placeInCell(photo.row, CELL_HEIGHT, photo.shiftY, CARD_REACH_Y),
             },
             left: {
               xs: keepOnScreen(photo.mobileLeft, HALF_SPAN_X),
-              sm: keepOnScreen(photo.left, HALF_SPAN_X),
+              sm: placeInCell(photo.column, CELL_WIDTH, photo.shiftX, CARD_REACH_X),
             },
             width: "var(--card-width)",
             p: { xs: 0.75, sm: 1 },
@@ -260,7 +320,7 @@ export default function PhotoBurst() {
               textAlign: "center",
               color: "#ffffff",
               textShadow: "0 1px 3px rgba(0, 0, 0, 0.7)",
-              fontSize: { xs: "0.5rem", sm: "0.65rem", md: "0.75rem" },
+              fontSize: { xs: "0.5rem", sm: "calc(var(--card-width) * 0.065)" },
               fontWeight: 700,
               lineHeight: 1.25,
             }}
