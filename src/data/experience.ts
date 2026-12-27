@@ -9,10 +9,9 @@ export const experience: WorkExperienceEntry[] = [
     logoUrl: "/logos/ksense.svg",
     companyUrl: "https://ksensetech.com",
     duties: [
-      "Contributor and maintainer of production Next.js and custom JS injected Knack applications.",
-      "Implemented a TypeScript multi-tenant feature, isolating API data to each workspace for all endpoints with server-enforced plus UI permission checks and feature served 5,500+ users.",
-      "Set up data pipeline infrastructure and integrated lead attribution API to process Zoom Contact Center webhook call lifecycle, storing 500+ calls daily in Google BigQuery.",
-      "Reduced full page load time of project planning page from 530ms to 205ms via server-side rendering.",
+      "Added workspace-level data isolation to the TypeScript APIs, with permission checks on both the server and UI, for a platform serving 5,500+ users.",
+      "Used server-side rendering to cut the internal project-planning page's load time from 530 ms to 205 ms.",
+      "Set up a BigQuery pipeline for Zoom Contact Center webhooks and lead-attribution data. It backfilled legacy call records and processed 500+ new calls a day.",
     ],
   },
   {
@@ -24,9 +23,9 @@ export const experience: WorkExperienceEntry[] = [
     logoUrl: "/logos/saayam.webp",
     companyUrl: "https://saayamforall.org",
     duties: [
-      "Developed Spring Boot APIs and React.js UI components for a non-profit platform allowing people to request help on food, housing and medical resources.",
-      "Built a threaded comments feature for user help requests using Spring Boot and React.js, with likes, dislikes and replies.",
-      "Tested REST API endpoints using JUnit and Mockito before pull requests, reported missing edge cases and resolved them.",
+      "Built Spring Boot APIs and React components for a nonprofit platform where people can request food, housing, and medical assistance.",
+      "Added threaded comments to user help requests, including replies, likes, and dislikes, using Spring Boot and React.",
+      "Wrote JUnit and Mockito tests for the REST APIs and fixed edge cases before roll-out.",
     ],
   },
   {
@@ -38,8 +37,8 @@ export const experience: WorkExperienceEntry[] = [
     logoUrl: "/logos/humanoid.jpg",
     companyUrl: "https://www.linkedin.com/company/humanoid-systems/",
     duties: [
-      "Developed ride-booking REST API endpoints and Stripe payment integration using Firebase Cloud Functions and Node.js for a ride-sharing mobile application for 2,000+ cab commuters in Nigeria.",
-      "Contributed to system design meetings with senior developers and the CTO, and wrote HLD and LLD for a ride sharing and B2B mandate management applications.",
+      "Built ride-booking REST APIs and added Stripe payment support using Node.js and Firebase Cloud Functions for a ride-sharing app serving 2,000+ commuters in Nigeria.",
+      "Prepared HLD and LLD documentation for ride-sharing and B2B mandate-management applications, and took part in design reviews with senior developers and the CTO.",
     ],
   },
   {
@@ -53,7 +52,6 @@ export const experience: WorkExperienceEntry[] = [
     duties: [
       "Built an event-driven order processing system using Lambda, SQS and mobile notifications from SNS for users subscribed to an SNS topic.",
       "Implemented PDF generation REST API endpoint using Spring Boot and Thymeleaf HTML templates for billing clients on services.",
-      "Designed REST API endpoints using Spring Boot and MongoDB for e-commerce microservices application.",
     ],
   },
 ];
