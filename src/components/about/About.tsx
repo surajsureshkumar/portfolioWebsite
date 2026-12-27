@@ -11,12 +11,13 @@ const ROLE = "FullStack Developer";
 
 const LOOKING_FOR = "Currently looking for Software Engineering opportunities";
 
-const BIO =
-  "Loves working with TypeScript, Python, Next.js, Prisma, Jest, Docker and AWS. " +
-  "Completed my M.S. in Computer Science at RIT, NY, my capstone project in networking domain focused on benchmarking high-throughput packet filtering.  " +
-  "My software development principles involve breaking the problem down into small conquerable modules considering edge cases around the modules and thorough automated tests. " +
+const BIO = [
+  "I love working with TypeScript, Python, Next.js, Prisma, Jest, Docker and AWS. " +
+    "Completed my M.S. in Computer Science at RIT in New York, where my capstone project focused on benchmarking high-throughput packet filtering.",
+  "My software development principles involve breaking the problem down into small conquerable modules considering edge cases around the modules and thorough automated tests.",
   "At RIT I also played for the college Esports Dota 2 team in the NACE Starleague (North America's largest collegiate esports league). " +
-  "I like putting my brain to work by learning new technologies and reading books on philosophy. ";
+    "I like putting my brain to work by learning new technologies and reading books on philosophy.",
+];
 
 function LocationPin() {
   return (
@@ -168,22 +169,25 @@ export default function About() {
           >
             About me:
           </Typography>
-          <Typography
-            variant="body1"
-            sx={(theme) => ({
-              mt: 1,
-              textAlign: "left",
-              fontSize: "1.1rem",
-              lineHeight: 1.9,
-              wordSpacing: "0.18em",
-              color: "text.secondary",
-              "& [data-wave-highlight]": {
-                color: blendWithWave(theme.palette.text.secondary),
-              },
-            })}
-          >
-            <WaveText text={BIO} />
-          </Typography>
+          {BIO.map((paragraph, index) => (
+            <Typography
+              key={index}
+              variant="body1"
+              sx={(theme) => ({
+                mt: index === 0 ? 1 : 2,
+                textAlign: "left",
+                fontSize: "1.1rem",
+                lineHeight: 1.9,
+                wordSpacing: "0.18em",
+                color: "text.secondary",
+                "& [data-wave-highlight]": {
+                  color: blendWithWave(theme.palette.text.secondary),
+                },
+              })}
+            >
+              <WaveText text={paragraph} />
+            </Typography>
+          ))}
         </Box>
       </Box>
     </Box>
