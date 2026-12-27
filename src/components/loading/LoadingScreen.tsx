@@ -10,7 +10,8 @@ const BACKGROUND_IMAGE =
 const HOLD_AFTER_BURST_MILLISECONDS = 1500;
 const MINIMUM_VISIBLE_MILLISECONDS =
   BURST_MILLISECONDS + HOLD_AFTER_BURST_MILLISECONDS;
-const FADE_OUT_MILLISECONDS = 500;
+const FADE_STEP_MILLISECONDS = 300;
+const FADE_OUT_MILLISECONDS = FADE_STEP_MILLISECONDS * 2;
 let splashSkipped = false;
 export function skipSplash() {
   splashSkipped = true;
@@ -71,17 +72,31 @@ export default function LoadingScreen() {
           justifyContent: "center",
           gap: 3,
           bgcolor: "background.default",
-          backgroundImage: "url(" + BACKGROUND_IMAGE + ")",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
           zIndex: 2000,
           opacity: stage === "fading" ? 0 : 1,
-          transition: "opacity " + FADE_OUT_MILLISECONDS + "ms ease",
+          transition:
+            "opacity " +
+            FADE_STEP_MILLISECONDS +
+            "ms ease " +
+            FADE_STEP_MILLISECONDS +
+            "ms",
           pointerEvents: stage === "fading" ? "none" : "auto",
         }}
       >
         {/* <CircularText text={LOADING_TEXT} color={RASPBERRY_PI_RED} /> */}
-        <PhotoBurst />
+        <Box
+          sx={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage: "url(" + BACKGROUND_IMAGE + ")",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            opacity: stage === "fading" ? 0 : 1,
+            transition: "opacity " + FADE_STEP_MILLISECONDS + "ms ease",
+          }}
+        >
+          <PhotoBurst />
+        </Box>
       </Box>
     </>
   );
