@@ -3,6 +3,7 @@ import { Box, Tooltip } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import { Mark } from "@/icons/brandIcons";
 import { TECH_STACK } from "@/icons/techIcons";
+import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
 const TILE = "clamp(34px, 4.6vw, 62px)";
 
@@ -24,7 +25,14 @@ export default function TechStack() {
       }}
     >
       {TECH_STACK.map((tech) => (
-        <Tooltip key={tech.name} title={tech.name} arrow>
+        <Tooltip
+          key={tech.name}
+          title={tech.name}
+          arrow
+          enterTouchDelay={0}
+          leaveTouchDelay={2_500}
+          slotProps={yellowTooltipSlotProps}
+        >
           <Box
             aria-label={tech.name}
             role="img"
