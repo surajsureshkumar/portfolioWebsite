@@ -31,7 +31,7 @@ export default function Home() {
           px: { xs: 2, lg: "calc(var(--section-nav-right, 208px) + 24px)" },
           containerType: "inline-size",
           pt: { xs: 10, lg: 6 },
-          pb: { xs: 6, lg: 20 },
+          pb: { xs: 6, lg: 13 },
           position: "relative",
           zIndex: 1,
         }}
