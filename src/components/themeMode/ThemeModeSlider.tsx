@@ -2,14 +2,12 @@
 import React from "react";
 import { Box, ButtonBase, Tooltip } from "@mui/material";
 import { useThemeMode } from "@/app/providers";
-import { getSplashMilliseconds } from "@/components/loading/LoadingScreen";
 import { EyeIcon, MoonIcon, SunIcon } from "@/icons/uiIcons";
 import { THEME_MODES, ThemeMode } from "@/preferences";
 import { pillGlass } from "@/utils/glassStyle";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
 const SEGMENT = 34;
-const HINT_VISIBLE_MILLISECONDS = 2_000;
 const HINT_TEXT = "Change the website theme here to suit your eyesight";
 
 const LABELS: Record<ThemeMode, string> = {
@@ -24,23 +22,9 @@ const ICONS: Record<ThemeMode, React.ReactNode> = {
   colorblind: <EyeIcon />,
 };
 
-export default function ThemeModeSlider() {
+export default function ThemeModeSlider({ hintOpen }: { hintOpen: boolean }) {
   const { mode, setMode } = useThemeMode();
   const index = THEME_MODES.indexOf(mode);
-  const [hintOpen, setHintOpen] = React.useState(false);
-
-  React.useEffect(() => {
-    const delay = getSplashMilliseconds();
-    const show = window.setTimeout(() => setHintOpen(true), delay);
-    const hide = window.setTimeout(
-      () => setHintOpen(false),
-      delay + HINT_VISIBLE_MILLISECONDS,
-    );
-    return () => {
-      window.clearTimeout(show);
-      window.clearTimeout(hide);
-    };
-  }, []);
 
   return (
     <Tooltip
@@ -54,6 +38,10 @@ export default function ThemeModeSlider() {
       slotProps={{
         ...yellowTooltipSlotProps,
         tooltip: { ...yellowTooltipSlotProps.tooltip, className: "theme-hint" },
+        popper: {
+          ...yellowTooltipSlotProps.popper,
+          sx: { display: { xs: "none", sm: "block" } },
+        },
       }}
     >
       <Box
