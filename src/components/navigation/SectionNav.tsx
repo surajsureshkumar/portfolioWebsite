@@ -79,14 +79,11 @@ export default function SectionNav() {
       const present = DESKTOP_SECTIONS.filter((section) =>
         document.getElementById(section.id)
       );
-      const atBottom =
-        window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 4;
-      if (atBottom && present.length > 0) {
-        setActive(present[present.length - 1].id);
-        return;
-      }
-      const line = window.innerHeight * SPY_LINE;
+      const viewportHeight = window.innerHeight;
+      const remaining =
+        document.documentElement.scrollHeight - window.scrollY - viewportHeight;
+      const nearEnd = Math.min(Math.max(1 - remaining / viewportHeight, 0), 1);
+      const line = viewportHeight * (SPY_LINE + (1 - SPY_LINE) * nearEnd);
       let current = SECTIONS[0].id;
       for (const section of present) {
         const element = document.getElementById(section.id);
@@ -112,6 +109,12 @@ export default function SectionNav() {
       window.removeEventListener("resize", onScroll);
     };
   }, []);
+
+  React.useEffect(() => {
+    const element = document.getElementById(active);
+    element?.setAttribute("data-active-section", "true");
+    return () => element?.removeAttribute("data-active-section");
+  }, [active]);
 
   const goTo = (event: React.MouseEvent, id: string) => {
     event.preventDefault();

@@ -27,6 +27,18 @@ html:has(#loading-screen) {
   scrollbar-gutter: stable;
 }
 
+main h2 {
+  transition: opacity 240ms;
+}
+
+html:has([data-active-section]) main h2 {
+  opacity: 0.5;
+}
+
+html:has([data-active-section]) main [data-active-section] h2 {
+  opacity: 1;
+}
+
 :root {
   --wave-color: transparent;
   --wave-intensity: 0;
