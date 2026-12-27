@@ -55,7 +55,6 @@ test("the contact section copies the email", async ({
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await expect(page.locator("#contact-section")).toBeVisible();
-  await expect(page.getByLabel("Contact details")).toHaveCount(0);
 
   await page.getByTestId("copy-email").click();
   const copiedEmail = await page.evaluate(() => navigator.clipboard.readText());

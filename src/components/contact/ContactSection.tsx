@@ -3,7 +3,7 @@ import { Box, Stack, Typography, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { contact } from "@/data/contact";
 import { alignWithAboutSx } from "@/utils/sectionTitle";
-import { ContactDetails } from "./ContactDock";
+import ContactDetails from "./ContactDetails";
 
 export default function ContactSection() {
   const theme = useTheme();

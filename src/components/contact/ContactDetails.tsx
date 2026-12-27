@@ -1,14 +1,6 @@
 "use client";
 import React from "react";
-import {
-  Box,
-  IconButton,
-  Link,
-  Stack,
-  Tooltip,
-  useMediaQuery,
-} from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+import { Box, IconButton, Link, Stack, Tooltip } from "@mui/material";
 import { contact } from "@/data/contact";
 import { GmailIcon, OutlookIcon, ProtonIcon, WhatsAppIcon, YahooIcon } from "@/icons/brandIcons";
 import RedirectIcon from "@/icons/redirectIcon";
@@ -19,7 +11,6 @@ import {
   MailIcon,
   PhoneIcon,
 } from "@/icons/uiIcons";
-import { panelGlass } from "@/utils/glassStyle";
 import SmallModal from "@/utils/smallModal";
 import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 
@@ -52,36 +43,7 @@ const mailProviders = (email: string) => [
   },
 ];
 
-export default function ContactDock() {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
-
-  if (!isMobile || !contact[0]) {
-    return null;
-  }
-
-  return (
-    <Box
-      id="contact"
-      aria-label="Contact details"
-      sx={(theme) => ({
-        ...panelGlass(theme),
-        zIndex: 1200,
-        display: "flex",
-        flexDirection: "column",
-        gap: 1.5,
-        px: 2,
-        py: 2.5,
-        borderRadius: 4,
-        maxWidth: "calc(100vw - 32px)",
-      })}
-    >
-      <ContactDetails />
-    </Box>
-  );
-}
-
-export function ContactDetails({
+export default function ContactDetails({
   inSection = false,
 }: {
   inSection?: boolean;
@@ -129,7 +91,10 @@ export function ContactDetails({
     <>
       {entry.whatsapp !== "" && (
         <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-          {inSection && <PhoneIcon />}
+          <PhoneIcon />
+          <Box component="span" aria-hidden="true">
+            :
+          </Box>
           <Tooltip
             title="Message me on WhatsApp (opens in a new tab)"
             arrow
