@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
 import About from "@/components/about/About";
 import ContactDock from "@/components/contact/ContactDock";
+import ContactSection from "@/components/contact/ContactSection";
 import ProjectsSection from "@/components/projects/ProjectsSection";
 import EducationSection from "@/components/education/EducationSection";
 import WorkExperienceSection from "@/components/workExperience/WorkExperienceSection";
@@ -81,6 +82,7 @@ export default function Home() {
         >
           <EducationSection />
         </Box>
+        <ContactSection />
       </Box>
       <Box
         sx={{

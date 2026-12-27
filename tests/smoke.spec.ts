@@ -7,6 +7,7 @@ const SECTION_HEADINGS = [
   "Resume:",
   "Education:",
   "Projects:",
+  "Contact:",
 ];
 
 const MODE_BACKGROUNDS = {
@@ -48,13 +49,13 @@ test("the social dock links out to every account", async ({ page }) => {
   }
 });
 
-test("the contact dock copies the email", async ({
+test("the contact section copies the email", async ({
   page,
   context,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  const dock = page.getByLabel("Contact details");
-  await expect(dock).toBeVisible();
+  await expect(page.locator("#contact-section")).toBeVisible();
+  await expect(page.getByLabel("Contact details")).toHaveCount(0);
 
   await page.getByTestId("copy-email").click();
   const copiedEmail = await page.evaluate(() => navigator.clipboard.readText());

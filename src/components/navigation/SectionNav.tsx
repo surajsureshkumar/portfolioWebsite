@@ -16,6 +16,11 @@ const SECTIONS = [
   { id: "education", label: "Education" },
 ];
 
+const DESKTOP_SECTIONS = [
+  ...SECTIONS,
+  { id: "contact-section", label: "Contact" },
+];
+
 const TOP_OFFSET = 0.22;
 const SPY_LINE = 0.3;
 const HINT_VISIBLE_MILLISECONDS = 3_500;
@@ -71,16 +76,19 @@ export default function SectionNav() {
       if (locked.current) {
         return;
       }
+      const present = DESKTOP_SECTIONS.filter((section) =>
+        document.getElementById(section.id)
+      );
       const atBottom =
         window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 4;
-      if (atBottom) {
-        setActive(SECTIONS[SECTIONS.length - 1].id);
+      if (atBottom && present.length > 0) {
+        setActive(present[present.length - 1].id);
         return;
       }
       const line = window.innerHeight * SPY_LINE;
       let current = SECTIONS[0].id;
-      for (const section of SECTIONS) {
+      for (const section of present) {
         const element = document.getElementById(section.id);
         if (element && element.getBoundingClientRect().top <= line) {
           current = section.id;
@@ -130,8 +138,8 @@ export default function SectionNav() {
     });
   };
 
-  const links = (onNavigate?: () => void) =>
-    SECTIONS.map((section) => (
+  const links = (sections: typeof SECTIONS, onNavigate?: () => void) =>
+    sections.map((section) => (
       <Link
         key={section.id}
         href={"#" + section.id}
@@ -197,7 +205,7 @@ export default function SectionNav() {
           gap: 2,
         }}
       >
-        {links()}
+        {links(DESKTOP_SECTIONS)}
       </Box>
       <Tooltip
         open={isMobile && hintOpen && menuAnchor === null}
@@ -260,7 +268,7 @@ export default function SectionNav() {
             py: 2.5,
           }}
         >
-          {links(() => setMenuAnchor(null))}
+          {links(SECTIONS, () => setMenuAnchor(null))}
         </Box>
       </Popover>
     </>
