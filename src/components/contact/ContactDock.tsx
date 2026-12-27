@@ -165,7 +165,7 @@ export function ContactDetails() {
               aria-label="About the email link"
               data-testid="email-hint"
               sx={{
-                display: "inline-flex",
+                display: { xs: "none", md: "inline-flex" },
                 color: "secondary.main",
                 cursor: "help",
               }}
