@@ -10,7 +10,7 @@ export const experience: WorkExperienceEntry[] = [
     companyUrl: "https://ksensetech.com",
     duties: [
       "Contributor and maintainer of production Next.js and custom JS injected Knack applications.",
-      "Implemented a Typescript multi-tenant feature, isolating API data to each workspace for all endpoints with server-enforced plus UI permission checks and feature served 5,500+ users.",
+      "Implemented a TypeScript multi-tenant feature, isolating API data to each workspace for all endpoints with server-enforced plus UI permission checks and feature served 5,500+ users.",
       "Set up data pipeline infrastructure and integrated lead attribution API to process Zoom Contact Center webhook call lifecycle, storing 500+ calls daily in Google BigQuery.",
       "Reduced full page load time of project planning page from 530ms to 205ms via server-side rendering.",
     ],
