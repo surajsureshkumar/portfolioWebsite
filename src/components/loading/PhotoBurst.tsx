@@ -215,9 +215,13 @@ export default function PhotoBurst() {
             width: "var(--card-width)",
             p: { xs: 0.75, sm: 1 },
             pb: 0.5,
-            bgcolor: "#1e293b",
-            borderRadius: 1,
-            boxShadow: 6,
+            bgcolor: "rgba(30, 41, 59, 0.5)",
+            backdropFilter: "blur(12px) saturate(160%)",
+            WebkitBackdropFilter: "blur(12px) saturate(160%)",
+            border: "1px solid rgba(255, 255, 255, 0.3)",
+            borderRadius: 2,
+            boxShadow:
+              "0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25)",
             opacity: 0,
             transform: "translate(-50%, -50%) rotate(var(--photo-rotate))",
             animation:
@@ -242,6 +246,7 @@ export default function PhotoBurst() {
               width: "100%",
               aspectRatio: "4 / 5",
               objectFit: "cover",
+              borderRadius: 1,
               bgcolor: "action.hover",
             }}
           />
@@ -254,7 +259,9 @@ export default function PhotoBurst() {
               justifyContent: "center",
               textAlign: "center",
               color: "#ffffff",
+              textShadow: "0 1px 3px rgba(0, 0, 0, 0.7)",
               fontSize: { xs: "0.5rem", sm: "0.65rem", md: "0.75rem" },
+              fontWeight: 700,
               lineHeight: 1.25,
             }}
           >
