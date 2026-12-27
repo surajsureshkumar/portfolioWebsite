@@ -1,4 +1,5 @@
 "use client";
+import React from "react";
 import { Box, Tooltip } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import { Mark } from "@/icons/brandIcons";
@@ -8,6 +9,8 @@ import { yellowTooltipSlotProps } from "@/utils/tooltipStyle";
 const TILE = "clamp(34px, 4.6vw, 62px)";
 
 export default function TechStack() {
+  const [openName, setOpenName] = React.useState("");
+
   return (
     <Box
       sx={{
@@ -28,6 +31,11 @@ export default function TechStack() {
         <Tooltip
           key={tech.name}
           title={tech.name}
+          open={openName === tech.name}
+          onOpen={() => setOpenName(tech.name)}
+          onClose={() =>
+            setOpenName((current) => (current === tech.name ? "" : current))
+          }
           arrow
           enterTouchDelay={0}
           leaveTouchDelay={2_500}
