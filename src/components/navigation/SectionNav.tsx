@@ -226,10 +226,10 @@ export default function SectionNav() {
             ...panelGlass(theme),
             position: "fixed",
             left: 16,
-            bottom: "calc(16px + env(safe-area-inset-bottom, 0px))",
+            top: 72,
             zIndex: 1200,
-            width: 48,
-            height: 48,
+            width: 44,
+            height: 44,
             borderRadius: "50%",
             color: "text.primary",
             display: { xs: "inline-flex", lg: "none" },
@@ -242,14 +242,14 @@ export default function SectionNav() {
         open={menuAnchor !== null}
         anchorEl={menuAnchor}
         onClose={() => setMenuAnchor(null)}
-        anchorOrigin={{ vertical: "top", horizontal: "left" }}
-        transformOrigin={{ vertical: "bottom", horizontal: "left" }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
+        transformOrigin={{ vertical: "top", horizontal: "left" }}
         disableScrollLock
         slotProps={{
           paper: {
             sx: {
               ...panelGlass(theme),
-              mt: -1,
+              mt: 1,
               borderRadius: 4,
               backgroundImage: "none",
             },
