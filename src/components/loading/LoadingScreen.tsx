@@ -52,7 +52,11 @@ export default function LoadingScreen() {
   return (
     <>
       <noscript>
-        <style>{"#loading-screen { display: none; }"}</style>
+        <style>
+          {
+            "#loading-screen { display: none; } html { overflow: auto !important; }"
+          }
+        </style>
       </noscript>
       <Box
         id="loading-screen"

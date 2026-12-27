@@ -22,6 +22,11 @@ body {
   height: 100%;
 }
 
+html:has(#loading-screen) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 :root {
   --wave-color: transparent;
   --wave-intensity: 0;
