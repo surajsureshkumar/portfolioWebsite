@@ -3,7 +3,6 @@ import { useEffect, useRef } from "react";
 import { Box, Typography } from "@mui/material";
 import { ABOUT_WIDTH_VARIABLE } from "@/utils/sectionTitle";
 import { personalInformation } from "@/data/personal";
-import { contact } from "@/data/contact";
 import { useThemeMode } from "@/app/providers";
 import { blendWithWave } from "@/utils/waveHighlight";
 import WaveText from "@/utils/waveText";
@@ -43,7 +42,6 @@ function LocationPin() {
 export default function About() {
   const person = personalInformation;
   const fullName = (person.firstName + " " + person.lastName).trim();
-  const contactEntry = contact[0];
   const { dyslexicFont } = useThemeMode();
   const matchNameWidth = fullName !== "";
   const columnRef = useRef<HTMLDivElement>(null);
@@ -161,7 +159,6 @@ export default function About() {
                 <LocationPin />
                 {person.physicalLocation}
               </Box>
-              {contactEntry?.email && " · " + contactEntry.email}
             </Typography>
           )}
           <Typography
