@@ -13,9 +13,11 @@ const ROLE = "FullStack Developer";
 const LOOKING_FOR = "Currently looking for Software Engineering opportunities";
 
 const BIO =
-  "Proficient in TypeScript, Python, Next.js, AWS but not limited to just these. " +
-  "MS in Computer Science, capstone project in networking domain. While pursuing my masters I played for the college Esports Dota 2 team in the NACE Starleague (North America's largest collegiate esports league). " +
-  "I find joy in learning new technological aspects and reading good thriller books. My software contribution revolves around breaking the problem down into small conquerable modules considering edge cases with code coverage, most importantly customer first mindset. ";
+  "Loves working with TypeScript, Python, Next.js, Prisma, Jest, Docker and AWS. " +
+  "Completed my M.S. in Computer Science at RIT, NY, my capstone project in networking domain focused on benchmarking high-throughput packet filtering.  " +
+  "My software development principles involve breaking the problem down into small conquerable modules considering edge cases around the modules and thorough automation tests. " +
+  "At RIT I also played for the college Esports Dota 2 team in the NACE Starleague (North America's largest collegiate esports league). " +
+  "I like putting my brain to work by learning new technological aspects and reading philosophical books. ";
 
 function LocationPin() {
   return (
