@@ -5,9 +5,10 @@ export const projects: Project[] = [
     techStack: "TypeScript, Shell, JavaScript, CSS",
     githubUrl: "https://github.com/surajsureshkumar/cachelab",
     highlights: [
-      "A Next.js 16 project that compares three caching strategies side by side and makes abstract caching behavior visible and testable.",
-      "Load tested each strategy using ApacheBench at 3, 5, 10 concurrent users.",
-      "11 runnable edge case experiments that recreate the real caching bugs with their fixes side by side, like cross user data leaks, cache keys missing inputs, feature flags frozen and auth data in cached results.",
+      "Compared no caching, React cache(), and Next.js use cache with 30-second ApacheBench runs, recording median latencies of 1,198 ms, 1,199 ms, and 269 ms at three concurrent clients.",
+      "Used Next.js actions with cacheTag and updateTag to invalidate product and feature-flag data after mutations, and created reproducible stale-data cases for missed invalidation.",
+      "Tracked cache calls, misses, and fetch times, then visualized hit rates over the last 100 calls in an SVG chart.",
+      "Added Clerk route protection and organization roles, and handled session revocation when users returned after a server restart.",
     ],
   },
 ];
