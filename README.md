@@ -1,10 +1,9 @@
 <div align="center">
 
-# Suraj Sureshkumar · Portfolio
+# Suraj Sureshkumar · Portfolio Website
 
-Personal portfolio website of Suraj Sureshkumar, full-stack developer.
+[![surajsureshkumar.com](https://img.shields.io/badge/surajsureshkumar.com-0284c7?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.surajsureshkumar.com)
 
-[![Live site](https://img.shields.io/badge/Live-surajsureshkumar.com-0284c7?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.surajsureshkumar.com)
 [![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
