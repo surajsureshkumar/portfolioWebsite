@@ -28,7 +28,7 @@ const HINT_VISIBLE_MILLISECONDS = 3_500;
 export default function SectionNav() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
-  const [active, setActive] = React.useState(SECTIONS[0].id);
+  const [active, setActive] = React.useState<string | null>(SECTIONS[0].id);
   const [menuAnchor, setMenuAnchor] = React.useState<HTMLElement | null>(
     null
   );
@@ -76,18 +76,21 @@ export default function SectionNav() {
       if (locked.current) {
         return;
       }
-      const present = DESKTOP_SECTIONS.filter((section) =>
-        document.getElementById(section.id)
-      );
       const viewportHeight = window.innerHeight;
       const remaining =
         document.documentElement.scrollHeight - window.scrollY - viewportHeight;
       const nearEnd = Math.min(Math.max(1 - remaining / viewportHeight, 0), 1);
       const line = viewportHeight * (SPY_LINE + (1 - SPY_LINE) * nearEnd);
-      let current = SECTIONS[0].id;
-      for (const section of present) {
-        const element = document.getElementById(section.id);
-        if (element && element.getBoundingClientRect().top <= line) {
+      let current: string | null = null;
+      for (const section of DESKTOP_SECTIONS) {
+        const heading = document
+          .getElementById(section.id)
+          ?.querySelector("h2")
+          ?.getBoundingClientRect();
+        if (!heading || heading.top < 0 || heading.bottom > viewportHeight) {
+          continue;
+        }
+        if (current === null || heading.top <= line) {
           current = section.id;
         }
       }
@@ -111,6 +114,9 @@ export default function SectionNav() {
   }, []);
 
   React.useEffect(() => {
+    if (active === null) {
+      return;
+    }
     const element = document.getElementById(active);
     element?.setAttribute("data-active-section", "true");
     return () => element?.removeAttribute("data-active-section");
